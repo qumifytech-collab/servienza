@@ -2,7 +2,7 @@
 title: The follow-up is where the money is — why "I'll come back for that" needs a system
 description: Every technician leaves jobs with a loose end — a part to order, a leak to re-check, an estimate the customer asked for. Most of those loose ends are revenue, and most of them are forgotten by Friday. Here's how much that costs a small service company and how to build a follow-up habit that doesn't depend on memory.
 date: 2026-12-07
-draft: true
+draft: false
 tags: [follow-ups, revenue, operations]
 ---
 
