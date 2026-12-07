@@ -18,7 +18,7 @@ export const SUPPORT_HOURS = 'Monday–Friday, 8am–6pm ET'
 
 export const APP_STORE_URL = 'https://apps.apple.com/app/servienza/id6827989036' // live 21 Nov 2026
 /** Empty until Play review clears; the store buttons hide a store whose link is empty. */
-export const PLAY_STORE_URL = ''
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.servienza.app' // package from app.config.js
 
 export { TRIAL_DAYS } from '@/content/plans'
 
@@ -32,4 +32,5 @@ export const NAV = [
   { href: '/industries', label: 'Your trade' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/support', label: 'Setup & support' },
+  { href: '/blog', label: 'Blog' },
 ] as const

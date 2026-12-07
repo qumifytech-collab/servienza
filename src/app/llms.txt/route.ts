@@ -3,6 +3,7 @@ import { FREE_PLAN_LIVE, PLANS, TRIAL_DAYS, formatPrice } from '@/content/plans'
 import { TRADES } from '@/content/trades'
 import { FEATURES } from '@/content/features'
 import { COMPETITORS } from '@/content/competitors'
+import { allPosts } from '@/lib/blog'
 
 export const dynamic = 'force-static'
 
@@ -16,6 +17,7 @@ export function GET() {
     .join('\n')
   const trades = TRADES.map((t) => `- [${t.name}](${SITE_URL}/industries/${t.slug}): ${t.hook}`).join('\n')
   const features = FEATURES.map((f) => `- **${f.eyebrow}** — ${f.answer}`).join('\n')
+  const posts = allPosts().map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`).join('\n')
   const compares = COMPETITORS.map((c) => `- [Servienza vs ${c.name}](${SITE_URL}/compare/${c.slug})`).join('\n')
 
   const body = `# ${SITE_NAME}
@@ -36,6 +38,9 @@ ${trades}
 
 ## Comparisons
 ${compares}
+
+## Articles
+${posts}
 
 ## Key pages
 - [Home](${SITE_URL}/)

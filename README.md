@@ -24,6 +24,8 @@ src/content/plans.ts       Pricing — the ONLY place prices live (pages, JSON-L
 src/content/trades.ts      11 industry pages' content (one object per trade)
 src/content/features.ts    /features sections + homepage chips
 src/content/competitors.ts /compare pages — competitor facts with lastChecked date and sources
+src/content/blog/*.md      Blog posts (Markdown + front matter) — add a file, it's live on /blog, in the sitemap, RSS and llms.txt
+src/lib/blog.ts            Post loader; src/components/Markdown.tsx styles the body; src/app/blog/feed.xml is the RSS
 src/app/(site)/            Pages with the shared nav + footer: /, /features, /pricing, /industries, /industries/[slug], /compare/[slug]
 src/app/{support,privacy,terms,sms-opt-in}  Standalone legal/support pages (unchanged)
 src/app/robots.ts, sitemap.ts, llms.txt/route.ts   Crawler plumbing (AI bots allowed explicitly)
@@ -34,6 +36,12 @@ src/components/home/       Hero (trade picker) and the HTML app mockups
 Analytics: `@vercel/analytics` (`<Analytics />` in `src/app/layout.tsx`) — cookieless page views, free within
 Vercel's included allowance; turn it on once under the project's **Analytics** tab in the Vercel dashboard.
 Sign-up attribution (which trade page a customer came from) is in the web app at Admin → Sign-ups by trade.
+
+Blog: one post = one file in `src/content/blog/<slug>.md`. Front matter: `title`, `description`, `date`
+(YYYY-MM-DD), optional `updated`, `trade` (a slug from trades.ts, links the post to its trade page),
+`tags`, and `draft: true` to keep it out of the index/sitemap while you write. The slug is the URL.
+Aim each post at one search phrase (title + first paragraph), 800–1500 words, link to the matching
+trade or feature page, and keep competitor facts to what's in competitors.ts (dated, sourced).
 
 Fonts are self-hosted (`@fontsource-variable/manrope`) — no Google Fonts request. Palette and type
 match the web app so site and product look like one thing.

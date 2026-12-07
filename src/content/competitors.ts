@@ -39,7 +39,7 @@ export const COMPETITORS: Competitor[] = [
     rows: [
       { label: 'Price for one person', ours: 'Free plan (owner only; no texting or missed-call features) or the $99/mo Team plan', theirs: 'Core $49/mo ($29 billed yearly), 1 user — automated reminders and QuickBooks sync are not on Core' },
       { label: 'Price for two technicians', ours: '$99/mo flat, everything included', theirs: 'Connect Team $199/mo ($149 yearly), 5 users; extra users $29/mo on eligible plans' },
-      { label: 'Features held back to upper plans', ours: 'Two plans only: Free runs the business; the $100 plan adds texting, missed-call capture, routing and the live map', theirs: 'Yes — automated reminders and QuickBooks sync start on Connect; AI Receptionist is a $29/mo add-on except on Plus' },
+      { label: 'Features held back to upper plans', ours: 'Two plans only: Free runs the business; the $99 plan adds texting, missed-call capture, routing and the live map', theirs: 'Yes — automated reminders and QuickBooks sync start on Connect; AI Receptionist is a $29/mo add-on except on Plus' },
       { label: 'Setup', ours: 'A 20-minute call with a person; we import your customers', theirs: 'Self-serve with help articles and onboarding resources' },
       { label: 'Card payments', ours: 'Pay link sent automatically with every invoice (Stripe). No Servienza fee on top of Stripe\'s rate', theirs: 'Jobber Payments; processing rates on their pricing page' },
       { label: 'Missed calls: own number, voicemail-to-text', ours: 'Included', theirs: 'AI Receptionist add-on, $29/mo (included on Plus)' },
@@ -65,7 +65,7 @@ export const COMPETITORS: Competitor[] = [
       'Export your clients from Jobber (we\'ll show you the button), send us the file, and we load customers, addresses and open invoices before your setup call. Most switches are done in one call. Your history in Jobber stays readable there until you close that account.',
     exportHint: 'Jobber → Clients → Export (CSV)',
     faq: [
-      { q: 'Is Servienza cheaper than Jobber?', a: 'For a one- or two-technician business, yes: $100 flat covers two technicians with texting, missed-call capture and routing included, and the owner-only Free plan costs nothing. Compare the exact numbers in the table — they\'re dated.' },
+      { q: 'Is Servienza cheaper than Jobber?', a: 'For a one- or two-technician business, yes: $99 flat covers two technicians with texting, missed-call capture and routing included, and the owner-only Free plan costs nothing. Compare the exact numbers in the table — they\'re dated.' },
       { q: 'Will my customers notice the switch?', a: 'They\'ll get texts and invoices from your business name, as before. The pay link looks different; that\'s all.' },
       { q: 'Can I try Servienza while still on Jobber?', a: 'Yes — the 60-day trial needs no card. Run one technician for a full month on it and compare.' },
     ],
@@ -85,7 +85,7 @@ export const COMPETITORS: Competitor[] = [
     rows: [
       { label: 'Price for one person', ours: 'Free plan (owner only; no texting or missed-call features) or the $99/mo Team plan', theirs: 'Basic $79/mo ($59 billed yearly), 1 user — no QuickBooks sync on Basic' },
       { label: 'Price for two technicians', ours: '$99/mo flat, everything included', theirs: 'Essentials $189/mo ($149 yearly), up to 5 users' },
-      { label: 'Features held back to upper plans', ours: 'Two plans only: Free runs the business; the $100 plan adds texting, missed-call capture, routing and the live map', theirs: 'Yes — QuickBooks sync from Essentials; advanced reporting and escalated support on MAX; sales proposals an add-on below MAX' },
+      { label: 'Features held back to upper plans', ours: 'Two plans only: Free runs the business; the $99 plan adds texting, missed-call capture, routing and the live map', theirs: 'Yes — QuickBooks sync from Essentials; advanced reporting and escalated support on MAX; sales proposals an add-on below MAX' },
       { label: 'Setup', ours: 'A 20-minute call with a person; we import your customers', theirs: 'Self-serve; onboarding specialist on MAX' },
       { label: 'Card payments', ours: 'Pay link sent automatically with every invoice (Stripe). No Servienza fee on top of Stripe\'s rate', theirs: 'HCP Payments: 2.99% customer-entered online, 2.59% card reader, 3.49% keyed/Amex' },
       { label: 'Missed calls: own number, voicemail-to-text', ours: 'Included', theirs: 'Voice / HCP Assist add-ons, priced separately' },
@@ -110,7 +110,7 @@ export const COMPETITORS: Competitor[] = [
       'Export your customers from Housecall Pro, send us the file, and we load customers, addresses and open invoices before your setup call. Your old account stays readable until you close it.',
     exportHint: 'Housecall Pro → Customers → Export',
     faq: [
-      { q: 'Is Servienza cheaper than Housecall Pro?', a: 'For a one- or two-technician business, yes: $100 flat for two technicians, and QuickBooks sync even on the Free plan. Numbers in the table are dated.' },
+      { q: 'Is Servienza cheaper than Housecall Pro?', a: 'For a one- or two-technician business, yes: $99 flat for two technicians, and QuickBooks sync even on the Free plan. Numbers in the table are dated.' },
       { q: 'Does Servienza have online booking?', a: 'Not yet. Customers request by text or call and you confirm from the app. If a booking widget is essential today, Housecall Pro has one.' },
       { q: 'Can I try Servienza while still on Housecall Pro?', a: 'Yes — the 60-day trial needs no card.' },
     ],

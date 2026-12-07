@@ -111,6 +111,23 @@ export function softwareAppJsonLd() {
   }
 }
 
+/** BlogPosting for /blog/[slug]. */
+export function blogPostingJsonLd(p: { slug: string; title: string; description: string; date: string; updated?: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description: p.description,
+    datePublished: p.date,
+    dateModified: p.updated ?? p.date,
+    url: `${SITE_URL}/blog/${p.slug}`,
+    mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
+    image: `${SITE_URL}/og-image.png`,
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-image.png` } },
+  }
+}
+
 /** Render JSON-LD safely inside a server component. */
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c')

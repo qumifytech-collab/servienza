@@ -26,6 +26,7 @@ export default function Footer() {
               { href: '/pricing', label: 'Pricing' },
               { href: '/support', label: 'Setup & support' },
               { href: '/#faq', label: 'Questions' },
+              { href: '/blog', label: 'Blog' },
             ]} />
             <FooterCol title="Your trade" links={TRADES.map((t) => ({ href: `/industries/${t.slug}`, label: t.short }))} />
             <FooterCol title="Compare" links={COMPETITORS.map((c) => ({ href: `/compare/${c.slug}`, label: `vs ${c.name}` }))} />
