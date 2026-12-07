@@ -38,6 +38,8 @@ Where they differ for pool work is in the details you'll live with every day: ho
 
 ## Chemical logs
 
+![Readings and chemicals on the visit checklist, stored per visit with photos.](/screens/mobile-checklist.png)
+
 Neither product has a chemical-reading feature as such. On both you build a custom checklist or form (chlorine, pH, alkalinity, chemicals added) that the technician completes per visit, with photos. It works, but it's set-up you do yourself, and you'll want to check that readings are stored per visit in a way you can find later when a customer asks why the pool turned.
 
 Pool-specific tools (Skimmer, for instance) do this out of the box but are narrower in everything else. On Servienza, readings and chemicals added are fields on the visit checklist, stored per visit with the photos.

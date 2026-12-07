@@ -169,6 +169,36 @@ const trackPage = `<div class="screen web" id="customer-track-page" style="backg
 <div style="position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.95);border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.12)"><div class="row" style="gap:12px"><div style="width:40px;height:40px;border-radius:20px;background:#15803d;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">PN</div><div><div style="font-size:15px;font-weight:600;color:#111827">Priya Nair</div><div class="t13" style="color:#15803d;font-weight:600">On the way</div></div></div><div class="t13" style="color:#6B7280;margin-top:10px">Heading to <b style="color:#111827">77 Palm Ave, Seminole FL</b></div><div class="row t11" style="gap:10px;margin-top:10px;color:#6B7280;font-weight:600"><span style="color:#15803d">● En route</span><span>○ Arrived</span><span>○ Done</span></div></div>
 </div><div class="home" style="background:#fff"></div></div>`;
 
+
+// ---- Follow-ups (tech flags on completion; admin works the queue) ----
+const fuChip = (l, on) => `<span class="chip ${on ? 'on' : ''}">${l}</span>`;
+const followUpFlag = `<div class="screen" id="mobile-follow-up-flag">${statusBar}<div class="pad">
+<div class="row" style="margin-bottom:10px">${ic('arrow-left', 22)}<div class="title" style="flex:1;text-align:center">Complete job</div><span style="width:22px"></span></div>
+<div class="t13 sec" style="margin-bottom:14px">Hartwell Residence · 41 Pinecrest Ct, Palm Harbor</div>
+<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><div><div class="t14 b600">Checklist</div><div class="t12 sec">12 of 12 done · 3 photos</div></div>${ic('circle-check', 22, '#059669')}</div></div>
+<div class="t11 sec up b600" style="margin:14px 0 8px">Follow-up</div>
+<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><div class="t15 b600">Follow-up required?</div><span style="width:50px;height:30px;border-radius:15px;background:#059669;position:relative;display:block"><span style="position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:12px;background:#fff;display:block"></span></span></div></div>
+<div class="t13 b600" style="margin-bottom:6px">Reason</div>
+<div style="border:1px solid rgba(20,20,14,.18);border-radius:12px;padding:10px 12px;font-size:15px;line-height:21px;background:#fff;min-height:72px;margin-bottom:14px">Condenser fan motor is noisy and running hot. Needs a replacement motor — part ordered.</div>
+<div class="t13 b600" style="margin-bottom:8px">Follow up by</div>
+<div class="row g8 wrap" style="margin-bottom:10px">${fuChip('Tomorrow')}${fuChip('In 3 days')}${fuChip('In 1 week', true)}${fuChip('In 2 weeks')}</div>
+<div class="row" style="justify-content:space-between;border:1px solid rgba(20,20,14,.18);border-radius:12px;padding:12px;background:#fff;font-size:15px"><span>Mon, Dec 14, 2026</span>${ic('calendar', 18, '#56564E')}</div>
+<div class="t12 sec" style="margin-top:8px">The office is notified and will schedule this visit.</div>
+<div style="position:absolute;left:16px;right:16px;bottom:34px"><div class="btn primary" style="background:#059669">Submit report</div></div>
+</div><div class="home"></div></div>`;
+
+const fuCard = (name, where, who, when, reason, pillTxt, pillBg, pillFg) => `<div class="card" style="margin-bottom:10px">
+<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><div class="t15 b600">${name}</div><div class="t12 sec">${where} · ${who} · visit ${when}</div></div>${pill(pillTxt, pillBg, pillFg)}</div>
+<div class="t13" style="margin:8px 0 10px;line-height:18px">${reason}</div>
+<div class="row g8"><div class="btn" style="flex:2;height:42px;background:#059669;color:#fff;font-size:14px">Schedule visit</div><div class="btn outline" style="flex:1;height:42px;font-size:14px">Dismiss</div></div></div>`;
+const followUps = `<div class="screen" id="mobile-follow-ups">${statusBar}<div class="pad">
+<div class="row" style="margin-bottom:10px">${ic('arrow-left', 22)}<div class="title" style="flex:1;text-align:center">Follow-ups</div><span style="width:22px"></span></div>
+<div class="segs"><div class="seg on">Overdue · 2</div><div class="seg">This week · 2</div><div class="seg">All · 5</div></div>
+${fuCard('Hartwell Residence', 'Palm Harbor', 'Marco D.', 'Nov 28', 'Condenser fan motor is noisy and running hot. Replacement motor ordered.', '5 days overdue', 'rgba(220,38,38,.12)', '#B91C1C')}
+${fuCard('Lakeside HOA', 'Clubhouse', 'Priya S.', 'Dec 1', 'Heater showed error E4 and would not restart. Needs the control board checked.', '2 days overdue', 'rgba(220,38,38,.12)', '#B91C1C')}
+${fuCard('Nguyen Residence', 'Dunedin', 'Marco D.', 'Dec 4', 'Re-check refrigerant pressure after the top-up.', 'Due tomorrow', 'rgba(217,119,6,.15)', '#B45309')}
+${tabBar('More')}</div></div>`;
+
 const css = `
 @font-face{font-family:Manrope;src:url(file://${MAN}) format('woff2');font-weight:200 800}
 @font-face{font-family:JB;src:url(file://${MONO}) format('woff2');font-weight:100 800}
@@ -260,5 +290,5 @@ body{background:#ddd;font-family:Manrope,sans-serif;color:#16160F;-webkit-font-s
 .wbtn{height:40px;border-radius:6px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
 .wbtn.out{background:#fff;color:#111827;border:1px solid #D1D5DB;margin-top:8px}
 `;
-fs.writeFileSync('mocks.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${myDay}${checklist}${invoiceSent}${money}${serviceDetail}${dispatch}${approve}${texts}${trackPage}</body></html>`);
+fs.writeFileSync('mocks.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${myDay}${checklist}${invoiceSent}${money}${serviceDetail}${dispatch}${approve}${texts}${trackPage}${followUpFlag}${followUps}</body></html>`);
 console.log('written');

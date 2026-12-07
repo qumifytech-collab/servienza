@@ -34,6 +34,8 @@ Decide the frequency options you'll actually offer and stick to them: weekly, bi
 
 ## 3. Order the stops by drive time, then lock it
 
+![A day's stops ordered by drive time in the route builder, with the drive between each stop shown.](/screens/web-routes-builder.jpg)
+
 Within a day, the order matters more than people think. Twenty stops in a bad order can add an hour of driving. Order the day once, by the fewest miles, and keep that order unless something changes.
 
 Two things people get wrong:
@@ -52,6 +54,8 @@ Route-ordering tools (Google Maps for small routes, or the best-route button in 
 **New and lost customers.** Add a stop at the end of a route and re-run the ordering; don't wedge it into the middle. When a customer leaves, remove the stop the same day. A route with "ghost" stops is a route a new tech will drive to.
 
 ## 5. Put the chemical log where the route is
+
+![The technician's visit screen: readings, chemicals added and photos logged on the stop itself.](/screens/mobile-checklist.png)
 
 The route and the service log should be the same thing. The tech arrives at a stop, sees the last three readings for *this* pool, tests, logs today's readings and what was added, snaps a photo of the water, and moves on. Two minutes. If the log lives in a different place — a separate app, a binder in the truck — it won't be filled in on the hot days, which are exactly the days you'll need it.
 

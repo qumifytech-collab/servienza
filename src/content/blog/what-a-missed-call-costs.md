@@ -26,6 +26,8 @@ The second cost is the one you don't see: the customers who *did* leave a voicem
 
 ### Fix 1: A business number with voicemail you can read
 
+![Every missed call in one list, with the voicemail as text and the caller matched to the customer — or flagged as a new number.](/screens/web-missed-calls.jpg)
+
 The simplest change is to stop giving out your personal mobile and use a separate business number that forwards to your phone. When you can't answer, the caller hears your greeting (a real one, recorded once, that says the company name and that you'll call back within the hour) and leaves a message — which arrives as a **text transcription** in an app, matched to the customer if it's someone you already serve, or flagged as a new number if it isn't.
 
 What this fixes:

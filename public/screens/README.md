@@ -1,1 +1,4 @@
 Drop real app screenshots here (see README).
+
+- `mobile-follow-up-flag.png`, `mobile-follow-ups.png` — follow-up flag on Complete job, and the admin queue (phone-mocks build.js).
+- `web-follow-ups.jpg` — admin follow-up queue in the web app shell (rendered from /tmp HTML; redo from the real screen once the feature ships).

@@ -26,6 +26,8 @@ export type Post = {
   draft: boolean
   body: string
   readingMinutes: number
+  /** First image in the body (site-relative), used for Open Graph / feed previews. */
+  image?: string
 }
 
 const DIR = path.join(process.cwd(), 'src', 'content', 'blog')
@@ -41,6 +43,7 @@ function read(file: string): Post {
   const raw = fs.readFileSync(path.join(DIR, file), 'utf8')
   const { data, content } = matter(raw)
   const words = content.split(/\s+/).filter(Boolean).length
+  const firstImage = content.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1]
   return {
     slug,
     title: String(data.title ?? slug),
@@ -52,6 +55,7 @@ function read(file: string): Post {
     draft: Boolean(data.draft),
     body: content,
     readingMinutes: Math.max(1, Math.round(words / 220)),
+    image: data.image ? String(data.image) : firstImage,
   }
 }
 

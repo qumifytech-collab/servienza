@@ -74,6 +74,8 @@ Maintenance reduces failures; it doesn't prevent them. Say so: the agreement cov
 
 ## Getting it signed without printing anything
 
+![Agreements with their status and the signed copy on the customer's record.](/screens/web-agreements.jpg)
+
 The agreement only pays off if it gets signed, and the moment to sign is at the end of the first tune-up or repair, when the technician is standing in the kitchen and the customer is happy. That means the technician needs to be able to send it from their phone and the customer needs to sign on theirs.
 
 Typed-name e-signatures are legally valid in the US under the ESIGN Act for this kind of agreement, as long as the customer clearly intended to sign and you keep a record of who signed, when and what they saw. Software that stores the signed PDF on the customer's record with the timestamp does that for you; Servienza's [service agreements](/features#agreements) work this way, and the recurring visits in the agreement schedule themselves from it. If you're doing it by hand, a PDF emailed and returned with a typed name and date is fine — just keep the email.

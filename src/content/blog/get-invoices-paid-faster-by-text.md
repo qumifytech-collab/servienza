@@ -19,6 +19,8 @@ If you can't automate that yet, the rule is still *same day*. Never let invoices
 
 ## 2. Send it by text, with a pay link
 
+![The invoice goes out by text with a pay link the moment the job is marked done.](/screens/mobile-invoice-sent.png)
+
 Email invoices get opened eventually. Mailed invoices get opened when the pile on the counter is sorted. Texts get opened in minutes.
 
 A text that says *"Thanks for having us today — here's your invoice for $185, pay here: [link]"* with a link to a page where the card can be entered in thirty seconds is the single most effective change most small businesses can make. It removes every step between "I should pay that" and paying it: no logging in, no finding the checkbook, no PDF to download.
@@ -35,6 +37,8 @@ The pay link should land on a page that shows the invoice, accepts a card (and i
 Payment processors like Stripe charge roughly 3% for card payments. Owners sometimes resist that; against two weeks of float and an hour a week of chasing, it's cheap. If you'd rather not absorb it, offer a small cash/check discount on larger jobs instead of a card surcharge, which is restricted in several states and annoys people.
 
 ## 4. Remind automatically — and politely
+
+![Invoices with their status and reminder schedule, so nothing waits for someone to remember.](/screens/web-invoices.jpg)
 
 Most unpaid invoices aren't disputes; they're forgotten. A reminder three days before the due date, on the due date, and a week after, each with the same pay link, collects most of what would otherwise sit for a month. The tone should stay friendly through all three ("Just a reminder that invoice #1042 is due Friday — pay here"); the firm conversation, if it's ever needed, is a phone call, not a text.
 

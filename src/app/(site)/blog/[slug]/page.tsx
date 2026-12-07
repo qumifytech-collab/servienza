@@ -19,7 +19,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const m = pageMetadata({ title: p.title, description: p.description, path: `/blog/${p.slug}`, noIndex: p.draft })
   return {
     ...m,
-    openGraph: { ...m.openGraph, type: 'article', publishedTime: p.date, modifiedTime: p.updated ?? p.date },
+    openGraph: {
+      ...m.openGraph,
+      type: 'article',
+      publishedTime: p.date,
+      modifiedTime: p.updated ?? p.date,
+      ...(p.image ? { images: [{ url: `${SITE_URL}${p.image}` }] } : {}),
+    },
   }
 }
 

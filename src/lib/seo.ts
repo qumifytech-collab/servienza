@@ -112,7 +112,7 @@ export function softwareAppJsonLd() {
 }
 
 /** BlogPosting for /blog/[slug]. */
-export function blogPostingJsonLd(p: { slug: string; title: string; description: string; date: string; updated?: string }) {
+export function blogPostingJsonLd(p: { slug: string; title: string; description: string; date: string; updated?: string; image?: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -122,7 +122,7 @@ export function blogPostingJsonLd(p: { slug: string; title: string; description:
     dateModified: p.updated ?? p.date,
     url: `${SITE_URL}/blog/${p.slug}`,
     mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
-    image: `${SITE_URL}/og-image.png`,
+    image: p.image ? `${SITE_URL}${p.image}` : `${SITE_URL}/og-image.png`,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-image.png` } },
   }
