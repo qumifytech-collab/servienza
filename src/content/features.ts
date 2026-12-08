@@ -170,7 +170,7 @@ export const FEATURES: Feature[] = [
     answer:
       'Yes — QuickBooks Online. Connect it once and customers, invoices and payments sync over, so your bookkeeper sees the same numbers you do. Tax rates can come from QuickBooks too.',
     bullets: ['Customers, invoices and payments', 'Tax rates from QuickBooks', 'Connect in two clicks'],
-    shots: [{ label: 'Web — QuickBooks connection page', kind: 'web', src: '/screens/web-quickbooks.jpg' }],
+    shots: [{ label: 'Web — Integration settings: Stripe and QuickBooks Online connected', kind: 'web', src: '/screens/web-quickbooks.jpg', alt: 'Servienza integration settings: Stripe connected with payouts active; QuickBooks Online connected to the company file with Sync Customers and Sync Invoices switched on, default product and default sales tax rate chosen, and last-sync counts' }],
   },
   {
     id: 'reports',
