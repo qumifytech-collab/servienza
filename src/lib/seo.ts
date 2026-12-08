@@ -7,7 +7,8 @@ export function pageMetadata(opts: { title: string; description: string; path: s
   const url = `${SITE_URL}${opts.path}`
   const title = opts.title.includes(SITE_NAME) ? opts.title : `${opts.title} — ${SITE_NAME}`
   return {
-    title,
+    // absolute: the root layout's `%s — Servienza` template must not append the name a second time
+    title: { absolute: title },
     description: opts.description,
     alternates: { canonical: url },
     robots: opts.noIndex ? { index: false, follow: true } : { index: true, follow: true },

@@ -17,7 +17,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const t = TRADE_BY_SLUG[params.slug]
   if (!t) return {}
   return pageMetadata({
-    title: `${t.name} software for small businesses — scheduling, estimates & invoicing`,
+    title: t.seoTitle ?? `${t.name} software for small businesses — scheduling, estimates & invoicing`,
     description: t.answer,
     path: `/industries/${t.slug}`,
   })

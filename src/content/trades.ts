@@ -6,6 +6,12 @@
 export type Trade = {
   slug: string
   name: string
+  /**
+   * Optional <title> override, in the words people actually search (Search Console shows the
+   * queries: "pest control invoicing software", "electrical dispatch software"). Keep "<trade>"
+   * and "software" adjacent and name the two or three jobs the page is found for.
+   */
+  seoTitle?: string
   /** Short label for chips and grids. */
   short: string
   /** One-line hook used in grids ("Weekly routes, chemical logs"). */
@@ -259,6 +265,7 @@ export const TRADES: Trade[] = [
   {
     slug: 'pest-control',
     name: 'Pest control',
+    seoTitle: 'Pest control scheduling & invoicing software for small operators',
     short: 'Pest control',
     hook: 'Quarterly treatments',
     image: '/industry_pest.webp',
@@ -291,6 +298,7 @@ export const TRADES: Trade[] = [
   {
     slug: 'electrical',
     name: 'Electrical',
+    seoTitle: 'Electrical dispatch, estimating & invoicing software for small contractors',
     short: 'Electrical',
     hook: 'Quotes, permits, photos',
     image: '/industry_electrical.webp',
