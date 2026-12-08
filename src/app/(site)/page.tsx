@@ -179,6 +179,9 @@ export default function HomePage() {
               ['Invoices & card payments', 'A pay link goes out with every invoice automatically, reminders follow, one monthly invoice for repeat customers. No platform fee on top of card processing.', '/features#invoices'],
               ['One record per customer', 'Address, gate code, photos, every visit, every payment. Search it from the truck.', '/features#customers'],
               ['Missed-call catcher', 'Can’t pick up? The voicemail shows up as text within a minute, matched to the customer, so you call back between jobs.', '/features#calls'],
+              ['Follow-ups that don’t get lost', 'A tech flags “needs a return visit” on site; the office works one queue — overdue first — and schedules it in a tap.', '/features#followups'],
+              ['Service agreements with e-sign', 'Recurring work on a signed agreement. Customer signs on their phone; the visits schedule from it.', '/features#agreements'],
+              ['Live technician map', 'Where each tech is and which stop they’re on, during working hours only. “Where’s Dev?” takes one glance.', '/features#map'],
               ['Plays nice with QuickBooks', 'Invoices and payments sync over. Your bookkeeper won’t notice anything changed, except fewer questions.', '/features#quickbooks'],
             ].map(([t, b, href]) => (
               <Link key={t} href={href} className="flex flex-col gap-2.5 rounded-2xl border border-white/15 p-6 transition-colors hover:border-brand-300/60 hover:bg-white/5">

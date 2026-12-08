@@ -70,6 +70,19 @@ export const FEATURES: Feature[] = [
     shots: [{ label: 'Web — missed calls with transcribed voicemail and matched customer', kind: 'web', src: '/screens/web-missed-calls.jpg' }],
   },
   {
+    id: 'followups',
+    eyebrow: 'Follow-ups',
+    question: 'What happens when a technician says "I need to come back for that"?',
+    answer:
+      'They flag it while closing the visit — one line on why, and a date — and it lands in the office\'s follow-up queue instead of a notes field. The queue shows what\'s overdue, what\'s due this week and what has no date yet; one tap schedules the return visit with the reason and the original visit report attached, or dismisses it. Nothing a technician noticed gets forgotten by Friday.',
+    bullets: ['Flagged on site in 30 seconds: reason, suggested date, photo', 'One queue for the office — overdue first, with who flagged it and why', 'Schedule visit creates the job with the reason attached; Dismiss closes it', 'The visit the tech saw coming — a part, a re-check, an estimate — becomes revenue instead of a callback'],
+    shots: [
+      { label: 'Web — follow-up queue', kind: 'web', src: '/screens/web-follow-ups.jpg', alt: 'Servienza follow-ups queue: overdue, due this week and no-date counts, and a row per flagged visit with the reason, who flagged it and Schedule visit / Dismiss buttons' },
+      { label: 'Mobile — flag a follow-up when closing the job', kind: 'phone', src: '/screens/mobile-follow-up-flag.png', alt: 'Servienza phone app, Complete job: Follow-up required switched on, a reason, and date chips' },
+      { label: 'Mobile — the queue on the owner\'s phone', kind: 'phone', src: '/screens/mobile-follow-ups.png', alt: 'Servienza phone app: follow-ups list with overdue and due-this-week tabs and Schedule visit buttons' },
+    ],
+  },
+  {
     id: 'estimates',
     eyebrow: 'Estimates',
     question: 'How do customers approve a price?',
@@ -180,6 +193,7 @@ export const FEATURE_CHIPS: { label: string; id: string }[] = [
   { label: 'Double-booking warnings', id: 'schedule' },
   { label: 'Live technician map', id: 'map' },
   { label: 'Agreements with e-sign', id: 'agreements' },
+  { label: 'Follow-up queue', id: 'followups' },
   { label: 'On-the-way & job-done texts', id: 'texts' },
   { label: 'Documents & reports', id: 'customers' },
 ]

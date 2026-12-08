@@ -2,7 +2,6 @@
 title: The follow-up is where the money is — why "I'll come back for that" needs a system
 description: Every technician leaves jobs with a loose end — a part to order, a leak to re-check, an estimate the customer asked for. Most of those loose ends are revenue, and most of them are forgotten by Friday. Here's how much that costs a small service company and how to build a follow-up habit that doesn't depend on memory.
 date: 2026-12-07
-draft: false
 tags: [follow-ups, revenue, operations]
 ---
 
@@ -75,6 +74,6 @@ Once the queue exists, a few habits make it pay:
 
 The company above, with a queue that's worked daily, goes from scheduling about half its follow-ups to scheduling nearly all of them. That's the $12,500 back, plus the repairs that get *bigger* when they're left (the weeping seal that becomes a new pump), plus the customers who stay. For most two-technician companies it's the single highest-return change they can make to how they operate, and it costs nothing but thirty seconds per visit and five minutes per morning.
 
-Servienza's follow-up queue is built exactly this way: the technician flags it when closing the visit, the office works a list of overdue / due this week / no date, and *Schedule visit* turns it into a job with the reason attached. But the practice matters more than the tool. If you're on paper, a single "Follow-ups" page at the front of the binder, with a date column, done daily, will get you most of the way.
+Servienza's [follow-up queue](/features#followups) is built exactly this way: the technician flags it when closing the visit, the office works a list of overdue / due this week / no date, and *Schedule visit* turns it into a job with the reason attached. But the practice matters more than the tool. If you're on paper, a single "Follow-ups" page at the front of the binder, with a date column, done daily, will get you most of the way.
 
 *Related: [What a missed call costs a one-truck business](/blog/what-a-missed-call-costs) · [How to get customers to pay invoices faster](/blog/get-invoices-paid-faster-by-text)*
