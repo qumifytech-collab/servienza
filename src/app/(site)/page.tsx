@@ -53,6 +53,35 @@ export default function HomePage() {
       {/* 30-second product video — renders only when the files exist in public/video (see DemoVideo) */}
       <DemoVideo />
 
+      {/* Servienza AI — coming soon */}
+      <section id="ai" className="border-y border-line bg-white py-16 sm:py-24">
+        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] lg:gap-16">
+          <div className="flex flex-col gap-5">
+            <Eyebrow>Coming soon</Eyebrow>
+            <H2>Ask your business a question.</H2>
+            <Lead>
+              Servienza AI answers from your own data — who owes you, what Carlos has on today, which agreements renew
+              next month — in plain English, on the phone or the web. It looks things up; it doesn&rsquo;t change anything
+              without you.
+            </Lead>
+            <CheckList
+              items={[
+                'Overdue invoices, by customer, with how long and why',
+                'Any technician\u2019s day: stops, times, what each visit is for',
+                'Customers, agreements and service history without opening a screen',
+                'Same answer on the phone app and the web app',
+              ]}
+            />
+            <p className="text-[14px] text-muted">
+              Rolling out to Team plan accounts first. No extra charge during the preview.
+            </p>
+          </div>
+          <div className="flex justify-center lg:justify-end">
+            <AiAssistantPreview />
+          </div>
+        </Container>
+      </section>
+
       {/* Sound familiar */}
       <section className="py-16 sm:py-24">
         <Container className="flex flex-col gap-10">
@@ -207,35 +236,6 @@ export default function HomePage() {
                 See every feature explained →
               </Link>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Servienza AI — coming soon */}
-      <section id="ai" className="border-y border-line bg-white py-16 sm:py-24">
-        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] lg:gap-16">
-          <div className="flex flex-col gap-5">
-            <Eyebrow>Coming soon</Eyebrow>
-            <H2>Ask your business a question.</H2>
-            <Lead>
-              Servienza AI answers from your own data — who owes you, what Carlos has on today, which agreements renew
-              next month — in plain English, on the phone or the web. It looks things up; it doesn&rsquo;t change anything
-              without you.
-            </Lead>
-            <CheckList
-              items={[
-                'Overdue invoices, by customer, with how long and why',
-                'Any technician\u2019s day: stops, times, what each visit is for',
-                'Customers, agreements and service history without opening a screen',
-                'Same answer on the phone app and the web app',
-              ]}
-            />
-            <p className="text-[14px] text-muted">
-              Rolling out to Team plan accounts first. No extra charge during the preview.
-            </p>
-          </div>
-          <div className="flex justify-center lg:justify-end">
-            <AiAssistantPreview />
           </div>
         </Container>
       </section>
