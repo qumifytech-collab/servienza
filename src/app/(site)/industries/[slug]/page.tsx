@@ -44,7 +44,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
             <p className="max-w-[540px] text-[17px] leading-relaxed text-muted sm:text-[19px]">{t.sub}</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>a]:whitespace-nowrap">
               <Button href={`${SIGNUP_URL}?trade=${t.slug}`}>Start free — no card needed</Button>
-              <Button href={BOOK_CALL_URL} variant="secondary">Talk to a human</Button>
+              <Button href={BOOK_CALL_URL} variant="secondary">Book a demo</Button>
             </div>
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-faint">
               <span>✓ Set up with you on a 20-minute call</span>
@@ -156,7 +156,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
         </Container>
       </section>
 
-      <CtaBand title={`Try it on next week’s ${t.jobTypes[0].toLowerCase()} jobs. Free for ${TRIAL_DAYS} days.`} body="No card. We import your customers for the trial, so you see it with real names, not demo data." secondary="Talk to a human" />
+      <CtaBand title={`Try it on next week’s ${t.jobTypes[0].toLowerCase()} jobs. Free for ${TRIAL_DAYS} days.`} body="No card. We import your customers for the trial, so you see it with real names, not demo data." secondary="Book a demo" />
 
       <section className="border-t border-line bg-white py-10">
         <Container className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">

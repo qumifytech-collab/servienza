@@ -70,7 +70,7 @@ export default function Hero({ webSrc, phoneSrc }: { webSrc?: string; phoneSrc?:
           </Button>
           <Button href={BOOK_CALL_URL} variant="secondary">
             <PhoneIcon />
-            Talk to a human
+            Book a demo
           </Button>
         </div>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-faint">
