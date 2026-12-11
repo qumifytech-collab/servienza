@@ -48,7 +48,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
             </div>
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-faint">
               <span>✓ Set up with you on a 20-minute call</span>
-              <span>✓ We move your customer list</span>
+              <span>✓ We set everything up for you</span>
               <span>✓ Cancel anytime</span>
             </p>
           </div>

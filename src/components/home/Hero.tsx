@@ -75,7 +75,7 @@ export default function Hero({ webSrc, phoneSrc }: { webSrc?: string; phoneSrc?:
         </div>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-faint">
           <span>✓ {TRIAL_DAYS}-day free trial</span>
-          <span>✓ We move your customer list for you</span>
+          <span>✓ We set everything up for you — just log in and work</span>
           <span>✓ Cancel anytime</span>
         </p>
       </div>

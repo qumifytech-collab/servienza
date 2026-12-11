@@ -269,7 +269,22 @@ export default function HomePage() {
           <div className="flex flex-1 basis-[420px] flex-col gap-4">
             <Eyebrow>Setup &amp; support</Eyebrow>
             <H2>Not a &ldquo;computer person&rdquo;? Good. We set it up with you.</H2>
-            <Lead>You don&rsquo;t import anything or watch a tutorial. You get on a 20-minute call with a real person, we put your customers and prices in, and you&rsquo;re running by the end of it.</Lead>
+            <Lead>You don&rsquo;t import anything or watch a tutorial. You get on a call with a real person, we set the whole account up from what you already have, and you just log in and work.</Lead>
+            <ul className="grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-2">
+              {[
+                ['Customers', 'every address, gate code and contact, from a spreadsheet, your old app or photos of a notebook'],
+                ['Dispatch', 'recurring schedules and routes, in drive order'],
+                ['Product library', 'your parts, chemicals and services with prices'],
+                ['QuickBooks and Stripe', 'connected, with pay links on every invoice'],
+                ['Service types and checklists', 'what each visit includes, ready on the phone'],
+                ['Agreement templates', 'your terms, signed on the customer\u2019s phone'],
+              ].map(([t, b]) => (
+                <li key={t} className="flex gap-2.5">
+                  <span aria-hidden="true" className="mt-[3px] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-brand-600 text-[10px] font-extrabold text-white">✓</span>
+                  <span><span className="font-bold text-ink">{t}</span> <span className="text-muted">— {b}</span></span>
+                </li>
+              ))}
+            </ul>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <Button href={BOOK_CALL_URL} variant="dark" size="md">Book a free setup call</Button>
               <Link href="/support" className="inline-flex items-center px-2.5 py-3 text-base font-bold text-ink hover:text-brand-700">
@@ -285,8 +300,8 @@ export default function HomePage() {
           </div>
           <ol className="flex flex-1 basis-[420px] flex-col gap-3.5">
             {[
-              ['Day 1 — A call, not a course', 'Send us your customer list however you have it — spreadsheet, old app, photos of a notebook. We load it.'],
-              ['Week 1 — Run tomorrow’s jobs in it', 'Your prices, your job types, your text wording. We check in after your first few days.'],
+              ['Day 1 — A call, not a course', 'Send us what you have — customer list, price sheet, the agreement you use. We set up customers, routes, products, checklists, QuickBooks and Stripe.'],
+              ['Week 1 — Run tomorrow’s jobs in it', 'You log in and work. We check in after your first few days and adjust the text wording, checklists and routes with you.'],
               ['Ongoing — Chat whenever', 'A chat button in the app and on this site. Adding a helper later? Takes two minutes.'],
             ].map(([t, b], i) => (
               <li key={t} className="flex gap-4 rounded-2xl border border-line bg-ground p-5">
