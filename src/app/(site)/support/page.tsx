@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import SupportChatButton from './SupportChatButton'
+import SetupDemoButton from './SetupDemoButton'
 
 export const metadata: Metadata = {
   title: 'Support — Servienza',
@@ -116,17 +117,9 @@ function Card({
 
 export default function SupportPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-800">
+    <div className="bg-ground text-slate-800">
       <div className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
-        {/* Header */}
-        <Link href="/" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-lg font-bold text-white">
-            S
-          </span>
-          <span className="text-lg font-semibold text-slate-900">Servienza</span>
-        </Link>
-
-        <h1 className="mt-8 text-3xl font-bold text-slate-900 font-display sm:text-4xl">
+        <h1 className="text-3xl font-bold text-slate-900 font-display sm:text-4xl">
           How can we help?
         </h1>
         <p className="mt-3 text-slate-600">
@@ -135,7 +128,7 @@ export default function SupportPage() {
         </p>
 
         {/* Contact options */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <Card
             title="Chat with us"
             action={<SupportChatButton />}
@@ -156,6 +149,10 @@ export default function SupportPage() {
           >
             Best for account changes, billing questions and anything with screenshots. We answer
             within one business day.
+          </Card>
+          <Card title="See it with us" action={<SetupDemoButton />}>
+            A 20-minute call, screen to screen. We walk through your day in the app, load your
+            customer list and answer the awkward questions. No sales script.
           </Card>
         </div>
 
@@ -199,7 +196,7 @@ export default function SupportPage() {
           </div>
         </section>
 
-        {/* Setup & onboarding */}
+        {/* Setup & onboarding — same form as /book-a-call, posts to /api/book-call with this page as the source */}
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-brand-800 font-display">
             New here? Setup is done with you
@@ -209,12 +206,8 @@ export default function SupportPage() {
             crew on the phone and screen-to-screen.{' '}
             <Link href="/#setup" className="text-brand-700 underline">
               See what&apos;s included
-            </Link>{' '}
-            or{' '}
-            <Link href="/#contact" className="text-brand-700 underline">
-              book a free setup call
             </Link>
-            .
+            , or use <strong>Set up a demo</strong> above to pick a time — a real person calls you.
           </p>
         </section>
 
@@ -236,6 +229,6 @@ export default function SupportPage() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

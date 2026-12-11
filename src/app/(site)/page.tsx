@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
+import DemoVideo from '@/components/home/DemoVideo'
 import { MiniButton, MiniCard, MiniPhone } from '@/components/home/Mocks'
 import PricingPlans from '@/components/PricingPlans'
 import CtaBand from '@/components/CtaBand'
@@ -47,6 +48,9 @@ export default function HomePage() {
           ))}
         </Container>
       </div>
+
+      {/* 30-second product video — renders only when the files exist in public/video (see DemoVideo) */}
+      <DemoVideo />
 
       {/* Sound familiar */}
       <section className="py-16 sm:py-24">

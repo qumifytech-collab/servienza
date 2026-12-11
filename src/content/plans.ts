@@ -52,6 +52,7 @@ export const PLANS: Plan[] = [
       'Unlimited customers',
       'Scheduling and repeat jobs',
       'Estimates customers approve and sign online',
+      'Custom checklists per job type — readings with ideal ranges, photos, sign-off',
       'Invoices with pay links (Stripe)',
       'QuickBooks Online sync',
       'Customer records, agreements and documents — kept forever',
