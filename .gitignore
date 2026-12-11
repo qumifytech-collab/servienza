@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/_to_delete/next-types-support-stale/page.ts
+/_to_delete/hero_video-sept-5s.mp4
