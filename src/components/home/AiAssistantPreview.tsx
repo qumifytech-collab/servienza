@@ -102,10 +102,10 @@ export default function AiAssistantPreview() {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[16px] font-extrabold">Servienza AI</span>
-            <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.6px] text-brand-700">Coming soon</span>
+            <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.6px] text-brand-700">Early access</span>
           </div>
           <p className="mt-1 text-[13px] leading-snug text-muted">
-            Ask about your customers, invoices, service requests and schedule. It looks things up; it doesn&rsquo;t change anything.
+            Ask about your customers, invoices, service requests and schedule. Nothing is sent or changed until you press Confirm.
           </p>
         </div>
         <span aria-hidden="true" className="text-faint">✕</span>

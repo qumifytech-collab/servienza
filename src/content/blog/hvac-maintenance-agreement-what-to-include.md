@@ -1,6 +1,6 @@
 ---
 title: What to put in an HVAC maintenance agreement (and what to leave out)
-description: A maintenance agreement is the most reliable revenue a small HVAC company has. Here's a plain-English outline of the clauses that matter, the pricing structures that work for 1–10 person shops, and the mistakes that turn a good agreement into a free-labor contract.
+description: A maintenance agreement is the most reliable revenue a small HVAC company has. Here's a plain-English outline of the clauses that matter, the pricing structures that work for small shops, and the mistakes that turn a good agreement into a free-labor contract.
 date: 2026-12-01
 trade: hvac
 tags: [service agreements, HVAC, pricing]

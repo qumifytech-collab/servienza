@@ -17,6 +17,14 @@ export const EXTRA_SEAT_ANNUAL = 240
 /** What the Annual toggle advertises: 950 vs 12 × 99 (1,188). */
 export const ANNUAL_SAVING_PCT = 20
 
+/**
+ * Servienza AI on the Free plan: messages to the assistant per month (decided 15 Dec 2026). Each
+ * message sent counts once; pressing Confirm on a card it prepared does not. Resets on the 1st.
+ * The same number applies to an account still in its trial, until its first payment. A paid Team
+ * plan advertises no number. Keep this in step with the backend (AssistantQuota).
+ */
+export const AI_FREE_MONTHLY_REQUESTS = 20
+
 export type PlanId = 'free' | 'paid'
 
 export type Plan = {
@@ -57,6 +65,7 @@ export const PLANS: Plan[] = [
       'QuickBooks Online sync',
       'Customer records, agreements and documents — kept forever',
       'Phone app + web app',
+      `Servienza AI assistant (early access): ${AI_FREE_MONTHLY_REQUESTS} requests a month`,
     ],
     locked: ['Missed-call number with voicemail as text', 'Customer text messages', 'Best-route planning and drive times', 'Live technician map'],
     footnote: 'Free forever. Invoices, agreements and estimates are never deleted. Storage of service photos and reports on the Free plan may be limited in future; nothing is removed today.',
@@ -76,6 +85,7 @@ export const PLANS: Plan[] = [
       'Customer texts: on the way, job done, invoice and pay links',
       'Best-route planning and drive-time warnings',
       'Live technician map',
+      'Servienza AI assistant (early access), with a higher monthly allowance than Free once you subscribe',
       'Priority chat support',
     ],
     limits: ['50 voicemail transcripts a month — voicemails are still recorded and listed after that, just without the transcript', '300 text messages a month — after that pay links go by email and staff alerts by push and email; login codes are never counted'],

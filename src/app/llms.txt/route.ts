@@ -24,7 +24,7 @@ export function GET() {
 
 > ${SITE_TAGLINE}
 
-Servienza is field-service software for owner-operators and small crews (1–10 people): pool service, landscaping, pet grooming, handyman, HVAC, plumbing, cleaning, pest control, electrical, painting and in-home beauty. It is a phone app (iPhone and Android) for the field and a web app for the office. Customers never need an app: they approve estimates, sign agreements and pay invoices from a text or email link. Setup is done with the customer on a call, including importing their customer list. ${TRIAL_DAYS}-day free trial, no credit card, cancel any time, export everything.
+Servienza is field-service software for owner-operators and small crews: pool service, landscaping, pet grooming, handyman, HVAC, plumbing, cleaning, pest control, electrical, painting and in-home beauty. It is a phone app (iPhone and Android) for the field and a web app for the office. Customers never need an app: they approve estimates, sign agreements and pay invoices from a text or email link. Setup is done with the customer on a call, including importing their customer list. The owner-only plan is free forever; the Team plan has a ${TRIAL_DAYS}-day free trial, no credit card. Cancel any time, export everything.
 
 ## Pricing
 ${plans}
@@ -48,6 +48,11 @@ ${posts}
 - [Pricing](${SITE_URL}/pricing)
 - [Support](${SITE_URL}/support)
 - [Privacy](${SITE_URL}/privacy) · [Terms](${SITE_URL}/terms) · [SMS policy](${SITE_URL}/sms-opt-in)
+
+## For AI agents
+- [Plans as JSON](${SITE_URL}/plans.json): prices, trial terms, integrations and trades, generated from the pricing page's source
+- [OpenAPI description](${SITE_URL}/openapi.json): read the plans, or send a setup-call request (name and phone required; a person calls back)
+- Starting an account is done by the owner at https://app.servienza.com/signup — it verifies their email and phone
 
 ## Contact
 - Email: ${SUPPORT_EMAIL}

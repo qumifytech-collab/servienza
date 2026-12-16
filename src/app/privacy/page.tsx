@@ -14,7 +14,7 @@ export const metadata: Metadata = {
  * wonderpool-api DataRetentionWorker; change both together. The same text is served to the apps
  * from wonderpool-api resources/legal/privacy.md — keep the two in step.
  */
-const LAST_UPDATED = 'November 17, 2026'
+const LAST_UPDATED = 'December 15, 2026'
 const SUPPORT_EMAIL = 'at@servienza.com'
 const PRIVACY_EMAIL = 'at@servienza.com'
 const BUSINESS_NAME = 'Servienza'
@@ -178,7 +178,11 @@ export default function PrivacyPage() {
               payments); Twilio (business phone numbers, voicemail recording and transcription);
               Pingram (text and email delivery); Auth0 (sign-in); OneSignal, Apple and Google (push
               notifications and app distribution); Google (Maps, routing and address lookup); Crisp
-              (support chat); Vercel (website hosting and analytics); Sentry (error reporting).
+              (support chat); Vercel (website hosting and analytics); Sentry (error reporting);
+              Anthropic (the Servienza AI assistant — when you ask it a question, the question and the
+              records needed to answer it are sent to Anthropic&rsquo;s API under its commercial terms,
+              which prohibit using that data to train models; the assistant only reads your data and
+              cannot change it).
             </li>
             <li>
               <strong>Your own integrations</strong>, when you connect them: Intuit QuickBooks receives

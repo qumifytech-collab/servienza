@@ -15,7 +15,7 @@ Prices and plan details below were checked on **November 8, 2026** against each 
 - **Jobber** is the tidier scheduling and quoting tool with the bigger integration marketplace. Its one-user plan is inexpensive but leaves out automated reminders and QuickBooks sync — both of which an HVAC shop needs — so the real price is the multi-user plan.
 - **Housecall Pro** has stronger consumer-facing extras: online booking on your website, financing for the $9,000 system replacement, marketing automation. Its entry plan also lacks QuickBooks sync.
 - Both do maintenance agreements; both charge extra for the missed-call / phone products that matter most to an owner who's on the roof.
-- If you're under ten people and would rather have someone set it up with you than watch videos, compare [Servienza](/industries/hvac) before you pick a tier.
+- If you're a small shop and would rather have someone set it up with you than watch videos, compare [Servienza](/industries/hvac) before you pick a tier.
 
 ## Price for one technician, then for two
 
@@ -59,7 +59,7 @@ Both sync to QuickBooks Online on their multi-user plans. Housecall Pro also sup
 
 **Housecall Pro** if online booking on your website, consumer financing or QuickBooks Desktop matter to you today.
 
-**Something simpler** if you're one to ten people and want flat pricing with nothing held back by tier: Servienza is $99 a month for two technicians — agreements, invoicing, customer texts, missed-call capture and QuickBooks Online included — and your first account is set up with you on a call. The detailed comparisons are at [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
+**Something simpler** if you're a small shop and want flat pricing with nothing held back by tier: Servienza is $99 a month for two technicians — agreements, invoicing, customer texts, missed-call capture and QuickBooks Online included — and your first account is set up with you on a call. The detailed comparisons are at [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
 
 Whichever you choose, run one real maintenance agreement through the trial end to end — sign, schedule, visit, invoice with the discount — before you commit. The feature list won't tell you which one your technician will actually use in August.
 

@@ -14,7 +14,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const c = COMPETITOR_BY_SLUG[params.slug]
   if (!c) return {}
   return pageMetadata({
-    title: `Servienza vs ${c.name} for a 1–10 person service business`,
+    title: `Servienza vs ${c.name} for a small service business`,
     description: `${c.name} compared with Servienza on price, users included, features held back to upper plans, setup help, payments and QuickBooks — with the date we checked. Plus how to switch.`,
     path: `/compare/${c.slug}`,
   })
@@ -37,7 +37,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
         <Container className="flex flex-col gap-5 pb-10 pt-10 sm:pt-16">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Pricing', href: '/pricing' }, { name: `vs ${c.name}` }]} />
           <h1 className="max-w-[860px] text-[36px] font-extrabold leading-[1.06] tracking-[-1.2px] sm:text-[50px] sm:tracking-[-1.5px]">
-            Servienza vs {c.name} for a 1–10 person service business
+            Servienza vs {c.name} for a small service business
           </h1>
           <p className="max-w-[820px] text-[17px] font-semibold leading-relaxed sm:text-[19px]">
             <span className="text-faint">Short version:</span> {c.verdict}

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import PricingPlans from '@/components/PricingPlans'
 import CtaBand from '@/components/CtaBand'
 import { Container, Faq, H2, Lead } from '@/components/ui'
-import { EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE, FREE_PLAN_LIVE, PAID, TRIAL_DAYS, formatPrice } from '@/content/plans'
+import { AI_FREE_MONTHLY_REQUESTS, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE, FREE_PLAN_LIVE, PAID, TRIAL_DAYS, formatPrice } from '@/content/plans'
 import { COMPETITORS } from '@/content/competitors'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdString, pageMetadata, softwareAppJsonLd } from '@/lib/seo'
 
@@ -21,6 +21,7 @@ const PRICING_FAQ = [
   { q: 'I only want the Free plan. Do I still get the trial?', a: `Yes — every account starts with ${TRIAL_DAYS} days of Team so you can see the texting and missed-call features with your own customers. If they aren’t for you, do nothing: you move to Free automatically, with everything you entered intact.` },
   { q: 'What happens if I hit the text or voicemail limit?', a: 'You get a notice, and that’s all. Voicemails are still recorded and listed, just without the typed-out transcript. Pay links switch to email, and alerts to your team go by push and email. Login codes are never counted or blocked. Limits reset on the 1st.' },
   { q: 'Why have limits at all?', a: 'Texts and transcription cost us per message. The limits are set well above what a two-person business uses in a normal month; they exist so one unusual month doesn’t change the flat price for everyone.' },
+  { q: 'Is the AI assistant included, and what counts as a request?', a: `Yes, on both plans. Servienza AI is a chat inside the phone app and the web app: ask it who owes you money or what a technician has on today, or have it prepare a resend or a follow-up that only happens when you press Confirm. Each message you send it is one request; pressing Confirm does not count. The Free plan includes ${AI_FREE_MONTHLY_REQUESTS} requests a month, reset on the 1st. The same ${AI_FREE_MONTHLY_REQUESTS} applies during the free trial; once you are paying for the Team plan the allowance is higher. It is in early access and is switched on account by account — ask for it on your setup call.` },
   { q: 'Is there a contract?', a: 'No. Pay monthly and cancel any time from the app. Or pay for a year up front at 20% off ($950 instead of $1,188); an annual plan runs to the end of the year you paid for and does not renew if you cancel.' },
   { q: 'Can I switch between monthly and annual?', a: 'Yes, from the billing page in the app. Switching to annual charges the year right away; switching back takes effect when the annual term ends.' },
   { q: 'If I leave, can I take my data?', a: 'Yes — customers, jobs, invoices and payments export to spreadsheets with one click, before or after you cancel.' },
@@ -84,6 +85,7 @@ export default function PricingPage() {
                   ['Pay links on invoices (Stripe)', '✓', '✓'],
                   ['QuickBooks Online sync', '✓', '✓'],
                   ['Agreements with e-sign, documents', '✓', '✓'],
+                  ['Servienza AI assistant (early access)', `✓ · ${AI_FREE_MONTHLY_REQUESTS} requests/mo`, `✓ · ${AI_FREE_MONTHLY_REQUESTS}/mo during the trial, more once you subscribe`],
                   ['Missed calls: your own number, voicemail as text', '—', '✓ · 50 transcripts/mo'],
                   ['Customer text messages', '—', '✓ · 300/mo'],
                   ['Best-route planning and drive times', '—', '✓'],

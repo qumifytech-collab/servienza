@@ -13,6 +13,12 @@ export const LOGIN_URL = `${APP_URL}/login`
 /** Where "Talk to a human" / "Book a setup call" go — the in-house request form. */
 export const BOOK_CALL_URL = '/book-a-call'
 
+/** Cal.com event shown on /book-a-call (inline calendar with open times). Empty hides the calendar. */
+export const CAL_LINK = 'alex-servienza/30min'
+export const CAL_URL = `https://cal.com/${CAL_LINK}`
+/** Length of the setup call; matches the Cal.com event. */
+export const SETUP_CALL_MINUTES = 30
+
 export const SUPPORT_EMAIL = 'at@servienza.com'
 export const SUPPORT_HOURS = 'Monday–Friday, 8am–6pm ET'
 
@@ -24,7 +30,7 @@ export { TRIAL_DAYS } from '@/content/plans'
 
 /** One-line description reused in metadata, Organization JSON-LD and llms.txt. */
 export const SITE_TAGLINE =
-  'Scheduling, estimates, invoicing and payments for service businesses with 1–10 people — a phone app for the field and a web app for the office, set up with you by a real person.'
+  'Scheduling, estimates, invoicing and payments for small service businesses — a phone app for the field and a web app for the office, set up with you by a real person.'
 
 export const NAV = [
   { href: '/#how', label: 'How it works' },

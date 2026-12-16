@@ -107,6 +107,7 @@ export function softwareAppJsonLd() {
       'Customer records and documents',
       'Live technician map',
       'QuickBooks Online sync',
+      'AI assistant that answers from your own data (early access)',
     ],
     ...(offers.length ? { offers } : {}),
   }

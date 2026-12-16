@@ -47,7 +47,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
               <Button href={BOOK_CALL_URL} variant="secondary">Book a demo</Button>
             </div>
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-faint">
-              <span>✓ Set up with you on a 20-minute call</span>
+              <span>✓ Set up with you on a 30-minute call</span>
               <span>✓ We set everything up for you</span>
               <span>✓ Cancel anytime</span>
             </p>

@@ -151,7 +151,7 @@ export default function SupportPage() {
             within one business day.
           </Card>
           <Card title="See it with us" action={<SetupDemoButton />}>
-            A 20-minute call, screen to screen. We walk through your day in the app, load your
+            A 30-minute call, screen to screen. We walk through your day in the app, load your
             customer list and answer the awkward questions. No sales script.
           </Card>
         </div>

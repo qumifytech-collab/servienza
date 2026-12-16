@@ -24,6 +24,7 @@ const HOME_FAQ = [
   { q: 'Do I need a computer?', a: 'No. Everything works from the phone app. The web version is there if someone helps you from a desk.' },
   { q: 'Do my customers have to download anything?', a: 'No. They get normal texts and emails with a link to approve, sign or pay. No app, no account.' },
   { q: 'I already have customers in a spreadsheet or another app. What happens to them?', a: 'Send it to us in whatever shape it’s in. We load it for you for free before your first day.' },
+  { q: 'What does the AI assistant actually do with my data?', a: 'It answers questions from your own account — overdue invoices, a technician’s day, when an agreement renews — and shows what it looked up. It can also prepare a resend (an invoice, an estimate reminder, an agreement, a service report) or a follow-up, and shows you a card first: nothing is sent or added until you press Confirm. It cannot edit or delete a record or take a payment. Your data is not used to train anything. It is in early access; ask on your setup call.' },
   { q: 'What does it cost to take card payments?', a: 'Only the card processor’s standard rate (Stripe). Servienza doesn’t add a fee on top.' },
   { q: 'How long is the free trial?', a: `${TRIAL_DAYS} days, with everything switched on and no credit card. Long enough to run two full billing months on it.` },
   { q: 'What if I want to leave?', a: 'Cancel from the app any time. Download your customers, jobs and invoices with one click. No calls to a retention team.' },
@@ -57,24 +58,28 @@ export default function HomePage() {
       <section id="ai" className="border-y border-line bg-white py-16 sm:py-24">
         <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] lg:gap-16">
           <div className="flex flex-col gap-5">
-            <Eyebrow>Coming soon</Eyebrow>
+            <Eyebrow>Servienza AI · early access</Eyebrow>
             <H2>Ask your business a question.</H2>
             <Lead>
               Servienza AI answers from your own data — who owes you, what Carlos has on today, which agreements renew
-              next month — in plain English, on the phone or the web. It looks things up; it doesn&rsquo;t change anything
-              without you.
+              next month — in plain English, in the phone app and on the web. It can also prepare a resend or a follow-up for you;
+              nothing is sent until you press Confirm.
             </Lead>
             <CheckList
               items={[
                 'Overdue invoices, by customer, with how long and why',
                 'Any technician\u2019s day: stops, times, what each visit is for',
                 'Customers, agreements and service history without opening a screen',
+                'Resend an invoice, estimate, agreement or service report, or add a follow-up: each one waits for your Confirm',
                 'Same answer on the phone app and the web app',
               ]}
             />
             <p className="text-[14px] text-muted">
-              Rolling out to Team plan accounts first. No extra charge during the preview.
+              In early access, switched on account by account, on both plans. Ask for it on your setup call, or from the chat in the app.
             </p>
+            <div>
+              <Button href={BOOK_CALL_URL} variant="secondary">Ask for early access</Button>
+            </div>
           </div>
           <div className="flex justify-center lg:justify-end">
             <AiAssistantPreview />
@@ -216,7 +221,7 @@ export default function HomePage() {
               ['Follow-ups that don’t get lost', 'A tech flags “needs a return visit” on site; the office works one queue — overdue first — and schedules it in a tap.', '/features#followups'],
               ['Service agreements with e-sign', 'Recurring work on a signed agreement. Customer signs on their phone; the visits schedule from it.', '/features#agreements'],
               ['Live technician map', 'Where each tech is and which stop they’re on, during working hours only. “Where’s Dev?” takes one glance.', '/features#map'],
-              ['Plays nice with QuickBooks', 'Invoices and payments sync over. Your bookkeeper won’t notice anything changed, except fewer questions.', '/features#quickbooks'],
+              ['Plays nice with QuickBooks', 'Customers and invoices sync over. Your bookkeeper won’t notice anything changed, except fewer questions.', '/features#quickbooks'],
             ].map(([t, b, href]) => (
               <Link key={t} href={href} className="flex flex-col gap-2.5 rounded-2xl border border-white/15 p-6 transition-colors hover:border-brand-300/60 hover:bg-white/5">
                 <h3 className="text-lg font-extrabold text-white">{t}</h3>

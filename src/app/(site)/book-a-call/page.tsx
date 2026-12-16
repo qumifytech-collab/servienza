@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import BookCallChooser from '@/components/BookCallChooser'
 import BookCallForm from '@/components/BookCallForm'
 import { Breadcrumbs, Container, Eyebrow, StepNumber } from '@/components/ui'
-import { SIGNUP_URL, SUPPORT_EMAIL, SUPPORT_HOURS, TRIAL_DAYS } from '@/lib/site'
+import { CAL_LINK, SIGNUP_URL, SUPPORT_EMAIL, SUPPORT_HOURS, TRIAL_DAYS } from '@/lib/site'
 import { breadcrumbJsonLd, jsonLdString, pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Book a free setup call',
-  description: 'Tell us when to call. A real person sets Servienza up with you in about 20 minutes — we import your customers and prices so you’re running by the end of the call. Free, no card.',
+  description: 'Pick an open time or tell us when to call. A real person sets Servienza up with you in about 30 minutes — we import your customers and prices so you’re running by the end of the call. Free, no card.',
   path: '/book-a-call',
 })
 
@@ -19,12 +20,12 @@ export default function BookCallPage() {
           <div className="flex flex-1 basis-[380px] flex-col gap-5">
             <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Book a setup call' }]} />
             <Eyebrow>Talk to a human</Eyebrow>
-            <h1 className="text-[38px] font-extrabold leading-[1.05] tracking-[-1.2px] sm:text-[50px] sm:tracking-[-1.5px]">Tell us when to call. We&rsquo;ll set it up with you.</h1>
-            <p className="text-[17px] leading-relaxed text-muted sm:text-lg">Twenty minutes on the phone with a person who builds Servienza. We put your customers and prices in while we talk, and you leave with tomorrow&rsquo;s jobs already in the app.</p>
+            <h1 className="text-[38px] font-extrabold leading-[1.05] tracking-[-1.2px] sm:text-[50px] sm:tracking-[-1.5px]">Request a call or book a demo. We&rsquo;ll set it up with you.</h1>
+            <p className="text-[17px] leading-relaxed text-muted sm:text-lg">Thirty minutes on the phone with a person who builds Servienza. We put your customers and prices in while we talk, and you leave with tomorrow&rsquo;s jobs already in the app.</p>
             <ol className="flex flex-col gap-3">
               {[
-                ['You fill in the form', 'Name, number, and when to call. Thirty seconds.'],
-                ['We call you', `At the time you picked, ${SUPPORT_HOURS}.`],
+                ['You choose how', 'Request a call: leave your name and number and say when. Or book a demo: pick an open time from our calendar.'],
+                ['We talk', `At the time you picked, ${SUPPORT_HOURS}.`],
                 ['You’re running', 'Customers imported, prices set, text wording yours. Free trial starts when you say so.'],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-4">
@@ -41,7 +42,7 @@ export default function BookCallPage() {
             </div>
           </div>
           <div className="w-full flex-1 basis-[460px]">
-            <BookCallForm />
+            {CAL_LINK ? <BookCallChooser /> : <BookCallForm />}
           </div>
         </Container>
       </section>

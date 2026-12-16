@@ -15,7 +15,7 @@ This is a practical comparison for the pool owner-operator. Prices and plan deta
 - **Jobber** is the more polished scheduling-and-quoting tool with a big marketplace of integrations and built-in marketing features. Its entry plan is cheap for one person but holds back automated reminders and QuickBooks sync; the plan that includes them, and a second user, costs several times more.
 - **Housecall Pro** leans toward companies that want online booking on their website, consumer financing and marketing automation. Its entry plan is also one user with no QuickBooks sync; the multi-user plan is in the same price band as Jobber's.
 - Neither has pool-specific chemical logging; both can be made to work with custom checklists.
-- For a shop under ten people whose real problems are route repeats, monthly billing and missed calls, a simpler tool with one flat price — [Servienza](/industries/pool-service) is ours — is worth comparing before you commit to a tier.
+- For a small shop whose real problems are route repeats, monthly billing and missed calls, a simpler tool with one flat price — [Servienza](/industries/pool-service) is ours — is worth comparing before you commit to a tier.
 
 ## Price for one person, then for two
 
@@ -58,11 +58,11 @@ Both are self-serve: help centers, videos, and an onboarding specialist on the h
 
 ## When to pick which
 
-**Pick Jobber if** you want the largest integration marketplace, built-in email campaigns and review requests, and you expect to grow past ten people in the next couple of years.
+**Pick Jobber if** you want the largest integration marketplace, built-in email campaigns and review requests, and you expect to grow well past twenty people in the next couple of years.
 
 **Pick Housecall Pro if** you want a booking widget on your website today, want to offer customers financing on big repairs, or run QuickBooks Desktop rather than Online.
 
-**Look at something simpler if** you're one to ten people, you'd rather someone set it up with you on a call than watch tutorials, and you don't want to work out which tier a feature lives on. Servienza is $99 a month flat for two technicians with texting, missed-call capture, routing and QuickBooks Online included (QuickBooks is on the free owner-only plan too), extra seats $25 a month — we've written up the detailed comparisons: [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
+**Look at something simpler if** you're a small shop, you'd rather someone set it up with you on a call than watch tutorials, and you don't want to work out which tier a feature lives on. Servienza is $99 a month flat for two technicians with texting, missed-call capture, routing and QuickBooks Online included (QuickBooks is on the free owner-only plan too), extra seats $25 a month — we've written up the detailed comparisons: [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
 
 Whichever you choose, run a real route through the trial for two weeks. The thing that decides it is never the feature list; it's whether your technician reaches for the app or for the clipboard on the fourth Tuesday.
 

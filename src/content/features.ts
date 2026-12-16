@@ -70,6 +70,17 @@ export const FEATURES: Feature[] = [
     shots: [{ label: 'Web — missed calls with transcribed voicemail and matched customer', kind: 'web', src: '/screens/web-missed-calls.jpg' }],
   },
   {
+    id: 'ai',
+    eyebrow: 'Servienza AI · early access',
+    question: 'Can I just ask it who owes me money?',
+    answer:
+      'Yes. Servienza AI is a chat inside the app, on the phone and the web, that answers from your own data: which customers have overdue invoices and for how long, what a technician has on today, when an agreement renews, what was done on the last visit to an address. It tells you what it looked at, so you can check. It can also prepare a few things for you — resend an invoice, an estimate reminder, an agreement or a service report, or add a follow-up for a customer — and shows each one on a card first: nothing is sent or added until you press Confirm. It never edits or deletes a record and never moves money. In early access, switched on account by account, on both plans.',
+    bullets: ['Customers, schedule, invoices, estimates, agreements, service requests and service reports', 'Plain-English questions, plain-English answers with the numbers', 'Resends and follow-ups only happen when you press Confirm on the card', 'It cannot edit or delete records, or take a payment', 'Same assistant in the phone app and the web app'],
+    shots: [
+      { label: 'Web — Servienza AI', kind: 'web', src: '/screens/web-assistant.jpg', alt: 'Servienza AI panel in the web app answering which customers have overdue invoices and what a technician\'s schedule is today' },
+    ],
+  },
+  {
     id: 'followups',
     eyebrow: 'Follow-ups',
     question: 'What happens when a technician says "I need to come back for that"?',
@@ -168,8 +179,8 @@ export const FEATURES: Feature[] = [
     eyebrow: 'QuickBooks',
     question: 'Does it work with QuickBooks?',
     answer:
-      'Yes — QuickBooks Online. Connect it once and customers, invoices and payments sync over, so your bookkeeper sees the same numbers you do. Tax rates can come from QuickBooks too.',
-    bullets: ['Customers, invoices and payments', 'Tax rates from QuickBooks', 'Connect in two clicks'],
+      'Yes — QuickBooks Online. Connect it once and customers and invoices sync over, so your bookkeeper sees the same invoices you do. Tax rates can come from QuickBooks too.',
+    bullets: ['Customers and invoices', 'Tax rates from QuickBooks', 'Connect in two clicks'],
     shots: [{ label: 'Web — Integration settings: Stripe and QuickBooks Online connected', kind: 'web', src: '/screens/web-quickbooks.jpg', alt: 'Servienza integration settings: Stripe connected with payouts active; QuickBooks Online connected to the company file with Sync Customers and Sync Invoices switched on, default product and default sales tax rate chosen, and last-sync counts' }],
   },
   {
@@ -194,6 +205,7 @@ export const FEATURE_CHIPS: { label: string; id: string }[] = [
   { label: 'Live technician map', id: 'map' },
   { label: 'Agreements with e-sign', id: 'agreements' },
   { label: 'Follow-up queue', id: 'followups' },
+  { label: 'Servienza AI (early access)', id: 'ai' },
   { label: 'On-the-way & job-done texts', id: 'texts' },
   { label: 'Documents & reports', id: 'customers' },
 ]

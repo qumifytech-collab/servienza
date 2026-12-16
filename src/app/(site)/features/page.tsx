@@ -27,7 +27,7 @@ export default function FeaturesPage() {
             Everything Servienza does, explained in plain English.
           </h1>
           <p className="max-w-[680px] text-[17px] leading-relaxed text-muted sm:text-[19px]">
-            Servienza is scheduling, estimates, invoicing and payments for service businesses with 1 to 10 people, on a phone app and a web app. Below is each part, what it does for you, and what it looks like.
+            Servienza is scheduling, estimates, invoicing and payments for small service businesses, on a phone app and a web app. Below is each part, what it does for you, and what it looks like.
           </p>
           <nav aria-label="On this page" className="flex flex-wrap gap-2">
             {FEATURES.map((f) => (
