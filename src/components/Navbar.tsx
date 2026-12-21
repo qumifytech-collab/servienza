@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { LOGIN_URL, NAV, SIGNUP_URL } from '@/lib/site'
+import { BOOK_CALL_URL, LOGIN_URL, NAV, SIGNUP_URL } from '@/lib/site'
 import { Logo } from './Logo'
 
 export default function Navbar() {
@@ -39,6 +39,12 @@ export default function Navbar() {
           <a href={SIGNUP_URL} className="rounded-[10px] bg-brand-600 px-4 py-2.5 text-[14px] font-bold text-white hover:bg-brand-700 sm:text-[15px]">
             Start free
           </a>
+          <Link
+            href={BOOK_CALL_URL}
+            className="hidden rounded-[10px] border border-line bg-white px-4 py-2.5 text-[15px] font-bold text-ink hover:border-ink/30 md:inline-block"
+          >
+            Book a demo
+          </Link>
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -63,6 +69,9 @@ export default function Navbar() {
                 {n.label}
               </Link>
             ))}
+            <Link href={BOOK_CALL_URL} className="rounded-lg px-2 py-3 text-[17px] font-bold text-ink hover:bg-white">
+              Book a demo
+            </Link>
             <a href={LOGIN_URL} className="rounded-lg px-2 py-3 text-[17px] font-bold text-ink/75 hover:bg-white">
               Log in
             </a>

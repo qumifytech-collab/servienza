@@ -134,7 +134,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
           <div className="flex flex-1 basis-[480px] flex-col gap-3.5">
             <Eyebrow light>Coming from {t.switchingFrom}?</Eyebrow>
             <H2 className="sm:text-[40px]">We move your customers over. You don&rsquo;t lift a finger.</H2>
-            <p className="text-[17px] leading-relaxed text-[#B8B6AD]">Export from your old app (we&rsquo;ll show you where the button is) or photograph your notebook. We load it, set up your {t.jobTypes[0].toLowerCase()} schedules, and check it with you on the call.</p>
+            <p className="text-[17px] leading-relaxed text-[#B4B9C1]">Export from your old app (we&rsquo;ll show you where the button is) or photograph your notebook. We load it, set up your {t.jobTypes[0].toLowerCase()} schedules, and check it with you on the call.</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-[380px]">
             <Button href={BOOK_CALL_URL} variant="white">Book a free setup call</Button>

@@ -132,7 +132,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
 
       <CtaBand title="See it with your own customers. We’ll import them for the trial." body={`${TRIAL_DAYS}-day free trial, no card. Keep ${c.name} running alongside until you’re sure.`} secondary="Book a switch call" stores={false} />
 
-      <div className="bg-ink px-4 pb-2 pt-8 text-center text-[13px] leading-relaxed text-[#8E8C84]">
+      <div className="bg-ink px-4 pb-2 pt-8 text-center text-[13px] leading-relaxed text-[#8A9099]">
         <Container>
           {c.name} is a trademark of {c.owner}. Servienza is not affiliated with {c.name}. Comparison based on publicly available information as of {checked}.
         </Container>

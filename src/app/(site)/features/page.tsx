@@ -97,8 +97,8 @@ function Shots({ f }: { f: (typeof FEATURES)[number] }) {
         </div>
       )}
       {f.id === 'invoices' && (
-        <div className="flex w-full flex-col gap-1.5 rounded-[14px] border border-white/15 bg-[#252420] p-4 text-[13px]">
-          <span className="text-[11px] font-bold text-[#B8B6AD]">TEXT TO CUSTOMER — SENT WITH THE INVOICE</span>
+        <div className="flex w-full flex-col gap-1.5 rounded-[14px] border border-white/15 bg-[#1F2329] p-4 text-[13px]">
+          <span className="text-[11px] font-bold text-[#B4B9C1]">TEXT TO CUSTOMER — SENT WITH THE INVOICE</span>
           <span>
             Hi Dana, today&rsquo;s service at Green Valley is done. Invoice #1042 for $63.00 — pay here: <span className="text-brand-300">pay.servienza.com/8k2</span>
           </span>

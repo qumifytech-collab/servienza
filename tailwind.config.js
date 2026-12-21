@@ -4,12 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Same palette as the web app (globals.css in pool-amigo-web) so the site and the product match.
-        ground: '#F7F7F4',
-        ink: '#16160F',
-        muted: '#4B4A43',
-        faint: '#6B6A62',
-        line: '#E6E4DC',
+        // Same palette as the web app (globals.css in pool-amigo-web) so the site and the product match:
+        // cool-neutral greys (Dec 2026) — these replaced the earlier warm set (#F7F7F4 / #16160F / #E6E4DC).
+        ground: '#F5F6F7',
+        ink: '#111418',
+        muted: '#454B54',
+        faint: '#636A74',
+        line: '#E5E7EA',
         brand: {
           50: '#ecfdf5',
           100: '#d1fae5',
@@ -29,8 +30,8 @@ module.exports = {
         display: ['"Manrope Variable"', 'Manrope', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        float: '0 30px 60px -20px rgba(22,22,15,0.25), 0 0 0 1px #E6E4DC',
-        phone: '0 30px 60px -20px rgba(22,22,15,0.45)',
+        float: '0 30px 60px -20px rgba(17,20,24,0.25), 0 0 0 1px #E5E7EA',
+        phone: '0 30px 60px -20px rgba(17,20,24,0.45)',
       },
     },
   },

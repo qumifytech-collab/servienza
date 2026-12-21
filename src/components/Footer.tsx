@@ -7,14 +7,14 @@ import { SUPPORT_EMAIL, SUPPORT_HOURS, LEGAL_ENTITY } from '@/lib/site'
 export default function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="bg-ink text-[#B8B6AD]">
+    <footer className="bg-ink text-[#B4B9C1]">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-8 pt-14 sm:px-8">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex max-w-xs flex-col gap-3">
             <Logo light />
             <p className="text-sm leading-relaxed">Software for people who do the work themselves.</p>
             <p className="text-sm leading-relaxed">
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#B8B6AD] hover:text-white">{SUPPORT_EMAIL}</a>
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#B4B9C1] hover:text-white">{SUPPORT_EMAIL}</a>
               <br />
               {SUPPORT_HOURS}
             </p>
@@ -54,7 +54,7 @@ function FooterCol({ title, links }: { title: string; links: { href: string; lab
     <div className="flex flex-col gap-2.5">
       <b className="text-white">{title}</b>
       {links.map((l) => (
-        <Link key={l.href + l.label} href={l.href} className="text-[#B8B6AD] hover:text-white">
+        <Link key={l.href + l.label} href={l.href} className="text-[#B4B9C1] hover:text-white">
           {l.label}
         </Link>
       ))}

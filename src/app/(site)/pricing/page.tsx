@@ -119,7 +119,7 @@ export default function PricingPage() {
         <Container className="flex flex-wrap items-center justify-between gap-8 py-14 sm:py-16">
           <div className="flex max-w-[640px] flex-col gap-2">
             <h2 className="text-[26px] font-extrabold leading-[1.12] tracking-[-0.6px] sm:text-[30px]">How does that compare with {COMPETITORS.map((c) => c.name).join(' or ')}?</h2>
-            <p className="text-base leading-relaxed text-[#B8B6AD]">Those tools charge per user on top of a base plan and hold some features back to higher tiers; we put the numbers side by side, with the date we checked them.</p>
+            <p className="text-base leading-relaxed text-[#B4B9C1]">Those tools charge per user on top of a base plan and hold some features back to higher tiers; we put the numbers side by side, with the date we checked them.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {COMPETITORS.map((c, i) => (

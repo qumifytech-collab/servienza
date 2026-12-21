@@ -137,8 +137,8 @@ export default function HomePage() {
                 {['Arrived & checked in', 'Work completed'].map((t) => (
                   <div key={t} className="flex items-center gap-1.5"><span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded bg-brand-600 text-[9px] text-white">✓</span>{t}</div>
                 ))}
-                <div className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded border-[1.5px] border-[#B8B6AD]" />Site left clean</div>
-                <div className="mt-1 grid grid-cols-3 gap-1"><span className="h-10 rounded-md bg-[#CFE8DC]" /><span className="h-10 rounded-md bg-[#BFDCCB]" /><span className="inline-flex h-10 items-center justify-center rounded-md border-[1.5px] border-dashed border-[#B8B6AD] text-sm text-faint">+</span></div>
+                <div className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded border-[1.5px] border-[#B4B9C1]" />Site left clean</div>
+                <div className="mt-1 grid grid-cols-3 gap-1"><span className="h-10 rounded-md bg-[#CFE8DC]" /><span className="h-10 rounded-md bg-[#BFDCCB]" /><span className="inline-flex h-10 items-center justify-center rounded-md border-[1.5px] border-dashed border-[#B4B9C1] text-sm text-faint">+</span></div>
                 <div className="text-[8px] text-faint">Photos attach to the customer&rsquo;s record</div>
                 <MiniButton>Mark done</MiniButton>
               </MiniPhone>
@@ -225,12 +225,12 @@ export default function HomePage() {
             ].map(([t, b, href]) => (
               <Link key={t} href={href} className="flex flex-col gap-2.5 rounded-2xl border border-white/15 p-6 transition-colors hover:border-brand-300/60 hover:bg-white/5">
                 <h3 className="text-lg font-extrabold text-white">{t}</h3>
-                <p className="text-[15px] leading-relaxed text-[#B8B6AD]">{b}</p>
+                <p className="text-[15px] leading-relaxed text-[#B4B9C1]">{b}</p>
               </Link>
             ))}
           </div>
           <div className="flex flex-col gap-3">
-            <span className="text-[13px] font-extrabold uppercase tracking-[0.8px] text-[#B8B6AD]">Also included</span>
+            <span className="text-[13px] font-extrabold uppercase tracking-[0.8px] text-[#B4B9C1]">Also included</span>
             <div className="flex flex-wrap gap-2">
               {FEATURE_CHIPS.map((c) => (
                 <Link key={c.label} href={`/features#${c.id}`} className="rounded-full border border-white/30 px-3.5 py-2 text-sm font-bold text-white hover:bg-white/10">

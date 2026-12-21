@@ -19,12 +19,12 @@ export function BrowserMock({ jobs }: { jobs: string[] }) {
   ]
   return (
     <div className="overflow-hidden rounded-[14px] bg-white shadow-float" aria-hidden="true">
-      <div className="flex h-9 items-center gap-1.5 border-b border-line bg-[#F2F1EC] px-3.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E3DB]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E3DB]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E3DB]" />
+      <div className="flex h-9 items-center gap-1.5 border-b border-line bg-[#F3F4F6] px-3.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#E1E4E8]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E1E4E8]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E1E4E8]" />
         <span className="ml-3 rounded-md bg-white px-2.5 py-0.5 text-[11px] text-faint">app.servienza.com/menu/schedules/job-schedule</span>
       </div>
       <div className="flex h-[340px]">
-        <div className="flex w-[150px] flex-col gap-0.5 border-r border-line bg-[#F2F1EC] p-2.5 text-[11px] font-semibold text-ink/80">
+        <div className="flex w-[150px] flex-col gap-0.5 border-r border-line bg-[#F3F4F6] p-2.5 text-[11px] font-semibold text-ink/80">
           <div className="mb-2 flex items-center gap-2 px-2 py-1.5">
             <span className="inline-flex h-[22px] w-[22px] items-center justify-center rounded-md bg-brand-600 text-xs font-extrabold text-white">S</span>
             <span className="text-xs font-extrabold">Blue Wave Pools</span>
@@ -41,8 +41,8 @@ export function BrowserMock({ jobs }: { jobs: string[] }) {
             </div>
             <div className="flex gap-1 text-[10px] font-bold">
               <span className="rounded-md bg-brand-600 px-2 py-1 text-white">Timeline</span>
-              <span className="rounded-md bg-[#F2F1EC] px-2 py-1 text-ink/80">Live map</span>
-              <span className="rounded-md bg-[#F2F1EC] px-2 py-1 text-ink/80">5-day</span>
+              <span className="rounded-md bg-[#F3F4F6] px-2 py-1 text-ink/80">Live map</span>
+              <span className="rounded-md bg-[#F3F4F6] px-2 py-1 text-ink/80">5-day</span>
             </div>
           </div>
           <div className="grid grid-cols-[64px_repeat(4,minmax(0,1fr))] text-[9px] font-semibold text-faint">
@@ -67,7 +67,7 @@ function RowFragment({ row }: { row: { tech: string; blocks: { l: number; w: num
   return (
     <>
       <span className="font-bold">{row.tech}</span>
-      <div className="relative h-[26px] rounded-md bg-[#FAFAF8]">
+      <div className="relative h-[26px] rounded-md bg-[#F9FAFB]">
         {row.blocks.map((b) => (
           <span
             key={b.c}
@@ -97,7 +97,7 @@ export function PhoneMock({ jobs }: { jobs: string[] }) {
           <span className="text-[9px] text-faint">Tuesday</span>
           <span className="text-[15px] font-extrabold">Good morning, Maria</span>
         </div>
-        <div className="mx-3.5 flex rounded-lg bg-[#E9E8E1] p-0.5 text-[9px] font-bold">
+        <div className="mx-3.5 flex rounded-lg bg-[#E8EAED] p-0.5 text-[9px] font-bold">
           <span className="flex-1 rounded-md bg-brand-600 py-1.5 text-center text-white">Today</span>
           <span className="flex-1 py-1.5 text-center text-ink/80">Tomorrow</span>
           <span className="flex-1 py-1.5 text-center text-ink/80">Pick date</span>
@@ -121,7 +121,7 @@ export function PhoneMock({ jobs }: { jobs: string[] }) {
               {s.tags && (
                 <div className="mt-0.5 flex gap-1">
                   {s.tags.map((t) => (
-                    <span key={t} className="rounded bg-[#F2F1EC] px-1.5 py-0.5 text-[8px]">{t}</span>
+                    <span key={t} className="rounded bg-[#F3F4F6] px-1.5 py-0.5 text-[8px]">{t}</span>
                   ))}
                 </div>
               )}
@@ -159,8 +159,8 @@ export function MiniButton({ children }: { children: React.ReactNode }) {
 export function BrowserShot({ src, alt = 'Servienza web app: the schedule board in timeline view' }: { src: string; alt?: string }) {
   return (
     <div className="overflow-hidden rounded-[14px] bg-white shadow-float">
-      <div className="flex h-9 items-center gap-1.5 border-b border-line bg-[#F2F1EC] px-3.5" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E5E3DB]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E3DB]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E5E3DB]" />
+      <div className="flex h-9 items-center gap-1.5 border-b border-line bg-[#F3F4F6] px-3.5" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#E1E4E8]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E1E4E8]" /><span className="h-2.5 w-2.5 rounded-full bg-[#E1E4E8]" />
         <span className="ml-3 rounded-md bg-white px-2.5 py-0.5 text-[11px] text-faint">app.servienza.com/menu/schedules/job-schedule</span>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
