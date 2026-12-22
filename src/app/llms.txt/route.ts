@@ -2,6 +2,7 @@ import { SITE_NAME, SITE_TAGLINE, SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
 import { FREE_PLAN_LIVE, PLANS, TRIAL_DAYS, formatPrice } from '@/content/plans'
 import { TRADES } from '@/content/trades'
 import { FEATURES } from '@/content/features'
+import { LANDINGS } from '@/content/landings'
 import { COMPETITORS } from '@/content/competitors'
 import { allPosts } from '@/lib/blog'
 
@@ -45,6 +46,7 @@ ${posts}
 ## Key pages
 - [Home](${SITE_URL}/)
 - [Features](${SITE_URL}/features)
+${LANDINGS.map((l) => `- [${l.name}](${SITE_URL}/features/${l.slug}): ${l.description}`).join('\n')}
 - [Pricing](${SITE_URL}/pricing)
 - [Support](${SITE_URL}/support)
 - [Privacy](${SITE_URL}/privacy) · [Terms](${SITE_URL}/terms) · [SMS policy](${SITE_URL}/sms-opt-in)

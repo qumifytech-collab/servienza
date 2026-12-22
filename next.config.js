@@ -3,6 +3,10 @@ const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // Short addresses for the feature landing pages (used in ads); the query string carries over.
+      { source: '/invoicing', destination: '/features/invoicing', permanent: false },
+      { source: '/scheduling', destination: '/features/scheduling', permanent: false },
+      { source: '/checklists', destination: '/features/checklists', permanent: false },
       // Old comparison URLs from the previous site.
       { source: '/compare/servienza-vs-jobber', destination: '/compare/jobber', permanent: true },
       { source: '/compare/servienza-vs-housecall-pro', destination: '/compare/housecall-pro', permanent: true },

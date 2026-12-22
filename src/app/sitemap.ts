@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
 import { TRADES } from '@/content/trades'
 import { COMPETITORS } from '@/content/competitors'
+import { LANDINGS } from '@/content/landings'
 import { allPosts } from '@/lib/blog'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page('/', 1, 'weekly'),
     page('/features', 0.9),
+    ...LANDINGS.map((l) => page(`/features/${l.slug}`, 0.8)),
     page('/pricing', 0.9),
     page('/industries', 0.8),
     ...TRADES.map((t) => page(`/industries/${t.slug}`, 0.8)),
