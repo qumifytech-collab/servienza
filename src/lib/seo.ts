@@ -18,9 +18,9 @@ export function pageMetadata(opts: { title: string; description: string; path: s
       url,
       siteName: SITE_NAME,
       type: 'website',
-      images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: `${SITE_URL}/og-image2.png`, width: 1200, height: 630, alt: SITE_NAME }],
     },
-    twitter: { card: 'summary_large_image', title, description: opts.description, images: [`${SITE_URL}/og-image.png`] },
+    twitter: { card: 'summary_large_image', title, description: opts.description, images: [`${SITE_URL}/og-image2.png`] },
   }
 }
 
@@ -58,7 +58,7 @@ export function organizationJsonLd() {
     name: SITE_NAME,
     legalName: LEGAL_ENTITY,
     url: SITE_URL,
-    logo: `${SITE_URL}/og-image.png`,
+    logo: `${SITE_URL}/og-image2.png`,
     description: SITE_TAGLINE,
     email: SUPPORT_EMAIL,
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email: SUPPORT_EMAIL, availableLanguage: ['English'] }],
@@ -124,9 +124,9 @@ export function blogPostingJsonLd(p: { slug: string; title: string; description:
     dateModified: p.updated ?? p.date,
     url: `${SITE_URL}/blog/${p.slug}`,
     mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
-    image: p.image ? `${SITE_URL}${p.image}` : `${SITE_URL}/og-image.png`,
+    image: p.image ? `${SITE_URL}${p.image}` : `${SITE_URL}/og-image2.png`,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-image.png` } },
+    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-image2.png` } },
   }
 }
 

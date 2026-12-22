@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   description: SITE_TAGLINE,
   applicationName: SITE_NAME,
-  openGraph: { siteName: SITE_NAME, type: 'website', images: ['/og-image.png'] },
+  openGraph: { siteName: SITE_NAME, type: 'website', images: ['/og-image2.png'] },
   twitter: { card: 'summary_large_image' },
 }
 
