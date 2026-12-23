@@ -4,6 +4,7 @@ import { TRADES } from '@/content/trades'
 import { COMPETITORS } from '@/content/competitors'
 import { LANDINGS } from '@/content/landings'
 import { allPosts } from '@/lib/blog'
+import { CAMPAIGNS, CAMPAIGN_LANGS } from '@/content/campaigns'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/pricing', 0.9),
     page('/industries', 0.8),
     ...TRADES.map((t) => page(`/industries/${t.slug}`, 0.8)),
+    ...Object.values(CAMPAIGNS).map((c) => page(`/${c.slug}`, 0.85)),
+    ...Object.values(CAMPAIGNS).flatMap((c) => CAMPAIGN_LANGS.map((l) => page(`/${c.slug}/${l}`, 0.6))),
     ...COMPETITORS.map((c) => page(`/compare/${c.slug}`, 0.6)),
     page('/blog', 0.7, 'weekly'),
     ...allPosts().map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date((p.updated ?? p.date) + 'T12:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.6 })),

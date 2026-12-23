@@ -7,6 +7,9 @@ const nextConfig = {
       { source: '/invoicing', destination: '/features/invoicing', permanent: false },
       { source: '/scheduling', destination: '/features/scheduling', permanent: false },
       { source: '/checklists', destination: '/features/checklists', permanent: false },
+      // The marine brochure page was first built at /boatService; any capitalisation of that lands here.
+      { source: '/boatService', destination: '/boat-service', permanent: false },
+      { source: '/boatService/:lang', destination: '/boat-service/:lang', permanent: false },
       // Old comparison URLs from the previous site.
       { source: '/compare/servienza-vs-jobber', destination: '/compare/jobber', permanent: true },
       { source: '/compare/servienza-vs-housecall-pro', destination: '/compare/housecall-pro', permanent: true },
