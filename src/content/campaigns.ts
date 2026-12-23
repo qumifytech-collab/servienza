@@ -104,9 +104,8 @@ export const CAMPAIGNS: Record<string, Campaign> = {
     description: 'Scheduling, estimates, invoices and payments for small service businesses. A real person helps you set Servienza up.',
     headline: 'Your jobs, customers and invoices in one place.',
     sub: 'Schedule the work, send estimates, keep notes and photos, and get paid, from your phone or your computer. A real person helps you set it up.',
-    heroImage: '/hero_image.jpg',
-    heroAlt: 'A service professional on a job site',
-    heroFocus: 'top',
+    heroImage: '/general-hero.jpg',
+    heroAlt: 'A service professional in a hard hat and safety vest on a job site',
     proof: 'Built for the people who do the work and run the business.',
     benefits: [
       { icon: 'calendar', title: 'See the day clearly', body: 'One-time jobs and repeat visits on one schedule, with the address, notes and checklist for each stop.' },
