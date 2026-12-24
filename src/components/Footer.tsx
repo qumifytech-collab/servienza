@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Logo } from './Logo'
 import { TRADES } from '@/content/trades'
 import { COMPETITORS } from '@/content/competitors'
-import { SUPPORT_EMAIL, SUPPORT_HOURS, LEGAL_ENTITY } from '@/lib/site'
+import { SUPPORT_EMAIL, SUPPORT_HOURS, LEGAL_ENTITY, WHATSAPP_NUMBER, whatsappUrl } from '@/lib/site'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -15,6 +15,14 @@ export default function Footer() {
             <p className="text-sm leading-relaxed">Software for people who do the work themselves.</p>
             <p className="text-sm leading-relaxed">
               <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#B4B9C1] hover:text-white">{SUPPORT_EMAIL}</a>
+              {WHATSAPP_NUMBER && (
+                <>
+                  {' · '}
+                  <a href={whatsappUrl()} target="_blank" rel="noopener" className="text-[#B4B9C1] hover:text-white">
+                    WhatsApp
+                  </a>
+                </>
+              )}
               <br />
               {SUPPORT_HOURS}
             </p>

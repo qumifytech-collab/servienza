@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import SupportChatButton from './SupportChatButton'
 import SetupDemoButton from './SetupDemoButton'
+import { WHATSAPP_NUMBER, whatsappUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Support — Servienza',
@@ -131,10 +132,25 @@ export default function SupportPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <Card
             title="Chat with us"
-            action={<SupportChatButton />}
+            action={
+              <div className="flex flex-wrap gap-2">
+                <SupportChatButton />
+                {WHATSAPP_NUMBER && (
+                  <a
+                    href={whatsappUrl('Hi Servienza — I have a question about ')}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-slate-400"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.1A8 8 0 1 1 21 12z" /></svg>
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+            }
           >
             Live during {SUPPORT_HOURS}. Outside those hours, leave a message and we reply by email
-            first thing.
+            first thing. Prefer WhatsApp? Message us there — same people, same hours.
           </Card>
           <Card
             title="Email support"

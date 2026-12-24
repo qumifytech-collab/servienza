@@ -20,6 +20,12 @@ export const CAL_URL = `https://cal.com/${CAL_LINK}`
 export const SETUP_CALL_MINUTES = 30
 
 export const SUPPORT_EMAIL = 'at@servienza.com'
+/** WhatsApp Business number in E.164 digits only (no +, spaces or dashes). Empty string hides every WhatsApp button. */
+export const WHATSAPP_NUMBER = '15619755547'
+/** Click-to-chat link; `text` is prefilled in the visitor's composer. */
+export function whatsappUrl(text = 'Hi Servienza — ') {
+  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}` : ''
+}
 export const SUPPORT_HOURS = 'Monday–Friday, 8am–6pm ET'
 
 export const APP_STORE_URL = 'https://apps.apple.com/app/servienza/id6827989036' // live 21 Nov 2026
