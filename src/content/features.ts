@@ -36,7 +36,7 @@ export const FEATURES: Feature[] = [
     eyebrow: 'Online booking',
     question: 'Can customers book a job online?',
     answer:
-      'Yes, on both plans. Put a Book now button on your website, or share a link to your booking page. The customer picks a service, enters their address, and chooses a day and an arrival window from the times you actually have open. The time is held while the request waits for you, and nothing is booked until you approve it in the web app.',
+      'Yes, on both plans. Put a Book now button on your website, or share a link to your booking page. The customer picks a service, enters their address, and picks a day on a calendar and an arrival window from the times you actually have open. The time is held while the request waits for you, and nothing is booked until you approve it in the web app.',
     bullets: [
       'You choose which services can be booked, and whether prices show',
       'Open times come from your schedule and working hours',
@@ -45,8 +45,8 @@ export const FEATURES: Feature[] = [
       'You approve, change the time or decline, and the customer gets your answer by email, or by text on the Team plan if they agreed to texts',
     ],
     shots: [
-      { label: 'Picking a day and time', kind: 'web', address: 'your website', src: '/screens/customer-booking-time.jpg', alt: 'Servienza online booking open over a cleaning company\'s website: the customer has picked Tuesday, January 12 and the 10 AM to 12 PM arrival window' },
-      { label: 'The same step on a phone', kind: 'phone', src: '/screens/customer-booking-time-phone.png', alt: 'Servienza online booking on a phone: open days, arrival windows and a Call me option if none of the times work' },
+      { label: 'Picking a day and time', kind: 'web', address: 'your website', src: '/screens/customer-booking-time.jpg', alt: 'Servienza online booking open over a cleaning company\'s website: a calendar with the open days in green, Tuesday, January 12 picked, and the 10 AM to 12 PM arrival window chosen beside it' },
+      { label: 'The same step on a phone', kind: 'phone', src: '/screens/customer-booking-time-phone.png', alt: 'Servienza online booking on a phone: the calendar open over the page, with the open days in green and Tuesday, January 12 picked' },
     ],
   },
   {
