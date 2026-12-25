@@ -1,12 +1,13 @@
 ---
-title: Is there a free app for a solo pool service business with scheduling, estimates, invoicing and QuickBooks?
-description: Yes. Servienza's owner-only plan is free forever and covers a one-person pool route — recurring stops, chemical readings, estimates, invoices with a pay link and QuickBooks Online sync. Here is exactly what is free and what is not.
+title: Is there a free app for a solo pool service business with scheduling, estimates and invoicing?
+description: Yes. Servienza's owner-only plan is free forever and covers a one-person pool route — recurring stops, chemical readings, estimates and invoices with a pay link. Here is exactly what is free and what is not.
 date: 2026-12-15
+updated: 2026-12-25
 trade: pool-service
-tags: [pool service, free software, QuickBooks]
+tags: [pool service, free software]
 ---
 
-**Short answer: yes.** Servienza has a Free plan for a business with one user — the owner — and it is free for as long as you use it, not a trial. It runs on iPhone, Android and the web, and it includes scheduling, estimates, invoicing and QuickBooks Online sync.
+**Short answer: yes.** Servienza has a Free plan for a business with one user — the owner — and it is free for as long as you use it, not a trial. It runs on iPhone, Android and the web, and it includes scheduling, estimates and invoicing. QuickBooks Online sync is on the paid Team plan.
 
 ## What a one-person pool business gets for $0
 
@@ -14,30 +15,30 @@ tags: [pool service, free software, QuickBooks]
 - **A checklist on every visit.** Chlorine, pH, alkalinity, salt, what you added, with photos, saved to that pool so you can find it later.
 - **Estimates the customer approves on their phone.** Build it from your price list, add photos of the pump, send. They open a link and sign by typing their name. No app for them to install.
 - **Invoices with a pay link.** One invoice a month per pool, priced per visit or as a flat monthly amount, with repairs and chemicals on the same bill. The customer pays by card through Stripe.
-- **QuickBooks Online sync.** Customers and invoices go to QuickBooks, on the Free plan too.
 - **Unlimited customers.** There is no cap on pools, visits, estimates or invoices.
 
 ![The owner's day in the phone app: today's stops in order.](/screens/mobile-my-day.png)
 
 ## What is not on the Free plan
 
-Four things cost us money every time they are used, or only matter once you have a second person, so they are on the Team plan ($99 a month for two people):
+Five things are on the Team plan ($99 a month for two people):
 
 - Text messages to customers ("on the way", "job done")
 - A business phone number that turns missed-call voicemails into text
 - Putting the day's stops in the best driving order
 - The live map of technicians
+- QuickBooks Online sync for customers and invoices
 
 Technicians cannot sign in on the Free plan. It is for the owner working alone.
 
 ## Two details worth knowing before you choose
 
-1. **QuickBooks Online, not Desktop.** If your bookkeeper is on QuickBooks Desktop, this sync will not help you.
+1. **QuickBooks sync is paid, and Online only.** It comes with the Team plan. If your bookkeeper is on QuickBooks Desktop, it will not help you.
 2. **Card fees are Stripe's.** Servienza adds nothing on top of Stripe's card rate. Recording cash and checks is free.
 
 ## You also get 60 days of the paid plan
 
-Every new account starts with 60 days of the Team plan, no credit card. That lets you try route ordering and customer texts on your own route. If you never add a card, the account moves to Free on its own. Nothing is deleted and you are not locked out.
+Every new account starts with 60 days of the Team plan, no credit card. That lets you try route ordering, customer texts and QuickBooks sync on your own route. If you never add a card, the account moves to Free on its own. Nothing is deleted and you are not locked out.
 
 ## Setting it up
 

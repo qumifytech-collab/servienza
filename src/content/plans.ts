@@ -3,6 +3,7 @@
  * Decisions as of 12 Nov 2026 (plan-costing handoff), all confirmed: Free owner-only plan (not built
  * yet — see FREE_PLAN_LIVE), $99/mo for two technicians with every feature, $25/mo per extra seat,
  * 60-day trial, trial that ends unpaid drops to Free. No email ceiling is advertised.
+ * QuickBooks sync moved from Free to Team on 25 Dec 2026.
  */
 
 export const TRIAL_DAYS = 60
@@ -63,12 +64,11 @@ export const PLANS: Plan[] = [
       'Estimates customers approve and sign online',
       'Custom checklists per job type — readings with ideal ranges, photos, sign-off',
       'Invoices with pay links (Stripe)',
-      'QuickBooks Online sync',
       'Customer records, agreements and documents — kept forever',
       'Phone app + web app',
       `Servienza AI assistant (early access): ${AI_FREE_MONTHLY_REQUESTS} requests a month`,
     ],
-    locked: ['Missed-call number with voicemail as text', 'Customer text messages', 'Best-route planning and drive times', 'Live technician map'],
+    locked: ['Missed-call number with voicemail as text', 'Customer text messages', 'Best-route planning and drive times', 'Live technician map', 'QuickBooks Online sync'],
     footnote: 'Free forever. Invoices, agreements and estimates are never deleted. Storage of service photos and reports on the Free plan may be limited in future; nothing is removed today.',
   },
   {
@@ -87,6 +87,7 @@ export const PLANS: Plan[] = [
       'Customer texts: on the way, job done, invoice and pay links',
       'Best-route planning and drive-time warnings',
       'Live technician map',
+      'QuickBooks Online sync: customers and invoices',
       'Servienza AI assistant (early access), with a higher monthly allowance than Free once you subscribe',
       'Priority chat support',
     ],

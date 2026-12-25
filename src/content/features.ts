@@ -198,7 +198,7 @@ export const FEATURES: Feature[] = [
     eyebrow: 'QuickBooks',
     question: 'Does it work with QuickBooks?',
     answer:
-      'Yes — QuickBooks Online. Connect it once and customers and invoices sync over, so your bookkeeper sees the same invoices you do. Tax rates can come from QuickBooks too.',
+      'Yes — QuickBooks Online. Connect it once and customers and invoices sync over, so your bookkeeper sees the same invoices you do. Tax rates can come from QuickBooks too. It is part of the Team plan.',
     bullets: ['Customers and invoices', 'Tax rates from QuickBooks', 'Connect in two clicks'],
     shots: [{ label: 'Web — Integration settings: Stripe and QuickBooks Online connected', kind: 'web', src: '/screens/web-quickbooks.jpg', alt: 'Servienza integration settings: Stripe connected with payouts active; QuickBooks Online connected to the company file with Sync Customers and Sync Invoices switched on, default product and default sales tax rate chosen, and last-sync counts' }],
   },

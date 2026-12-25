@@ -11,13 +11,13 @@ const PRICE = formatPrice(PAID.monthly)
 
 export const metadata: Metadata = pageMetadata({
   title: `Pricing — ${PRICE}/month for two technicians, ${TRIAL_DAYS}-day free trial`,
-  description: `Servienza costs ${PRICE} a month for a business with up to two technicians, with missed-call voicemail-to-text, customer texting, route planning and live tracking included. ${FREE_PLAN_LIVE ? 'A free owner-only plan covers scheduling, estimates, invoicing and QuickBooks. ' : ''}${TRIAL_DAYS}-day free trial, no card, no contract.`,
+  description: `Servienza costs ${PRICE} a month for a business with up to two technicians, with missed-call voicemail-to-text, customer texting, route planning, live tracking and QuickBooks sync included. ${FREE_PLAN_LIVE ? 'A free owner-only plan covers scheduling, estimates and invoicing. ' : ''}${TRIAL_DAYS}-day free trial, no card, no contract.`,
   path: '/pricing',
 })
 
 const PRICING_FAQ = [
   { q: 'What counts as a technician?', a: 'Anyone who logs in and works jobs — including you. Customers never need a login, so they don’t count.' },
-  { q: 'What happens when the trial ends?', a: `After ${TRIAL_DAYS} days you add a card to stay on the Team plan. If you don’t, your account moves to the Free plan — nothing is deleted and you keep working; the texting, missed-call and routing features switch off until you upgrade.` },
+  { q: 'What happens when the trial ends?', a: `After ${TRIAL_DAYS} days you add a card to stay on the Team plan. If you don’t, your account moves to the Free plan — nothing is deleted and you keep working; the texting, missed-call, routing and QuickBooks features switch off until you upgrade. If QuickBooks was connected, the connection and its settings are kept and syncing resumes when you upgrade.` },
   { q: 'I only want the Free plan. Do I still get the trial?', a: `Yes — every account starts with ${TRIAL_DAYS} days of Team so you can see the texting and missed-call features with your own customers. If they aren’t for you, do nothing: you move to Free automatically, with everything you entered intact.` },
   { q: 'What happens if I hit the text or voicemail limit?', a: 'You get a notice, and that’s all. Voicemails are still recorded and listed, just without the typed-out transcript. Pay links switch to email, and alerts to your team go by push and email. Login codes are never counted or blocked. Limits reset on the 1st.' },
   { q: 'Why have limits at all?', a: 'Texts and transcription cost us per message. The limits are set well above what a two-person business uses in a normal month; they exist so one unusual month doesn’t change the flat price for everyone.' },
@@ -44,9 +44,9 @@ export default function PricingPage() {
         <Container className="flex flex-col items-center gap-5 pb-8 pt-10 text-center sm:pt-16">
           <h1 className="max-w-[760px] text-[38px] font-extrabold leading-[1.05] tracking-[-1.2px] sm:text-[54px] sm:tracking-[-1.6px]">How much does Servienza cost?</h1>
           <p className="max-w-[780px] text-[17px] font-semibold leading-relaxed sm:text-[19px]">
-            Servienza costs <b>{PRICE} a month for up to two technicians</b>, with missed-call voicemail-to-text, customer texting, route planning and live tracking included.
+            Servienza costs <b>{PRICE} a month for up to two technicians</b>, with missed-call voicemail-to-text, customer texting, route planning, live tracking and QuickBooks sync included.
             {FREE_PLAN_LIVE ? (
-              <> If it&rsquo;s just you, the <b>Free plan</b> covers scheduling, estimates, invoicing and QuickBooks at no cost, forever.</>
+              <> If it&rsquo;s just you, the <b>Free plan</b> covers scheduling, estimates and invoicing at no cost, forever.</>
             ) : (
               <> A free owner-only plan is coming.</>
             )}{' '}
@@ -65,7 +65,7 @@ export default function PricingPage() {
         <Container className="flex flex-col gap-7">
           <div className="flex max-w-[680px] flex-col gap-2.5">
             <H2 className="sm:text-[34px]">What&rsquo;s the difference?</H2>
-            <Lead>The {FREE.name} plan runs the business; the {PAID.name} plan adds the things that cost us per use — phone and text — plus routing and the live map.</Lead>
+            <Lead>The {FREE.name} plan runs the business; the {PAID.name} plan adds the things that cost us per use — phone and text — plus routing, the live map and QuickBooks sync.</Lead>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full min-w-[640px] border-collapse text-[15px]">
@@ -84,13 +84,13 @@ export default function PricingPage() {
                   ['Online booking on your website or by link', '✓ · confirmed by email', '✓ · confirmed by text or email'],
                   ['Phone app + web app', '✓', '✓'],
                   ['Pay links on invoices (Stripe)', '✓', '✓'],
-                  ['QuickBooks Online sync', '✓', '✓'],
                   ['Agreements with e-sign, documents', '✓', '✓'],
                   ['Servienza AI assistant (early access)', `✓ · ${AI_FREE_MONTHLY_REQUESTS} requests/mo`, `✓ · ${AI_FREE_MONTHLY_REQUESTS}/mo during the trial, more once you subscribe`],
                   ['Missed calls: your own number, voicemail as text', '—', '✓ · 50 transcripts/mo'],
                   ['Customer text messages', '—', '✓ · 300/mo'],
                   ['Best-route planning and drive times', '—', '✓'],
                   ['Live technician map', '—', '✓'],
+                  ['QuickBooks Online sync', '—', '✓'],
                   ['Setup call and data import', '✓', '✓'],
                 ].map(([f, a, b]) => (
                   <tr key={f} className="border-b border-line last:border-0">

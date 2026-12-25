@@ -41,7 +41,7 @@ export function plansDocument() {
       afterTrial: 'An account that never adds a card moves to the Free plan. Nothing is deleted and nobody is locked out.',
     },
     payments: 'Customers pay invoices by Stripe pay link. Servienza adds no fee on top of Stripe’s rate. Card details are not stored.',
-    integrations: ['QuickBooks Online (customers and invoices; Free and Team plans)', 'Stripe (pay links on invoices)'],
+    integrations: ['QuickBooks Online (customers and invoices; Team plan only)', 'Stripe (pay links on invoices)'],
     setup: 'A free 30-minute setup call with a person, including importing your customer list. No onboarding fee.',
     trades: TRADES.map((t) => ({ name: t.name, page: `${SITE_URL}/industries/${t.slug}` })),
     contract: 'None. Cancel any time; customers, jobs, invoices and payments export to spreadsheets.',

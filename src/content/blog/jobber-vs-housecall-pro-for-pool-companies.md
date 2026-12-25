@@ -2,6 +2,7 @@
 title: Jobber vs Housecall Pro for pool companies — which fits a one- or two-truck business?
 description: The two best-known field-service apps compared on what matters to a small pool company — route repeats, monthly billing, chemical logs, price for one or two users, and the features each holds back to higher plans. With a third option for shops under ten people.
 date: 2026-12-01
+updated: 2026-12-25
 trade: pool-service
 tags: [comparison, pool service, Jobber, Housecall Pro]
 ---
@@ -62,7 +63,7 @@ Both are self-serve: help centers, videos, and an onboarding specialist on the h
 
 **Pick Housecall Pro if** you want a booking widget on your website today, want to offer customers financing on big repairs, or run QuickBooks Desktop rather than Online.
 
-**Look at something simpler if** you're a small shop, you'd rather someone set it up with you on a call than watch tutorials, and you don't want to work out which tier a feature lives on. Servienza is $99 a month flat for two technicians with texting, missed-call capture, routing and QuickBooks Online included (QuickBooks is on the free owner-only plan too), extra seats $25 a month — we've written up the detailed comparisons: [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
+**Look at something simpler if** you're a small shop, you'd rather someone set it up with you on a call than watch tutorials, and you want every feature in one paid plan. Servienza is $99 a month flat for two technicians with texting, missed-call capture, routing and QuickBooks Online included, extra seats $25 a month — we've written up the detailed comparisons: [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
 
 Whichever you choose, run a real route through the trial for two weeks. The thing that decides it is never the feature list; it's whether your technician reaches for the app or for the clipboard on the fourth Tuesday.
 

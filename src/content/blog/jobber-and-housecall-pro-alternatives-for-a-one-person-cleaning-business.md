@@ -15,7 +15,7 @@ Competitor figures are from their own pricing pages as we checked them on Novemb
 
 | | One-user price | Free plan | QuickBooks sync on that plan | Setup |
 |---|---|---|---|---|
-| Servienza Free | $0 | Yes, no time limit | Yes (QuickBooks Online) | Free call with a person |
+| Servienza Free | $0 | Yes, no time limit | No, on the Team plan ($99/mo) | Free call with a person |
 | Jobber Core | $49/mo ($29 billed yearly) | No | No, starts on Connect | Self-serve |
 | Housecall Pro Basic | $79/mo ($59 billed yearly) | No | No, starts on Essentials | Self-serve |
 
@@ -26,20 +26,19 @@ Competitor figures are from their own pricing pages as we checked them on Novemb
 - **Estimates** for deep cleans and move-outs that the client approves from a link.
 - **Invoices with a pay link.** One invoice a month for a recurring client, flat price or hourly, paid by card through Stripe. Servienza adds no fee on top of Stripe's rate.
 - **Client records.** Alarm codes, key notes, every visit and invoice, kept for good.
-- **QuickBooks Online sync** for customers and invoices.
 - **Unlimited clients.** No cap on jobs or invoices.
 
 You do not need a computer. Everything is in the phone app, on iPhone and Android.
 
 ## What the Free plan leaves out
 
-Text messages to clients, a business number for missed calls, route ordering and the live map are on the Team plan: $99 a month for two people, $25 for each person after that. When you hire your first cleaner, that is the plan you move to, and nothing has to be re-entered.
+Text messages to clients, a business number for missed calls, route ordering, the live map and QuickBooks Online sync are on the Team plan: $99 a month for two people, $25 for each person after that. When you hire your first cleaner, that is the plan you move to, and nothing has to be re-entered.
 
 Every new account starts with 60 days of Team, no credit card, so you can try the "on the way" texts with real clients before deciding.
 
 ## What "free setup help" means
 
-On a 30-minute call a person sets up your account with you: your services and prices, your recurring clients, your Stripe and QuickBooks connections. Send a spreadsheet or an export from your current app beforehand and your client list is loaded for you. There is no onboarding fee, on Free or on Team.
+On a 30-minute call a person sets up your account with you: your services and prices, your recurring clients, your Stripe connection, and QuickBooks if you are on Team. Send a spreadsheet or an export from your current app beforehand and your client list is loaded for you. There is no onboarding fee, on Free or on Team.
 
 ## When Jobber or Housecall Pro is the better choice
 
