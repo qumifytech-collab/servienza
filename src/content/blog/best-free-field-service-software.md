@@ -2,6 +2,7 @@
 title: The best free field service software (that's actually free)
 description: Free field-service software usually means a 14-day trial or a plan that can't send an invoice. Here's what the free options really include for a one-person service business, what each holds back, and when a free plan is enough.
 date: 2026-12-06
+updated: 2026-12-25
 tags: [free software, comparison, getting started]
 ---
 
@@ -35,7 +36,7 @@ Not field-service software, but worth naming because so many one-person business
 
 ![The owner's day on the Free plan: schedule, estimates and invoices from the phone.](/screens/mobile-my-day.png)
 
-Our own: the owner-only plan is free forever, not a trial — scheduling, recurring jobs, estimates with e-signature, invoices with a Stripe pay link, customer records with photos and notes, QuickBooks Online sync. What it leaves out is the stuff that costs us money per use or is about a team: customer texting, the business phone line with missed-call capture, technician logins, live map and route ordering. Those are on the Team plan ($99/mo flat for two technicians, extra seats $25). Best for: a one-person business that invoices and schedules every day and wants to add a technician later without changing tools. [See what's in each plan](/pricing).
+Our own: the owner-only plan is free forever, not a trial — scheduling, recurring jobs, estimates with e-signature, invoices with a Stripe pay link, customer records with photos and notes. What it leaves out: customer texting, the business phone line with missed-call capture, technician logins, live map, route ordering and QuickBooks Online sync. Those are on the Team plan ($99/mo flat for two technicians, extra seats $25). Best for: a one-person business that invoices and schedules every day and wants to add a technician later without changing tools. [See what's in each plan](/pricing).
 
 ## How to choose a free plan
 

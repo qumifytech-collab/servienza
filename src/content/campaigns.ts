@@ -306,7 +306,7 @@ export const CAMPAIGNS: Record<string, Campaign> = {
       { q: 'Can I quote by the hour and by the item?', a: 'Yes. Your price list can hold hourly rates, flat-rate items and materials.' },
       { q: 'Can customers approve estimates online?', a: 'Yes. They can approve and sign on their phone without downloading an app.' },
       { q: 'What about calls I miss while I’m on a job?', a: 'On the Team plan you get a business number. A missed call leaves a voicemail you can read as text, matched to the customer when the number is known.' },
-      { q: 'Does it sync with QuickBooks?', a: 'Yes. QuickBooks Online sync is included on both plans.' },
+      { q: 'Does it sync with QuickBooks?', a: 'Yes. QuickBooks Online sync is part of the Team plan, and you can try it during the 60-day trial.' },
     ],
     i18n: {
       es: {

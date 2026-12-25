@@ -2,6 +2,7 @@
 title: A handyman invoicing and scheduling app that takes card payments through Stripe with no extra platform fee
 description: Servienza sends a Stripe pay link with every invoice and adds no fee of its own on top of Stripe's card rate. It is free for a one-person handyman business. How the payment side works, and what it does not do.
 date: 2026-12-15
+updated: 2026-12-25
 trade: handyman
 tags: [handyman, payments, Stripe]
 ---
@@ -32,7 +33,6 @@ Two things to know:
 - **Estimates in five minutes.** Pick items from your price list, add photos of the problem, send. The customer approves and signs on their phone.
 - **A calendar for odd jobs.** Drag a two-hour job into Thursday afternoon; the board warns you if it collides with another one.
 - **Customer records.** Every address, photo, estimate and invoice for a customer in one place.
-- **QuickBooks Online sync** for customers and invoices.
 
 All of that is on the Free plan, which is for the owner working alone, with unlimited customers.
 
@@ -40,7 +40,7 @@ All of that is on the Free plan, which is for the owner working alone, with unli
 
 ## What costs money
 
-The Team plan is $99 a month for two people and adds customer text messages, a business number that turns missed-call voicemails into text, best-route ordering and a live map. Every new account gets 60 days of Team free, with no credit card, and falls back to Free if you never add one.
+The Team plan is $99 a month for two people and adds customer text messages, a business number that turns missed-call voicemails into text, best-route ordering, a live map and QuickBooks Online sync for customers and invoices. Every new account gets 60 days of Team free, with no credit card, and falls back to Free if you never add one.
 
 ## Where it is not the right pick
 

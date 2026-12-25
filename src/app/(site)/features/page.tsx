@@ -9,7 +9,7 @@ import ShotCarousel from '@/components/ShotCarousel'
 export const metadata: Metadata = pageMetadata({
   title: 'Features — everything Servienza does, in plain English',
   description:
-    'Scheduling with double-booking warnings, best-route planning, a technician phone app, missed-call voicemail-to-text, estimates with e-sign and deposits, invoices with pay links and automatic reminders, QuickBooks sync and more — every feature on every plan.',
+    'Scheduling with double-booking warnings, best-route planning, a technician phone app, missed-call voicemail-to-text, estimates with e-sign and deposits, invoices with pay links and automatic reminders, QuickBooks sync and more.',
   path: '/features',
 })
 

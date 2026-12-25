@@ -129,7 +129,6 @@ function PlanCards() {
     'Estimates customers approve online, with deposits',
     'Checklists, notes and photos on every job',
     'Invoices with pay links; one monthly bill for repeat visits',
-    'QuickBooks Online sync',
     'Phone app and web app',
   ]
   const team = [
@@ -139,6 +138,7 @@ function PlanCards() {
     'Live technician map during working hours',
     'Customer texts: on the way, job done, invoice',
     'Your own business number, with missed-call voicemail as text',
+    'QuickBooks Online sync',
   ]
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -171,7 +171,7 @@ export default function CampaignLanding({ slug }: { slug: string }) {
     ...campaign.faq,
     {
       q: 'What is free, and what needs the Team plan?',
-      a: `The Free plan is for one owner and includes scheduling, repeat visits, estimates, checklists, invoices with pay links and QuickBooks Online sync. Team is $${TEAM.monthly} a month with ${TEAM.seats} technicians included, and adds technician logins, best-route planning, the live technician map, customer texts and a business number with missed-call voicemail as text. Every new account starts with ${TRIAL_DAYS} days of Team, with no card needed.`,
+      a: `The Free plan is for one owner and includes scheduling, repeat visits, estimates, checklists and invoices with pay links. Team is $${TEAM.monthly} a month with ${TEAM.seats} technicians included, and adds technician logins, best-route planning, the live technician map, customer texts, a business number with missed-call voicemail as text, and QuickBooks Online sync. Every new account starts with ${TRIAL_DAYS} days of Team, with no card needed.`,
     },
   ]
 
@@ -216,7 +216,7 @@ export default function CampaignLanding({ slug }: { slug: string }) {
               <H2>Everything after the job belongs in the same place.</H2>
               <Lead>Servienza is a phone app for the field and a web app for the office, with a real person helping you get started.</Lead>
             </div>
-            <CheckList items={['Scheduling and repeat visits', 'Customer notes, photos and documents', 'Estimates customers approve online', 'Invoices with secure payment links', 'QuickBooks Online sync']} />
+            <CheckList items={['Scheduling and repeat visits', 'Customer notes, photos and documents', 'Estimates customers approve online', 'Invoices with secure payment links', 'QuickBooks Online sync (Team plan)']} />
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {campaign.benefits.map((benefit) => (

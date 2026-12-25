@@ -15,7 +15,7 @@ export const metadata: Metadata = {
  * Awaiting lawyer review; §19 carries a LAWYER comment. The same text is served to the apps from
  * wonderpool-api resources/legal/terms.md — keep the two in step.
  */
-const LAST_UPDATED = 'November 17, 2026'
+const LAST_UPDATED = 'December 25, 2026'
 const SUPPORT_EMAIL = 'at@servienza.com'
 const BUSINESS_NAME = 'Servienza'
 const LEGAL_ENTITY = 'Qumify Technologies Inc.'
@@ -160,10 +160,10 @@ export default function TermsPage() {
         <Section id="plans" title="3. Plans, trial and billing">
           <p>
             <strong>Free plan.</strong> One login (the owner), unlimited customers, scheduling, estimates,
-            invoices with pay links, QuickBooks sync, agreements and documents, free for as long as you
-            like. Features that cost us per use — the business phone number with voicemail-to-text,
-            customer text messages, route optimisation and the live technician map — are shown with a
-            lock and switched off on Free. Technicians cannot sign in to a Free Company. Storage of job
+            invoices with pay links, agreements and documents, free for as long as you like. QuickBooks
+            sync and the features that cost us per use — the business phone number with
+            voicemail-to-text, customer text messages, route optimisation and the live technician
+            map — are part of the Team plan, and are shown with a lock and switched off on Free. Technicians cannot sign in to a Free Company. Storage of job
             photos and service reports on the Free plan may be limited in future; we will give notice
             before that happens and nothing is removed today.
           </p>
@@ -252,7 +252,9 @@ export default function TermsPage() {
           <p>
             <strong>Your data after cancelling.</strong> Moving to the Free plan deletes nothing: your
             customers, jobs, estimates, invoices, agreements, documents and photos stay in your account
-            and you keep working with them. Your {BUSINESS_NAME} business phone number is kept for 30
+            and you keep working with them. If you connected QuickBooks, syncing pauses while you are on
+            Free and what is already in QuickBooks stays there; changes you make in the meantime are
+            not sent. Your {BUSINESS_NAME} business phone number is kept for 30
             days after you leave the Team plan and then released, after which it may be assigned to
             someone else; voicemails already received stay in your account. If you want your account and
             data deleted entirely, email us from the owner’s address and we will do it within 30 days,

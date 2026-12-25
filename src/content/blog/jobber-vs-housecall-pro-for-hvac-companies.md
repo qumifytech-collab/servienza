@@ -2,6 +2,7 @@
 title: Jobber vs Housecall Pro for HVAC companies — the small-shop comparison
 description: For a one-to-three-technician HVAC company, the choice between Jobber and Housecall Pro comes down to maintenance agreements, what the entry plans leave out, and what two users actually cost. Here's the comparison, with a third option for shops that want setup done for them.
 date: 2026-12-06
+updated: 2026-12-25
 trade: hvac
 tags: [comparison, HVAC, Jobber, Housecall Pro]
 ---
@@ -59,7 +60,7 @@ Both sync to QuickBooks Online on their multi-user plans. Housecall Pro also sup
 
 **Housecall Pro** if online booking on your website, consumer financing or QuickBooks Desktop matter to you today.
 
-**Something simpler** if you're a small shop and want flat pricing with nothing held back by tier: Servienza is $99 a month for two technicians — agreements, invoicing, customer texts, missed-call capture and QuickBooks Online included — and your first account is set up with you on a call. The detailed comparisons are at [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
+**Something simpler** if you're a small shop and want one flat price with every feature in it: Servienza is $99 a month for two technicians — agreements, invoicing, customer texts, missed-call capture and QuickBooks Online included — and your first account is set up with you on a call. The detailed comparisons are at [Servienza vs Jobber](/compare/jobber) and [Servienza vs Housecall Pro](/compare/housecall-pro), with the date each fact was checked.
 
 Whichever you choose, run one real maintenance agreement through the trial end to end — sign, schedule, visit, invoice with the discount — before you commit. The feature list won't tell you which one your technician will actually use in August.
 
