@@ -34,7 +34,7 @@ Technicians cannot sign in on the Free plan. It is for the owner working alone.
 ## Two details worth knowing before you choose
 
 1. **QuickBooks sync is paid, and Online only.** It comes with the Team plan. If your bookkeeper is on QuickBooks Desktop, it will not help you.
-2. **Card fees are Stripe's.** Servienza adds nothing on top of Stripe's card rate. Recording cash and checks is free.
+2. **Card fees are Stripe's.** Servienza adds nothing on top of Stripe's card rate. Recording cash and checks is free. The Free plan takes up to 30 online payments a month; Team has no limit.
 
 ## You also get 60 days of the paid plan
 

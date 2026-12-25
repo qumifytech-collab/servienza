@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import CtaBand from '@/components/CtaBand'
 import { Button, Check, CheckList, Container, Eyebrow, Faq, H2, Lead, Screenshot } from '@/components/ui'
 import { CAMPAIGNS, CAMPAIGN_LANGS, CAMPAIGN_LOCALES, type Campaign, type CampaignIcon, type CampaignLang } from '@/content/campaigns'
-import { EXTRA_SEAT_MONTHLY, PLANS } from '@/content/plans'
+import { EXTRA_SEAT_MONTHLY, FREE_MONTHLY_PAYMENTS, PLANS } from '@/content/plans'
 import { BOOK_CALL_URL, SIGNUP_URL, SITE_URL, TRIAL_DAYS } from '@/lib/site'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdString, pageMetadata } from '@/lib/seo'
 
@@ -172,7 +172,7 @@ export default function CampaignLanding({ slug }: { slug: string }) {
     ...campaign.faq,
     {
       q: 'What is free, and what needs the Team plan?',
-      a: `The Free plan is for one owner and includes scheduling, repeat visits, online booking, estimates, checklists and invoices with pay links. Team is $${TEAM.monthly} a month with ${TEAM.seats} technicians included, and adds technician logins, best-route planning, the live technician map, customer texts, a business number with missed-call voicemail as text, and QuickBooks Online sync. Every new account starts with ${TRIAL_DAYS} days of Team, with no card needed.`,
+      a: `The Free plan is for one owner and includes scheduling, repeat visits, online booking, estimates, checklists and invoices with pay links (${FREE_MONTHLY_PAYMENTS} online payments a month). Team is $${TEAM.monthly} a month with ${TEAM.seats} technicians included, and adds unlimited online payments, technician logins, best-route planning, the live technician map, customer texts, a business number with missed-call voicemail as text, and QuickBooks Online sync. Every new account starts with ${TRIAL_DAYS} days of Team, with no card needed.`,
     },
   ]
 

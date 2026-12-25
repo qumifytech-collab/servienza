@@ -160,7 +160,10 @@ export default function TermsPage() {
         <Section id="plans" title="3. Plans, trial and billing">
           <p>
             <strong>Free plan.</strong> One login (the owner), unlimited customers, scheduling, estimates,
-            invoices with pay links, agreements and documents, free for as long as you like. QuickBooks
+            invoices with pay links for up to 30 online payments a month, agreements and documents, free for
+            as long as you like. When the 30 are used your invoices still go out, but your customers cannot
+            pay online until the 1st of the next month or until you move to the Team plan; a payment already
+            started can still go through. QuickBooks
             sync and the features that cost us per use — the business phone number with
             voicemail-to-text, customer text messages, route optimisation and the live technician
             map — are part of the Team plan, and are shown with a lock and switched off on Free. Technicians cannot sign in to a Free Company. Storage of job

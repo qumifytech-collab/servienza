@@ -34,7 +34,7 @@ Two things to know:
 - **A calendar for odd jobs.** Drag a two-hour job into Thursday afternoon; the board warns you if it collides with another one.
 - **Customer records.** Every address, photo, estimate and invoice for a customer in one place.
 
-All of that is on the Free plan, which is for the owner working alone, with unlimited customers.
+All of that is on the Free plan, which is for the owner working alone, with unlimited customers and up to 30 online payments a month. The Team plan has no limit on payments.
 
 ![An estimate the customer approves from a link on their phone.](/screens/customer-approve-estimate.png)
 

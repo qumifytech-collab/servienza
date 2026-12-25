@@ -36,7 +36,7 @@ Not field-service software, but worth naming because so many one-person business
 
 ![The owner's day on the Free plan: schedule, estimates and invoices from the phone.](/screens/mobile-my-day.png)
 
-Our own: the owner-only plan is free forever, not a trial — scheduling, recurring jobs, estimates with e-signature, invoices with a Stripe pay link, customer records with photos and notes. What it leaves out: customer texting, the business phone line with missed-call capture, technician logins, live map, route ordering and QuickBooks Online sync. Those are on the Team plan ($99/mo flat for two technicians, extra seats $25). Best for: a one-person business that invoices and schedules every day and wants to add a technician later without changing tools. [See what's in each plan](/pricing).
+Our own: the owner-only plan is free forever, not a trial — scheduling, recurring jobs, estimates with e-signature, invoices with a Stripe pay link (up to 30 online payments a month), customer records with photos and notes. What it leaves out: customer texting, the business phone line with missed-call capture, technician logins, live map, route ordering and QuickBooks Online sync. Those are on the Team plan ($99/mo flat for two technicians, extra seats $25). Best for: a one-person business that invoices and schedules every day and wants to add a technician later without changing tools. [See what's in each plan](/pricing).
 
 ## How to choose a free plan
 

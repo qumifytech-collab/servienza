@@ -3,7 +3,7 @@
  * Decisions as of 12 Nov 2026 (plan-costing handoff), all confirmed: Free owner-only plan (not built
  * yet — see FREE_PLAN_LIVE), $99/mo for two technicians with every feature, $25/mo per extra seat,
  * 60-day trial, trial that ends unpaid drops to Free. No email ceiling is advertised.
- * QuickBooks sync moved from Free to Team on 25 Dec 2026.
+ * QuickBooks sync moved from Free to Team on 25 Dec 2026, and Free got its online payment limit.
  */
 
 export const TRIAL_DAYS = 60
@@ -25,6 +25,12 @@ export const ANNUAL_SAVING_PCT = 20
  * plan advertises no number. Keep this in step with the backend (AssistantQuota).
  */
 export const AI_FREE_MONTHLY_REQUESTS = 20
+
+/**
+ * Online (Stripe) payments customers can make on the Free plan per month (decided 25 Dec 2026).
+ * Team has no limit. Resets on the 1st. Keep this in step with the backend (UsageLimitService).
+ */
+export const FREE_MONTHLY_PAYMENTS = 30
 
 export type PlanId = 'free' | 'paid'
 
@@ -63,7 +69,7 @@ export const PLANS: Plan[] = [
       'Online booking: customers pick a time on your website or from a link, and you approve it',
       'Estimates customers approve and sign online',
       'Custom checklists per job type — readings with ideal ranges, photos, sign-off',
-      'Invoices with pay links (Stripe)',
+      `Invoices with pay links (Stripe): ${FREE_MONTHLY_PAYMENTS} online payments a month`,
       'Customer records, agreements and documents — kept forever',
       'Phone app + web app',
       `Servienza AI assistant (early access): ${AI_FREE_MONTHLY_REQUESTS} requests a month`,
@@ -81,7 +87,7 @@ export const PLANS: Plan[] = [
     seatsLabel: '2 technicians included',
     featured: true,
     includes: [
-      'Everything in Free',
+      'Everything in Free, with unlimited online payments',
       'Online booking, confirmed to the customer by text or email',
       'Missed-call catcher: your own number, voicemail as text, caller matched to the customer',
       'Customer texts: on the way, job done, invoice and pay links',

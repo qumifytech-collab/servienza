@@ -72,7 +72,7 @@ export const LANDINGS: Landing[] = [
     featureId: 'invoices',
     faq: [
       { q: 'Does Servienza take a cut of my payments?', a: 'No. Card payments go through your own Stripe account and you pay Stripe’s card rate. Servienza adds nothing on top.' },
-      { q: 'Can I invoice on the free plan?', a: 'Yes. The owner-only plan is free forever and includes invoices with pay links and estimates. On the free plan invoices go by email; sending them by text as well, and syncing them to QuickBooks, are part of the Team plan.' },
+      { q: 'Can I invoice on the free plan?', a: 'Yes. The owner-only plan is free forever and includes estimates and invoices with pay links, for up to 30 online payments a month. On the free plan invoices go by email; sending them by text as well, and syncing them to QuickBooks, are part of the Team plan.' },
       { q: 'Does it store my customers’ cards?', a: 'No. Customers pay each invoice from its link. Servienza never sees or stores card numbers.' },
       { q: 'What about customers I visit every week?', a: 'Recurring work can go on one invoice a month instead of one per visit, priced per visit or as a flat monthly amount.' },
       { q: 'Does it work with QuickBooks?', a: 'Yes, QuickBooks Online, on the Team plan. Customers and invoices sync over so your bookkeeper sees what you see.' },
