@@ -3,7 +3,8 @@
  * answer engines quote), then detail. `shots` are screenshot slots: give each a `src` under
  * /public/screens/ when the real captures exist and the placeholder goes away.
  */
-export type Shot = { label: string; kind: 'web' | 'phone'; src?: string; alt?: string }
+/** `address` replaces app.servienza.com in the browser bar, for pages customers see on the business's own site. */
+export type Shot = { label: string; kind: 'web' | 'phone'; src?: string; alt?: string; address?: string }
 
 export type Feature = {
   id: string
@@ -29,6 +30,24 @@ export const FEATURES: Feature[] = [
       'Day, 5-day and timeline views; works on the phone too',
     ],
     shots: [{ label: 'Web — schedule board, timeline view, one conflict flagged', kind: 'web', src: '/screens/web-schedule-timeline.jpg', alt: 'Servienza schedule board in timeline view showing each technician\'s stops for the day, travel time between stops and a flagged conflict' }],
+  },
+  {
+    id: 'booking',
+    eyebrow: 'Online booking',
+    question: 'Can customers book a job online?',
+    answer:
+      'Yes, on both plans. Put a Book now button on your website, or share a link to your booking page. The customer picks a service, enters their address, and chooses a day and an arrival window from the times you actually have open. The time is held while the request waits for you, and nothing is booked until you approve it in the web app.',
+    bullets: [
+      'You choose which services can be booked, and whether prices show',
+      'Open times come from your schedule and working hours',
+      'You set the notice you need, the days you\'re closed and the zip codes you serve',
+      'The customer\'s phone number is confirmed with a code before the request reaches you',
+      'You approve, change the time or decline, and the customer gets your answer by email, or by text on the Team plan if they agreed to texts',
+    ],
+    shots: [
+      { label: 'Picking a day and time', kind: 'web', address: 'your website', src: '/screens/customer-booking-time.jpg', alt: 'Servienza online booking open over a cleaning company\'s website: the customer has picked Tuesday, January 12 and the 10 AM to 12 PM arrival window' },
+      { label: 'The same step on a phone', kind: 'phone', src: '/screens/customer-booking-time-phone.png', alt: 'Servienza online booking on a phone: open days, arrival windows and a Call me option if none of the times work' },
+    ],
   },
   {
     id: 'routes',
@@ -200,6 +219,7 @@ export const FEATURE_BY_ID: Record<string, Feature> = Object.fromEntries(FEATURE
 export const FEATURE_CHIPS: { label: string; id: string }[] = [
   { label: 'Pay link sent with every invoice', id: 'invoices' },
   { label: 'Payment reminders that send themselves', id: 'invoices' },
+  { label: 'Online booking on your website', id: 'booking' },
   { label: 'Best-route planning', id: 'routes' },
   { label: 'Double-booking warnings', id: 'schedule' },
   { label: 'Live technician map', id: 'map' },

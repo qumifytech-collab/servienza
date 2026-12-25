@@ -127,7 +127,7 @@ export const TRADES: Trade[] = [
     ],
     faq: [
       { q: 'Can I store vaccination records and pet notes?', a: 'Yes. Upload documents and photos to the customer, and keep notes per pet that show on every appointment.' },
-      { q: 'Can customers book online?', a: 'Not yet — customers request by text or call and you confirm from the app. Online booking is on our list; tell us if it matters to you.' },
+      { q: 'Can customers book online?', a: 'Yes, on both plans. Add a Book now button to your website or share a link; customers pick a service and an open time, and you approve each request before it is booked.' },
       { q: 'Does it work for a salon as well as mobile?', a: 'Yes. Turn off travel-time features and use the same appointment calendar, reminders and pay links.' },
       { q: 'Can I charge a deposit for new clients?', a: 'Yes. Send an estimate with a deposit; the customer pays it when they approve.' },
     ],
@@ -386,7 +386,7 @@ export const TRADES: Trade[] = [
     faq: [
       { q: 'Can I take a deposit for bridal or group bookings?', a: 'Yes. Send an estimate with a deposit; the client pays it when they approve.' },
       { q: 'Can I store consent forms?', a: 'Yes. Upload signed forms as documents or send them as agreements to sign electronically.' },
-      { q: 'Can clients book online?', a: 'Not yet — clients request by text or call and you confirm from the app. Tell us if online booking matters to you.' },
+      { q: 'Can clients book online?', a: 'Yes, on both plans. Add a Book now button to your website or share a link; clients pick a service and an open time, and you approve each request before it is booked.' },
       { q: 'Does it work for a salon too?', a: 'Yes. Turn off travel-time features and use the same calendar, reminders and pay links.' },
     ],
     leadFeatures: ['texts', 'customers', 'invoices', 'schedule'],

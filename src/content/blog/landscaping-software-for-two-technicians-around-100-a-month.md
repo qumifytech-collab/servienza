@@ -2,6 +2,7 @@
 title: Field service software for a two-person landscaping crew at around $100 a month, with route planning and a live map
 description: Most field-service tools put route planning and a live map on a plan that costs nearer $200 a month. Servienza's Team plan is $99 a month for two people with both included. What you get, and what to compare.
 date: 2026-12-15
+updated: 2026-12-25
 trade: landscaping
 tags: [landscaping, pricing, routes]
 ---
@@ -37,7 +38,6 @@ Both of those plans include more seats than two, so if you expect to be five peo
 
 ## Where Servienza is not the right pick
 
-- You want customers to book online from a widget on your website. Servienza does not have one yet.
 - You want built-in marketing, such as email campaigns or review requests.
 - You use QuickBooks Desktop. The sync is for QuickBooks Online.
 

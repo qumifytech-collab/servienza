@@ -94,7 +94,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
 }
 
 /** Screenshot slot: shows the real image when `src` exists, else a labelled placeholder. */
-export function Screenshot({ label, src, alt, kind = 'web', className = '' }: { label: string; src?: string; alt?: string; kind?: 'web' | 'phone'; className?: string }) {
+export function Screenshot({ label, src, alt, kind = 'web', className = '', address = 'app.servienza.com' }: { label: string; src?: string; alt?: string; kind?: 'web' | 'phone'; className?: string; address?: string }) {
   if (kind === 'phone') {
     return (
       <div className={`w-[200px] shrink-0 rounded-[32px] bg-ink p-2 shadow-float ${className}`}>
@@ -115,7 +115,7 @@ export function Screenshot({ label, src, alt, kind = 'web', className = '' }: { 
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
-        <span className="ml-3 rounded-md bg-white px-2.5 py-0.5 text-[11px] text-muted">app.servienza.com</span>
+        <span className="ml-3 rounded-md bg-white px-2.5 py-0.5 text-[11px] text-muted">{address}</span>
       </div>
       <div className="flex min-h-[260px] items-center justify-center bg-ground text-center">
         {src ? (

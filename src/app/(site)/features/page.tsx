@@ -9,7 +9,7 @@ import ShotCarousel from '@/components/ShotCarousel'
 export const metadata: Metadata = pageMetadata({
   title: 'Features — everything Servienza does, in plain English',
   description:
-    'Scheduling with double-booking warnings, best-route planning, a technician phone app, missed-call voicemail-to-text, estimates with e-sign and deposits, invoices with pay links and automatic reminders, QuickBooks sync and more — every feature on every plan.',
+    'Scheduling with double-booking warnings, online booking, best-route planning, a technician phone app, missed-call voicemail-to-text, estimates with e-sign and deposits, invoices with pay links and automatic reminders, QuickBooks sync and more — every feature on every plan.',
   path: '/features',
 })
 
@@ -89,7 +89,7 @@ function Shots({ f }: { f: (typeof FEATURES)[number] }) {
         <div className="flex w-full flex-wrap items-center justify-center gap-4">
           {shots.map((s) =>
             s.kind === 'web' ? (
-              <Screenshot key={s.label} label={s.label} src={s.src} alt={s.alt} className="w-full min-w-0 flex-1 basis-[300px]" />
+              <Screenshot key={s.label} label={s.label} src={s.src} alt={s.alt} address={s.address} className="w-full min-w-0 flex-1 basis-[300px]" />
             ) : (
               <Screenshot key={s.label} kind="phone" label={s.label} src={s.src} alt={s.alt} />
             ),

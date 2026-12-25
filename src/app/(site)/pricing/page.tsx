@@ -81,6 +81,7 @@ export default function PricingPage() {
                   ['Price', 'Free forever', `${PRICE}/mo, or ${formatPrice(PAID.annual ?? 0)}/yr (20% off)`],
                   ['People who can log in', '1 (the owner)', `2 technicians · +$${EXTRA_SEAT_MONTHLY}/mo (or $${EXTRA_SEAT_ANNUAL}/yr) each after`],
                   ['Customers, jobs, estimates, invoices', 'Unlimited', 'Unlimited'],
+                  ['Online booking on your website or by link', '✓ · confirmed by email', '✓ · confirmed by text or email'],
                   ['Phone app + web app', '✓', '✓'],
                   ['Pay links on invoices (Stripe)', '✓', '✓'],
                   ['QuickBooks Online sync', '✓', '✓'],

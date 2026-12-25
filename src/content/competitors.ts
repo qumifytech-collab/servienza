@@ -94,7 +94,7 @@ export const COMPETITORS: Competitor[] = [
       { label: 'Housecall Pro help — AI Team overview (AI row, Dec 15, 2026)', url: 'https://help.housecallpro.com/en/articles/9311875-ai-team-overview' },
     ],
     verdict:
-      'Housecall Pro is a full-featured platform aimed at home-service companies that want online booking, marketing and financing in one place; Servienza is the simpler tool for a one-truck business or a small crew that mainly needs scheduling, estimates, invoices and payments to just work, with a person to set it up. A small crew and not a "computer person"? Servienza. Want consumer financing and a booking widget on your website today? Housecall Pro.',
+      'Housecall Pro is a full-featured platform aimed at home-service companies that want online booking, marketing and financing in one place; Servienza is the simpler tool for a one-truck business or a small crew that mainly needs scheduling, estimates, invoices and payments to just work, with a person to set it up. A small crew and not a "computer person"? Servienza. Want consumer financing and built-in marketing? Housecall Pro.',
     rows: [
       { label: 'Price for one person', ours: 'Free plan (owner only; no texting or missed-call features) or the $99/mo Team plan', theirs: 'Basic $79/mo ($59 billed yearly), 1 user — no QuickBooks sync on Basic' },
       { label: 'Price for two technicians', ours: '$99/mo flat, everything included', theirs: 'Essentials $189/mo ($149 yearly), up to 5 users' },
@@ -115,7 +115,6 @@ export const COMPETITORS: Competitor[] = [
       'You bill repeat customers once a month',
     ],
     pickThemIf: [
-      'You want online booking embedded on your website today',
       'You want to offer customers financing at checkout',
       'You want built-in marketing (postcards, email, review automation)',
       'You run QuickBooks Desktop rather than Online',
@@ -125,7 +124,7 @@ export const COMPETITORS: Competitor[] = [
     exportHint: 'Housecall Pro → Customers → Export',
     faq: [
       { q: 'Is Servienza cheaper than Housecall Pro?', a: 'For a one- or two-technician business, yes: $99 flat for two technicians, and QuickBooks sync even on the Free plan. Numbers in the table are dated.' },
-      { q: 'Does Servienza have online booking?', a: 'Not yet. Customers request by text or call and you confirm from the app. If a booking widget is essential today, Housecall Pro has one.' },
+      { q: 'Does Servienza have online booking?', a: 'Yes, on both plans, Free too. Add a Book now button to your website or share a link; customers pick a service and an open time, and you approve each request before it is booked.' },
       { q: 'Can I try Servienza while still on Housecall Pro?', a: 'Yes — the 60-day trial needs no card.' },
     ],
   },

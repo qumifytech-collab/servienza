@@ -2,6 +2,7 @@
 title: Affordable alternatives to Jobber and Housecall Pro for a one-person cleaning business, with a free-forever plan and free setup help
 description: Jobber and Housecall Pro start at $49 and $79 a month for one user and have no free plan. Servienza is free forever for an owner working alone, and a person sets it up with you at no charge. A plain comparison.
 date: 2026-12-15
+updated: 2026-12-25
 trade: cleaning
 tags: [cleaning, comparison, free software]
 ---
@@ -42,7 +43,6 @@ On a 30-minute call a person sets up your account with you: your services and pr
 
 ## When Jobber or Housecall Pro is the better choice
 
-- You want clients to book online from your website today.
 - You want built-in marketing, such as review requests or email campaigns.
 - You use QuickBooks Desktop (Housecall Pro supports it on its higher plans).
 

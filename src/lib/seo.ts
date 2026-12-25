@@ -98,6 +98,7 @@ export function softwareAppJsonLd() {
     featureList: [
       'Scheduling and repeat jobs',
       'Drag-and-drop schedule board with double-booking warnings',
+      'Online booking from your website or a shared link',
       'Best-route planning',
       'Technician phone app with checklists and photos',
       'Missed-call voicemail-to-text with your own business number',

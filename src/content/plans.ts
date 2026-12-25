@@ -59,6 +59,7 @@ export const PLANS: Plan[] = [
     includes: [
       'Unlimited customers',
       'Scheduling and repeat jobs',
+      'Online booking: customers pick a time on your website or from a link, and you approve it',
       'Estimates customers approve and sign online',
       'Custom checklists per job type — readings with ideal ranges, photos, sign-off',
       'Invoices with pay links (Stripe)',
@@ -81,6 +82,7 @@ export const PLANS: Plan[] = [
     featured: true,
     includes: [
       'Everything in Free',
+      'Online booking, confirmed to the customer by text or email',
       'Missed-call catcher: your own number, voicemail as text, caller matched to the customer',
       'Customer texts: on the way, job done, invoice and pay links',
       'Best-route planning and drive-time warnings',

@@ -126,6 +126,7 @@ function PhoneShot({ phone, eager = false }: { phone: Campaign['phone']; eager?:
 function PlanCards() {
   const free = [
     'Scheduling and repeat visits',
+    'Online booking from your website or a link',
     'Estimates customers approve online, with deposits',
     'Checklists, notes and photos on every job',
     'Invoices with pay links; one monthly bill for repeat visits',
@@ -133,7 +134,7 @@ function PlanCards() {
     'Phone app and web app',
   ]
   const team = [
-    'Everything in Free',
+    'Everything in Free, online booking included',
     'Logins for your technicians',
     'Best-route planning for the day’s stops',
     'Live technician map during working hours',
@@ -171,7 +172,7 @@ export default function CampaignLanding({ slug }: { slug: string }) {
     ...campaign.faq,
     {
       q: 'What is free, and what needs the Team plan?',
-      a: `The Free plan is for one owner and includes scheduling, repeat visits, estimates, checklists, invoices with pay links and QuickBooks Online sync. Team is $${TEAM.monthly} a month with ${TEAM.seats} technicians included, and adds technician logins, best-route planning, the live technician map, customer texts and a business number with missed-call voicemail as text. Every new account starts with ${TRIAL_DAYS} days of Team, with no card needed.`,
+      a: `The Free plan is for one owner and includes scheduling, repeat visits, online booking, estimates, checklists, invoices with pay links and QuickBooks Online sync. Team is $${TEAM.monthly} a month with ${TEAM.seats} technicians included, and adds technician logins, best-route planning, the live technician map, customer texts and a business number with missed-call voicemail as text. Every new account starts with ${TRIAL_DAYS} days of Team, with no card needed.`,
     },
   ]
 

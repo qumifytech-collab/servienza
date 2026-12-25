@@ -1,9 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import type { Shot } from '@/content/features'
 import { Screenshot } from './ui'
-
-type Shot = { label: string; kind: 'web' | 'phone'; src?: string; alt?: string }
 
 /**
  * One screenshot at a time with arrows and dots, for features that show both the web app and a
@@ -18,7 +17,7 @@ export default function ShotCarousel({ shots }: { shots: Shot[] }) {
     <div className="flex w-full flex-col items-center gap-3">
       <div className="flex min-h-[420px] w-full items-center justify-center">
         {s.kind === 'web' ? (
-          <Screenshot key={s.label} label={s.label} src={s.src} alt={s.alt} className="w-full" />
+          <Screenshot key={s.label} label={s.label} src={s.src} alt={s.alt} address={s.address} className="w-full" />
         ) : (
           <Screenshot key={s.label} kind="phone" label={s.label} src={s.src} alt={s.alt} />
         )}
