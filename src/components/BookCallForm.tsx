@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { TRADES } from '@/content/trades'
 import { SUPPORT_EMAIL, SUPPORT_HOURS } from '@/lib/site'
+import { metaTrack } from '@/lib/metaPixel'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
@@ -13,8 +14,10 @@ const SIZES = ['Just me', '2–3 people', '4–10 people', 'More than 10']
  * `defaultTrade` preselects the kind of work (a name from src/content/trades.ts) on pages written
  * for one trade; `submitLabel` lets a page keep its own call to action on the button;
  * `businessExample` is the greyed example in the business-name box, so it fits the trade.
+ * `serviceType` labels the Meta "Lead" event sent once the request is accepted, so ads can
+ * tell the setup pages apart (e.g. pool_service). It is a page label, never anything typed here.
  */
-export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request my setup call', businessExample = 'Blue Wave Pools' }: { defaultTrade?: string; submitLabel?: string; businessExample?: string } = {}) {
+export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request my setup call', businessExample = 'Blue Wave Pools', serviceType }: { defaultTrade?: string; submitLabel?: string; businessExample?: string; serviceType?: string } = {}) {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string>('')
   const [firstName, setFirstName] = useState('')
@@ -40,6 +43,8 @@ export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request
           if (data.phone) crisp.push(['set', 'user:phone', [data.phone]])
         }
       } catch {}
+      // Counted for ads only here: the server has accepted the request. Not on a click or a failed send.
+      metaTrack('Lead', serviceType ? { service_type: serviceType } : undefined)
       setStatus('done')
       form.reset()
     } catch (err) {
@@ -65,7 +70,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6 sm:p-8" noValidate>
+    <form onSubmit={onSubmit} method="post" className="flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6 sm:p-8" noValidate>
       {/* Honeypot — hidden from people, filled by bots. */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>

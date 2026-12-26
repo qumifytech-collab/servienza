@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AdChoices from '@/components/AdChoices'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Servienza',
@@ -13,8 +14,19 @@ export const metadata: Metadata = {
  * lawyer review before the DRAFT label comes off. Retention periods are enforced by
  * wonderpool-api DataRetentionWorker; change both together. The same text is served to the apps
  * from wonderpool-api resources/legal/privacy.md — keep the two in step.
+ *
+ * Advertising (25 Dec 2026). The wording is deliberately general ("advertising platforms such as
+ * Meta and Google") so a new platform does not need a rewrite; it does not say which tools are
+ * live. What this page promises, and every pixel or tag must keep true:
+ *  - advertising tools run on servienza.com, and on app.servienza.com on the sign-up page and its
+ *    confirmation only: never once someone is signed in, never on the pages a business's customers
+ *    see (pay links, estimates, booking, tracking, service reports), never in the mobile apps
+ *  - what may go to an ad platform: website activity and online identifiers, nothing else
+ *  - what never goes: names, email addresses (hashed or not), phone numbers, anything typed into a
+ *    form, texting consent, location, anything stored in an account, any customer or job data.
+ *    Turning on a platform's email matching needs this page changed first.
  */
-const LAST_UPDATED = 'December 15, 2026'
+const LAST_UPDATED = 'December 25, 2026'
 const SUPPORT_EMAIL = 'at@servienza.com'
 const PRIVACY_EMAIL = 'at@servienza.com'
 const BUSINESS_NAME = 'Servienza'
@@ -81,9 +93,9 @@ export default function PrivacyPage() {
           <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] text-slate-700">
             <li>We collect what a service business needs to run: your account, your team, your customers’ contact details, jobs, photos, estimates, invoices and payments.</li>
             <li>On the Team plan we also handle voicemails left on your business number (recorded and transcribed) and technicians’ location during working hours.</li>
-            <li>We never see full card numbers; Stripe does. We never sell personal information, and we never share phone numbers or texting consent for anyone else’s marketing.</li>
+            <li>We never see full card numbers; Stripe does. We do not sell personal information for money, and we never share phone numbers or texting consent for anyone else’s marketing.</li>
             <li>Your customers’ data is yours: we process it on your instructions and send their requests to you.</li>
-            <li>The marketing site uses cookieless analytics; the chat widget sets a cookie only if you open it.</li>
+            <li>Our website, servienza.com, and our sign-up page use cookies and pixels from advertising platforms to measure our ads and show relevant ones. That covers website activity only, never the customer and job data you keep in Servienza. Once you are signed in, the web app carries no advertising tools, and neither do the mobile apps or the pages your customers see. <a className="text-brand-700 underline" href="#cookies">Your choices are in section 7</a>.</li>
           </ul>
         </div>
 
@@ -113,6 +125,7 @@ export default function PrivacyPage() {
               ['Usage and diagnostics', 'Automatically', 'Which screens and features are used, crash and error reports, app version; to fix problems and improve the product'],
               ['Support conversations', 'You', 'Chat, email and setup-call requests, including anything you send us; to help you'],
               ['Website visits', 'servienza.com', 'Page views counted by Vercel Web Analytics, without cookies or identifiers; the trade and plan you clicked before signing up, so we know which pages are useful'],
+              ['Advertising data', 'servienza.com and the sign-up page, through cookies and pixels from advertising platforms', 'Website activity (the pages you visit, the actions you take there, the ad that brought you) and online identifiers (cookie and device identifiers, IP address, browser and device details); to measure our ads and show relevant ones. Never your name, email address, phone number or anything stored in your account'],
             ]}
           />
           <p className="mt-4 font-semibold text-slate-800">About your customers (entered by you or your team)</p>
@@ -137,6 +150,7 @@ export default function PrivacyPage() {
             <li>To bill you and keep the records tax and payment rules require.</li>
             <li>To support you and tell you about changes to the Service, your plan or these policies.</li>
             <li>To improve the product using aggregated, de-identified usage data.</li>
+            <li>To advertise {BUSINESS_NAME}: to measure how our ads perform and show relevant ads to people who visited servienza.com or our sign-up page (section 7).</li>
             <li>To comply with the law and enforce our terms.</li>
           </ul>
           <p>
@@ -169,7 +183,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section id="share" title="5. Who we share it with">
-          <p>We share personal information only as follows, and we never sell it:</p>
+          <p>We share personal information only as follows. We do not sell it for money:</p>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               <strong>Service providers</strong> who process it for us under contracts that limit them to
@@ -183,6 +197,13 @@ export default function PrivacyPage() {
               records needed to answer it are sent to Anthropic&rsquo;s API under its commercial terms,
               which prohibit using that data to train models; the assistant only reads your data and
               cannot change it).
+            </li>
+            <li>
+              <strong>Advertising partners</strong>: the platforms we advertise on, such as Meta
+              (Facebook and Instagram) and Google, receive website activity and online identifiers
+              from servienza.com and our sign-up page, as section 7 describes. They use it under
+              their own privacy policies. They never receive names, email addresses, phone numbers, texting consent, location, anything from
+              inside your account, or any of your customers&rsquo; information.
             </li>
             <li>
               <strong>Your own integrations</strong>, when you connect them: Intuit QuickBooks receives
@@ -226,16 +247,50 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section id="cookies" title="7. Cookies and analytics">
+        <Section id="cookies" title="7. Cookies, pixels and advertising">
           <p>
-            <strong>servienza.com</strong> sets no cookies of its own. We count page views with Vercel Web
-            Analytics, which does not use cookies or identify visitors. If you open the chat widget,
-            Crisp sets a cookie so your conversation survives a page reload.
+            <strong>servienza.com</strong> uses cookies, pixels and similar tools. We count page views
+            with Vercel Web Analytics, which does not use cookies or identify visitors. If you open the
+            chat widget, Crisp sets a cookie so your conversation survives a page reload.
           </p>
           <p>
-            <strong>The web app</strong> uses cookies and local storage only to keep you signed in,
-            remember your preferences and keep the app secure. We do not run advertising trackers and
-            do not share app usage with ad networks.
+            <strong>Advertising.</strong> We advertise {BUSINESS_NAME} on other websites and apps, and
+            we use cookies, pixels and similar tools from advertising platforms, such as Meta
+            (Facebook and Instagram) and Google, on servienza.com and on our sign-up page and its
+            confirmation page. These tools may share two kinds of information with the platforms.
+            The first is website activity: the pages you visit, the actions you take (asking for a
+            setup call, creating an account) and the ad that brought you. The second is online
+            identifiers: cookie and device identifiers, your IP address, and browser and device
+            details. It does not include your name, email address, phone number or anything
+            else you type into our forms. We and the platforms use this to
+            measure our ads and to show relevant ads to people who have visited us. Each platform
+            may link it to your account with that platform and uses it under its own privacy
+            policy. We do not sell personal information for money.
+          </p>
+          <p>
+            <strong>What is never used for advertising.</strong> All of this is separate from the
+            information businesses keep in {BUSINESS_NAME}. Customer records, jobs, photos,
+            estimates, invoices, payments and everything else in your account are never shared with
+            advertising platforms, and neither are phone numbers, texting consent or technician
+            location. Apart from the sign-up page and its confirmation, the web app carries no
+            advertising cookies or pixels: nothing runs once you are signed in. Neither do the
+            mobile apps or the pages your customers open, such as pay links, estimates, bookings,
+            tracking links and service reports. The web app uses cookies and local storage only to
+            keep you signed in, remember your preferences and keep the app secure.
+          </p>
+          <p id="choices" className="scroll-mt-6">
+            <strong>Your privacy choices.</strong> You can switch our advertising tools off for
+            your browser with the button below. We also treat a Global Privacy Control signal from
+            your browser as an opt-out. The choice is kept in a cookie, so make it again if you
+            clear your cookies or use another browser or device.
+          </p>
+          <AdChoices />
+          <p>
+            You can also turn off ads based on your activity on other
+            websites in your ad settings on each platform (for example Facebook, Instagram or
+            Google), opt out of many advertising partners at{' '}
+            <a className="text-brand-700 underline" href="https://www.aboutads.info/choices" rel="noopener">aboutads.info/choices</a>,
+            or block or delete cookies in your browser. Questions? Email {PRIVACY_EMAIL}.
           </p>
         </Section>
 
@@ -273,8 +328,10 @@ export default function PrivacyPage() {
             <strong>Residents of California and other states with privacy laws</strong> have the right to
             know what personal information we hold about them, to get a copy, to correct or delete it,
             and not to be discriminated against for exercising those rights. We do not sell personal
-            information or share it for cross-context behavioural advertising, so there is nothing to opt
-            out of. To exercise a right, email {PRIVACY_EMAIL}; we will verify you are the account holder
+            information for money. Our use of advertising tools on servienza.com and the sign-up page may count as
+            “sharing” personal information, or as “targeted advertising,” under some state laws; you can
+            opt out of it with the choices in{' '}
+            <a className="text-brand-700 underline" href="#cookies">section 7</a>. To exercise a right, email {PRIVACY_EMAIL}; we will verify you are the account holder
             and respond within the time the law allows (45 days in California). You may authorise someone
             to make a request for you.
           </p>

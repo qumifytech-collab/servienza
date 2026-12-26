@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { CAL_LINK } from '@/lib/site'
+import { metaTrack } from '@/lib/metaPixel'
 
 const NS = 'setup-call'
 const ELEMENT_ID = 'cal-setup-call'
@@ -41,6 +42,9 @@ export default function CalEmbed() {
       calLink: CAL_LINK,
     })
     w.Cal.ns[NS]('ui', { hideEventTypeDetails: false, layout: 'month_view' })
+    // Cal.com's own signal that a booking was made (not a click, not a slot being picked).
+    // Sent to Meta as Schedule with no details of the booking.
+    w.Cal.ns[NS]('on', { action: 'bookingSuccessfulV2', callback: () => metaTrack('Schedule') })
     /* eslint-enable */
   }, [])
 

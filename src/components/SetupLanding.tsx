@@ -194,7 +194,7 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
             </p>
           </div>
           <div className="w-full flex-1 basis-[460px]">
-            <BookCallForm defaultTrade={page.trade} submitLabel={SETUP_CTA} businessExample={page.businessExample} />
+            <BookCallForm defaultTrade={page.trade} submitLabel={SETUP_CTA} businessExample={page.businessExample} serviceType={page.serviceType} />
           </div>
         </Container>
       </section>

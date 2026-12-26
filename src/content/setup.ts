@@ -22,6 +22,8 @@ export type SetupPage = {
   trade: string
   /** Greyed example in the form's business-name box. */
   businessExample: string
+  /** Label on the Meta "Lead" event when a setup request from this page is accepted. */
+  serviceType: string
   eyebrow: string
   seoTitle: string
   description: string
@@ -65,6 +67,7 @@ export const SETUP_GENERAL: SetupPage = {
   name: 'Free setup',
   trade: '',
   businessExample: 'Sunrise Home Services',
+  serviceType: 'general',
   eyebrow: 'Free setup, with a real person',
   seoTitle: 'Free setup: everything we set up with you',
   description: 'A real person sets Servienza up with you for free: customers, routes, schedule, prices, checklists, invoices, Stripe pay links, agreements, online booking, QuickBooks and your team.',
@@ -82,6 +85,7 @@ export const SETUP_PAGES: SetupPage[] = [
     name: 'Pool service setup',
     trade: 'Pool service',
     businessExample: 'Blue Wave Pools',
+    serviceType: 'pool_service',
     eyebrow: 'Free setup for pool service',
     seoTitle: 'Free setup for pool service businesses',
     description: 'Pool service business? A real person sets up your customers, pool route, recurring visits, estimates and invoices in Servienza with you. Setup help is free.',
@@ -103,6 +107,7 @@ export const SETUP_PAGES: SetupPage[] = [
     name: 'Lawn care and landscaping setup',
     trade: 'Landscaping & lawn care',
     businessExample: 'Green Acres Lawn Care',
+    serviceType: 'lawn_care',
     eyebrow: 'Free setup for lawn care and landscaping',
     seoTitle: 'Free setup for lawn care and landscaping businesses',
     description: 'Lawn care or landscaping business? A real person sets up your customers, routes, recurring visits, estimates and invoices in Servienza with you. Setup help is free.',

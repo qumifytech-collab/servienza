@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import '@fontsource-variable/manrope'
 import './globals.css'
 import ChatLauncher from '@/components/ChatLauncher'
+import MetaPixel from '@/components/MetaPixel'
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
 import { jsonLdString, organizationJsonLd } from '@/lib/seo'
 
@@ -50,8 +51,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Script>
         )}
         {CRISP_WEBSITE_ID && <ChatLauncher />}
-        {/* Vercel Web Analytics: page views only, no cookies, no cross-site identifier — so no consent banner. Collects only on Vercel deployments. */}
+        {/* Vercel Web Analytics: page views only, no cookies, no cross-site identifier. Collects only on Vercel deployments. */}
         <Analytics />
+        {/* Meta Pixel for ad measurement: runs on the live site only, never in dev or previews. Disclosed in /privacy section 7 and the footer notice. */}
+        <MetaPixel />
       </body>
     </html>
   )

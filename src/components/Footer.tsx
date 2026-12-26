@@ -52,6 +52,12 @@ export default function Footer() {
           <span>© {year} {LEGAL_ENTITY} · Servienza. All rights reserved.</span>
           <span>Made in the USA</span>
         </div>
+        <p className="text-[13px]">
+          We use cookies and pixels for advertising.{' '}
+          <Link href="/privacy#cookies" className="text-[#B4B9C1] underline underline-offset-2 hover:text-white">Learn more</Link>
+          {' · '}
+          <Link href="/privacy#choices" className="text-[#B4B9C1] underline underline-offset-2 hover:text-white">Your privacy choices</Link>
+        </p>
       </div>
     </footer>
   )
