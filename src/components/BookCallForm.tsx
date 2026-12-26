@@ -9,7 +9,11 @@ type Status = 'idle' | 'sending' | 'done' | 'error'
 const TIMES = ['Morning (8–11am)', 'Midday (11am–2pm)', 'Afternoon (2–6pm)', 'Any time — just call']
 const SIZES = ['Just me', '2–3 people', '4–10 people', 'More than 10']
 
-export default function BookCallForm() {
+/**
+ * `defaultTrade` preselects the kind of work (a name from src/content/trades.ts) on pages written
+ * for one trade; `submitLabel` lets a page keep its own call to action on the button.
+ */
+export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request my setup call' }: { defaultTrade?: string; submitLabel?: string } = {}) {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string>('')
   const [firstName, setFirstName] = useState('')
@@ -75,7 +79,7 @@ export default function BookCallForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Select label="What kind of work do you do?" name="trade" options={[...TRADES.map((t) => t.name), 'Something else']} />
+        <Select label="What kind of work do you do?" name="trade" options={[...TRADES.map((t) => t.name), 'Something else']} defaultValue={defaultTrade} />
         <Select label="How many people, including you?" name="teamSize" options={SIZES} />
       </div>
 
@@ -110,7 +114,7 @@ export default function BookCallForm() {
         disabled={status === 'sending'}
         className="inline-flex items-center justify-center rounded-xl bg-brand-600 px-6 py-4 text-[17px] font-bold text-white hover:bg-brand-700 disabled:cursor-wait disabled:opacity-70"
       >
-        {status === 'sending' ? 'Sending…' : 'Request my setup call'}
+        {status === 'sending' ? 'Sending…' : submitLabel}
       </button>
       <p className="text-center text-xs text-faint">Free, no card, no obligation. We only use this to call you back — see our <a href="/privacy" className="underline">privacy policy</a>.</p>
     </form>
@@ -131,11 +135,11 @@ function Field({ label, name, type = 'text', required, autoComplete, placeholder
   )
 }
 
-function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
+function Select({ label, name, options, defaultValue = '' }: { label: string; name: string; options: string[]; defaultValue?: string }) {
   return (
     <div className="grid gap-2">
       <label htmlFor={name} className="text-sm font-bold text-ink">{label}</label>
-      <select id={name} name={name} className={inputCls} defaultValue="">
+      <select id={name} name={name} className={inputCls} defaultValue={options.includes(defaultValue) ? defaultValue : ''}>
         <option value="">Choose one…</option>
         {options.map((o) => (
           <option key={o} value={o}>{o}</option>

@@ -7,10 +7,13 @@ import { CAL_URL, SETUP_CALL_MINUTES } from '@/lib/site'
 
 type View = 'call' | 'demo'
 
-const TABS: { id: View; label: string; hint: string }[] = [
-  { id: 'call', label: 'Request a call', hint: 'Leave your number, we call you' },
-  { id: 'demo', label: 'Book a demo', hint: 'Pick a time from our calendar' },
-]
+type Props = {
+  /** Label of the calendar tab. The free-setup pages call it "Pick a time" so the offer stays a setup call, not a demo. */
+  demoLabel?: string
+  /** Passed to the call-back form. */
+  defaultTrade?: string
+  submitLabel?: string
+}
 
 /**
  * /book-a-call: two buttons that switch between the call-back form and the Cal.com calendar.
@@ -18,7 +21,11 @@ const TABS: { id: View; label: string; hint: string }[] = [
  * The form stays mounted while hidden so nothing typed is lost; the calendar loads the first
  * time it is chosen.
  */
-export default function BookCallChooser() {
+export default function BookCallChooser({ demoLabel = 'Book a demo', defaultTrade, submitLabel }: Props = {}) {
+  const TABS: { id: View; label: string; hint: string }[] = [
+    { id: 'call', label: 'Request a call', hint: 'Leave your number, we call you' },
+    { id: 'demo', label: demoLabel, hint: 'Pick a time from our calendar' },
+  ]
   const [view, setView] = useState<View>('call')
   const [demoLoaded, setDemoLoaded] = useState(false)
 
@@ -58,7 +65,7 @@ export default function BookCallChooser() {
       </div>
 
       <div role="tabpanel" id="panel-call" aria-labelledby="tab-call" className={view === 'call' ? '' : 'hidden'}>
-        <BookCallForm />
+        <BookCallForm defaultTrade={defaultTrade} submitLabel={submitLabel} />
       </div>
 
       <div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" className={view === 'demo' ? 'flex flex-col gap-3' : 'hidden'}>

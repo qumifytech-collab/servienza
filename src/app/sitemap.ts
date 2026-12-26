@@ -5,6 +5,7 @@ import { COMPETITORS } from '@/content/competitors'
 import { LANDINGS } from '@/content/landings'
 import { allPosts } from '@/lib/blog'
 import { CAMPAIGNS, CAMPAIGN_LANGS } from '@/content/campaigns'
+import { SETUP_PAGES } from '@/content/setup'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
@@ -27,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/blog', 0.7, 'weekly'),
     ...allPosts().map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date((p.updated ?? p.date) + 'T12:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.6 })),
     page('/book-a-call', 0.7),
+    page('/setup', 0.8),
+    ...SETUP_PAGES.map((p) => page(`/setup/${p.slug}`, 0.7)),
     page('/support', 0.5),
     page('/privacy', 0.2, 'yearly'),
     page('/terms', 0.2, 'yearly'),

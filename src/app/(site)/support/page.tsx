@@ -172,6 +172,12 @@ export default function SupportPage() {
           </Card>
         </div>
 
+        <p className="mt-4 text-center text-sm">
+          <Link href="/setup" className="font-semibold text-brand-700 underline underline-offset-2">
+            See how many things we cover in the setup →
+          </Link>
+        </p>
+
         {/* Urgent */}
         <div className="mt-4 rounded-2xl border border-brand-200 bg-brand-50 p-5">
           <h2 className="text-base font-semibold text-brand-800">Something is down?</h2>

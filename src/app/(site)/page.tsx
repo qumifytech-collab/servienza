@@ -296,6 +296,9 @@ export default function HomePage() {
                 Or chat with us now →
               </Link>
             </div>
+            <Link href="/setup" className="self-start text-[15px] font-bold text-brand-700 underline underline-offset-2">
+              See how many things we cover in the setup →
+            </Link>
             <div className="mt-4 flex items-start gap-4 rounded-2xl border border-line bg-ground p-5">
               <span className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full bg-brand-600 font-extrabold text-white">S</span>
               <p className="text-[15px] leading-relaxed text-ink/80">
