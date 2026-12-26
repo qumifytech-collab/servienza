@@ -20,6 +20,8 @@ export type SetupPage = {
   name: string
   /** Preselects "What kind of work do you do?" on the form; must match a name in src/content/trades.ts. */
   trade: string
+  /** Greyed example in the form's business-name box. */
+  businessExample: string
   eyebrow: string
   seoTitle: string
   description: string
@@ -62,6 +64,7 @@ export const SETUP_GENERAL: SetupPage = {
   slug: '',
   name: 'Free setup',
   trade: '',
+  businessExample: 'Sunrise Home Services',
   eyebrow: 'Free setup, with a real person',
   seoTitle: 'Free setup: everything we set up with you',
   description: 'A real person sets Servienza up with you for free: customers, routes, schedule, prices, checklists, invoices, Stripe pay links, agreements, online booking, QuickBooks and your team.',
@@ -78,6 +81,7 @@ export const SETUP_PAGES: SetupPage[] = [
     slug: 'pool-service',
     name: 'Pool service setup',
     trade: 'Pool service',
+    businessExample: 'Blue Wave Pools',
     eyebrow: 'Free setup for pool service',
     seoTitle: 'Free setup for pool service businesses',
     description: 'Pool service business? A real person sets up your customers, pool route, recurring visits, estimates and invoices in Servienza with you. Setup help is free.',
@@ -98,6 +102,7 @@ export const SETUP_PAGES: SetupPage[] = [
     slug: 'lawn-care',
     name: 'Lawn care and landscaping setup',
     trade: 'Landscaping & lawn care',
+    businessExample: 'Green Acres Lawn Care',
     eyebrow: 'Free setup for lawn care and landscaping',
     seoTitle: 'Free setup for lawn care and landscaping businesses',
     description: 'Lawn care or landscaping business? A real person sets up your customers, routes, recurring visits, estimates and invoices in Servienza with you. Setup help is free.',

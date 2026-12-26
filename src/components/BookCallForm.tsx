@@ -11,9 +11,10 @@ const SIZES = ['Just me', '2–3 people', '4–10 people', 'More than 10']
 
 /**
  * `defaultTrade` preselects the kind of work (a name from src/content/trades.ts) on pages written
- * for one trade; `submitLabel` lets a page keep its own call to action on the button.
+ * for one trade; `submitLabel` lets a page keep its own call to action on the button;
+ * `businessExample` is the greyed example in the business-name box, so it fits the trade.
  */
-export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request my setup call' }: { defaultTrade?: string; submitLabel?: string } = {}) {
+export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request my setup call', businessExample = 'Blue Wave Pools' }: { defaultTrade?: string; submitLabel?: string; businessExample?: string } = {}) {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string>('')
   const [firstName, setFirstName] = useState('')
@@ -73,7 +74,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel = 'Request
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" name="name" required autoComplete="name" placeholder="Maria Alvarez" />
-        <Field label="Business name" name="business" autoComplete="organization" placeholder="Blue Wave Pools" hint="Optional" />
+        <Field label="Business name" name="business" autoComplete="organization" placeholder={businessExample} hint="Optional" />
         <Field label="Phone" name="phone" type="tel" required autoComplete="tel" placeholder="(555) 555-0142" hint="We call this number" />
         <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" hint="Optional — for the confirmation" />
       </div>

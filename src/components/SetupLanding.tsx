@@ -1,10 +1,9 @@
 import Link from 'next/link'
-import BookCallChooser from '@/components/BookCallChooser'
 import BookCallForm from '@/components/BookCallForm'
 import { Breadcrumbs, Button, Check, Container, Eyebrow, Faq, H2, Lead, StepNumber } from '@/components/ui'
 import { SETUP_EXTRAS, type SetupIcon, type SetupItem, type SetupPage } from '@/content/setup'
 import { EXTRA_SEAT_MONTHLY, FREE_MONTHLY_PAYMENTS, PAID } from '@/content/plans'
-import { CAL_LINK, SETUP_CALL_MINUTES, SUPPORT_HOURS, TRIAL_DAYS } from '@/lib/site'
+import { SETUP_CALL_MINUTES, SUPPORT_HOURS, TRIAL_DAYS } from '@/lib/site'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/seo'
 
 /** The one call to action on these pages. It matches the ad, word for word. */
@@ -57,8 +56,8 @@ function TeamNote() {
 
 /**
  * A free-setup page: the ad's promise, what the setup call covers, and the booking form on the
- * page itself (the same form and calendar as /book-a-call), so the visitor never lands on a
- * generic demo page after clicking a "free setup" offer.
+ * page itself. It is the call-back form from /book-a-call only: the "Book a demo" calendar is
+ * left out on purpose, because these pages offer a setup call, not a demo.
  *
  * `page.slug` empty = /setup, the general page with the full list; otherwise /setup/<slug>.
  */
@@ -162,7 +161,7 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
           </div>
           <ol className="grid gap-4 md:grid-cols-3">
             {[
-              ['Book a setup call.', `Leave your number or pick a time. ${SETUP_CALL_MINUTES} minutes, ${SUPPORT_HOURS}.`],
+              ['Book a setup call.', `Leave your name and number and say when to call. ${SETUP_CALL_MINUTES} minutes, ${SUPPORT_HOURS}.`],
               [page.tellUs, 'Your customers, your stops, your prices. Send what you have in any form.'],
               ['We’ll work with you to get your business set up in Servienza.', 'You finish the call with your customers loaded and your next jobs on the schedule.'],
             ].map(([t, b], i) => (
@@ -178,13 +177,13 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
         </Container>
       </section>
 
-      {/* Booking: the same form and calendar as /book-a-call, on this page */}
+      {/* Booking: the call-back form from /book-a-call, on this page. No demo calendar here. */}
       <section id="book" className="scroll-mt-24 border-y border-line bg-white py-14 sm:py-20">
         <Container className="flex flex-wrap items-start gap-12">
           <div className="flex flex-1 basis-[340px] flex-col gap-4">
             <Eyebrow>Ready to get started?</Eyebrow>
             <H2>{SETUP_CTA}</H2>
-            <Lead>Leave your name and number and we call you, or pick an open time on our calendar. {SETUP_CALL_MINUTES} minutes with a person who builds Servienza.</Lead>
+            <Lead>Leave your name and number, tell us the best time, and we call you. {SETUP_CALL_MINUTES} minutes with a person who builds Servienza.</Lead>
             <ul className="flex flex-col gap-2.5 text-[15px] text-ink/80">
               {['Free. No card, no obligation.', 'Have your customer list handy, in any form.', 'You leave the call with your account set up.'].map((t) => (
                 <li key={t} className="flex gap-2.5"><Check />{t}</li>
@@ -195,7 +194,7 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
             </p>
           </div>
           <div className="w-full flex-1 basis-[460px]">
-            {CAL_LINK ? <BookCallChooser demoLabel="Pick a time" defaultTrade={page.trade} submitLabel={SETUP_CTA} /> : <BookCallForm defaultTrade={page.trade} submitLabel={SETUP_CTA} />}
+            <BookCallForm defaultTrade={page.trade} submitLabel={SETUP_CTA} businessExample={page.businessExample} />
           </div>
         </Container>
       </section>
