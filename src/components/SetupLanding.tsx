@@ -1,14 +1,36 @@
 import Link from 'next/link'
 import BookCallForm from '@/components/BookCallForm'
 import { Breadcrumbs, Button, Check, Container, Eyebrow, Faq, H2, Lead, StepNumber } from '@/components/ui'
-import { SETUP_EXTRAS, type SetupIcon, type SetupItem, type SetupPage } from '@/content/setup'
+import { type SetupIcon, type SetupItem, type SetupPage } from '@/content/setup'
+import { SETUP_UI, localizeSetupPage, setupExtras, setupPath, type SetupLang, type SetupUi } from '@/content/setupEs'
 import { EXTRA_SEAT_MONTHLY, FREE_MONTHLY_PAYMENTS, PAID } from '@/content/plans'
-import { SETUP_CALL_MINUTES, SUPPORT_HOURS, TRIAL_DAYS } from '@/lib/site'
+import { SETUP_CALL_MINUTES, SITE_URL, SUPPORT_HOURS, TRIAL_DAYS } from '@/lib/site'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/seo'
 
-/** The one call to action on these pages. It matches the ad, word for word. */
-export const SETUP_CTA = 'Book My Free Setup'
+/** The one call to action on these pages is `ui.cta`; in English it matches the ad, word for word. */
 const BOOK_ANCHOR = '#book'
+
+const PLAN = { monthly: PAID.monthly, seats: PAID.seats, extraSeat: EXTRA_SEAT_MONTHLY, trialDays: TRIAL_DAYS, freePayments: FREE_MONTHLY_PAYMENTS, minutes: SETUP_CALL_MINUTES }
+
+/** hreflang links so the English and Spanish versions of a page point at each other. */
+export function setupLanguageAlternates(slug: string) {
+  return { en: `${SITE_URL}${setupPath(slug, 'en')}`, es: `${SITE_URL}${setupPath(slug, 'es')}` }
+}
+
+function LanguageLinks({ slug, current }: { slug: string; current: SetupLang }) {
+  const items: { code: SetupLang; label: string }[] = [{ code: 'en', label: 'English' }, { code: 'es', label: 'Español' }]
+  return (
+    <nav aria-label="Language" className="flex flex-wrap gap-2">
+      {items.map((it) =>
+        it.code === current ? (
+          <span key={it.code} aria-current="page" className="rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-bold text-white">{it.label}</span>
+        ) : (
+          <Link key={it.code} href={setupPath(slug, it.code)} hrefLang={it.code} lang={it.code} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-bold text-ink hover:bg-ground">{it.label}</Link>
+        ),
+      )}
+    </nav>
+  )
+}
 
 const PHONE_DISPLAY = '(561) 975-5547'
 const PHONE_HREF = 'tel:+15619755547'
@@ -28,7 +50,7 @@ const ICON_PATHS: Record<SetupIcon, string[]> = {
   tag: ['M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z', 'M7 7h.01'],
 }
 
-function ItemCard({ item }: { item: SetupItem }) {
+function ItemCard({ item, teamTag }: { item: SetupItem; teamTag: string }) {
   return (
     <li className="flex flex-col rounded-2xl border border-line bg-white p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
@@ -37,7 +59,7 @@ function ItemCard({ item }: { item: SetupItem }) {
             {ICON_PATHS[item.icon].map((d) => <path key={d} d={d} />)}
           </svg>
         </span>
-        {item.team && <span className="rounded-full border border-line bg-ground px-2.5 py-1 text-[12px] font-bold text-muted">Team plan</span>}
+        {item.team && <span className="rounded-full border border-line bg-ground px-2.5 py-1 text-[12px] font-bold text-muted">{teamTag}</span>}
       </div>
       <h3 className="text-lg font-extrabold leading-snug">{item.title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.body}</p>
@@ -45,11 +67,11 @@ function ItemCard({ item }: { item: SetupItem }) {
   )
 }
 
-function TeamNote() {
+function TeamNote({ ui }: { ui: SetupUi }) {
   return (
     <p className="max-w-[820px] text-sm leading-relaxed text-faint">
-      Setup help is free on every plan. Items tagged Team plan are part of Team (${PAID.monthly} a month, {PAID.seats} technicians included). Every new account starts with {TRIAL_DAYS} days of Team, no card needed, so we can set all of it up on your call. If you never add a card you stay on the Free plan and nothing is deleted.{' '}
-      <Link href="/pricing" className="font-bold text-brand-700 underline underline-offset-2">See pricing</Link>
+      {ui.teamNote(PLAN)}{' '}
+      <Link href="/pricing" className="font-bold text-brand-700 underline underline-offset-2">{ui.seePricing}</Link>
     </p>
   )
 }
@@ -60,39 +82,20 @@ function TeamNote() {
  * left out on purpose, because these pages offer a setup call, not a demo.
  *
  * `page.slug` empty = /setup, the general page with the full list; otherwise /setup/<slug>.
+ * `lang` 'es' renders the Spanish version at the same address plus /es (text in src/content/setupEs.ts).
  */
-export default function SetupLanding({ page }: { page: SetupPage }) {
+export default function SetupLanding({ page: base, lang = 'en' }: { page: SetupPage; lang?: SetupLang }) {
+  const page = localizeSetupPage(base, lang)
+  const ui = SETUP_UI[lang]
   const general = page.slug === ''
-  const path = general ? '/setup' : `/setup/${page.slug}`
+  const path = setupPath(page.slug, lang)
   const crumbs = general
-    ? [{ name: 'Home', path: '/' }, { name: page.name, path }]
-    : [{ name: 'Home', path: '/' }, { name: 'Free setup', path: '/setup' }, { name: page.name, path }]
-
-  const faq = [
-    {
-      q: 'Is the setup really free?',
-      a: `Yes. A real person sets Servienza up with you on a ${SETUP_CALL_MINUTES}-minute call, at no charge and with no card. Servienza itself has a Free plan for one owner, and a Team plan at $${PAID.monthly} a month if you have technicians.`,
-    },
-    {
-      q: 'What do I need for the call?',
-      a: 'Whatever you have today: a customer list in any form (a spreadsheet, an export from another app, or photos of a notebook), your prices, and the agreement you use if you have one. We load it while we talk.',
-    },
-    {
-      q: 'How do my customers pay?',
-      a: `We connect your Stripe account with you. Each invoice then goes out with a secure pay link, automatically, and reminders follow before and after the due date. The customer pays by card from the link; their card is not stored and nothing is charged without them. The Free plan includes ${FREE_MONTHLY_PAYMENTS} online payments a month and Team has no limit. Standard card-processing fees apply.`,
-    },
-    {
-      q: 'How does online booking get onto my website?',
-      a: 'We give you one line of code to paste into your site, or send it to whoever looks after the site. It adds a Book now button. Customers pick a service, a day and an arrival window from the times you have open, and nothing is booked until you approve it. No website? You get a booking link to share instead.',
-    },
-    {
-      q: 'What is free, and what needs the Team plan?',
-      a: `The Free plan is for one owner: customers, scheduling and repeat visits, online booking, estimates, checklists, agreements and invoices with pay links. Team is $${PAID.monthly} a month with ${PAID.seats} technicians included${EXTRA_SEAT_MONTHLY ? ` ($${EXTRA_SEAT_MONTHLY} for each extra)` : ''} and adds technician logins, QuickBooks Online sync, your own business number with missed-call voicemail as text, customer texts, best-route planning and the live technician map. Every new account starts with ${TRIAL_DAYS} days of Team.`,
-    },
-  ]
+    ? [{ name: ui.home, path: '/' }, { name: page.name, path }]
+    : [{ name: ui.home, path: '/' }, { name: ui.freeSetup, path: setupPath('', lang) }, { name: page.name, path }]
+  const faq = ui.faq(PLAN)
 
   return (
-    <>
+    <div lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faq)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd(crumbs)) }} />
 
@@ -100,17 +103,19 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
       <section className="overflow-hidden bg-white">
         <Container className="grid items-center gap-10 py-8 sm:py-16 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-6">
+            <LanguageLinks slug={page.slug} current={lang} />
             <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : { name: c.name, href: c.path }))} />
             <Eyebrow>{page.eyebrow}</Eyebrow>
             <h1 className="max-w-[620px] text-[36px] font-extrabold leading-[1.06] tracking-[-1.2px] sm:text-[50px] sm:tracking-[-1.5px]">{page.headline}</h1>
             <Lead className="max-w-[570px] text-[18px] sm:text-[20px]">{page.sub}</Lead>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href={BOOK_ANCHOR} external>{SETUP_CTA}</Button>
-              <a href={PHONE_HREF} className="inline-flex items-center px-1 py-2 text-[15px] font-bold text-ink hover:text-brand-700">Or call {PHONE_DISPLAY}</a>
+              <Button href={BOOK_ANCHOR} external>{ui.cta}</Button>
+              <a href={PHONE_HREF} className="inline-flex items-center px-1 py-2 text-[15px] font-bold text-ink hover:text-brand-700">{ui.orCall} {PHONE_DISPLAY}</a>
             </div>
-            <p className="text-[15px] italic text-muted">Setup help is free. Servienza has a free plan for solo businesses.</p>
+            <p className="text-[15px] italic text-muted">{ui.freeLine}</p>
+            {ui.appNote && <p className="text-sm text-faint">{ui.appNote}</p>}
             <ul className="flex flex-col gap-2 text-sm text-faint sm:flex-row sm:flex-wrap sm:gap-x-5">
-              {['No card needed', 'A real person, not a tutorial', 'A Florida company'].map((t) => (
+              {ui.ticks.map((t) => (
                 <li key={t} className="flex gap-1.5"><Check className="mt-[2px] text-brand-600" />{t}</li>
               ))}
             </ul>
@@ -126,29 +131,29 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
       <section className="border-y border-line bg-ground py-14 sm:py-20">
         <Container className="flex flex-col gap-10">
           <div className="flex max-w-[720px] flex-col gap-3">
-            <Eyebrow>{general ? 'Everything the setup covers' : 'What we’ll help you set up'}</Eyebrow>
-            <H2>{general ? `${page.items.length} things we set up with you.` : 'What we’ll help you set up.'}</H2>
-            <Lead>{general ? 'You don’t import anything or watch a tutorial. Pick what you need; we do it with you on the call.' : 'You don’t import anything or watch a tutorial. We do it with you on the call.'}</Lead>
+            <Eyebrow>{general ? ui.coverEyebrowGeneral : ui.coverEyebrowTrade}</Eyebrow>
+            <H2>{general ? ui.coverTitleGeneral(page.items.length) : ui.coverTitleTrade}</H2>
+            <Lead>{general ? ui.coverLeadGeneral : ui.coverLeadTrade}</Lead>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {page.items.map((item) => <ItemCard key={item.title} item={item} />)}
+            {page.items.map((item) => <ItemCard key={item.title} item={item} teamTag={ui.teamTag} />)}
           </ul>
 
           {!general && (
             <>
               <div className="flex max-w-[720px] flex-col gap-3 pt-4">
-                <Eyebrow>While we’re at it</Eyebrow>
-                <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-[-0.6px] sm:text-[32px]">We can set these up for you too.</h2>
+                <Eyebrow>{ui.extrasEyebrow}</Eyebrow>
+                <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-[-0.6px] sm:text-[32px]">{ui.extrasTitle}</h2>
               </div>
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {SETUP_EXTRAS.map((item) => <ItemCard key={item.title} item={item} />)}
+                {setupExtras(lang).map((item) => <ItemCard key={item.title} item={item} teamTag={ui.teamTag} />)}
               </ul>
               <p className="text-[15px]">
-                <Link href="/setup" className="font-bold text-brand-700 underline underline-offset-2">See everything we cover in the setup →</Link>
+                <Link href={setupPath('', lang)} className="font-bold text-brand-700 underline underline-offset-2">{ui.seeAll}</Link>
               </p>
             </>
           )}
-          <TeamNote />
+          <TeamNote ui={ui} />
         </Container>
       </section>
 
@@ -156,15 +161,11 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
       <section className="py-14 sm:py-20">
         <Container className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <Eyebrow>How it works</Eyebrow>
-            <H2>Three steps. The first one takes a minute.</H2>
+            <Eyebrow>{ui.howEyebrow}</Eyebrow>
+            <H2>{ui.howTitle}</H2>
           </div>
           <ol className="grid gap-4 md:grid-cols-3">
-            {[
-              ['Book a setup call.', `Leave your name and number and say when to call. ${SETUP_CALL_MINUTES} minutes, ${SUPPORT_HOURS}.`],
-              [page.tellUs, 'Your customers, your stops, your prices. Send what you have in any form.'],
-              ['We’ll work with you to get your business set up in Servienza.', 'You finish the call with your customers loaded and your next jobs on the schedule.'],
-            ].map(([t, b], i) => (
+            {ui.steps(page.tellUs, SETUP_CALL_MINUTES, ui.hours ?? SUPPORT_HOURS).map(([t, b], i) => (
               <li key={t} className="flex gap-4 rounded-2xl border border-line bg-ground p-5">
                 <StepNumber n={i + 1} filled={false} />
                 <div>
@@ -181,20 +182,20 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
       <section id="book" className="scroll-mt-24 border-y border-line bg-white py-14 sm:py-20">
         <Container className="flex flex-wrap items-start gap-12">
           <div className="flex flex-1 basis-[340px] flex-col gap-4">
-            <Eyebrow>Ready to get started?</Eyebrow>
-            <H2>{SETUP_CTA}</H2>
-            <Lead>Leave your name and number, tell us the best time, and we call you. {SETUP_CALL_MINUTES} minutes with a person who builds Servienza.</Lead>
+            <Eyebrow>{ui.bookEyebrow}</Eyebrow>
+            <H2>{ui.cta}</H2>
+            <Lead>{ui.bookLead(SETUP_CALL_MINUTES)}</Lead>
             <ul className="flex flex-col gap-2.5 text-[15px] text-ink/80">
-              {['Free. No card, no obligation.', 'Have your customer list handy, in any form.', 'You leave the call with your account set up.'].map((t) => (
+              {ui.bookTicks.map((t) => (
                 <li key={t} className="flex gap-2.5"><Check />{t}</li>
               ))}
             </ul>
             <p className="text-[15px] leading-relaxed text-muted">
-              Rather just talk? Call <a href={PHONE_HREF} className="whitespace-nowrap font-bold text-ink underline underline-offset-2">{PHONE_DISPLAY}</a>.
+              {ui.ratherTalk} <a href={PHONE_HREF} className="whitespace-nowrap font-bold text-ink underline underline-offset-2">{PHONE_DISPLAY}</a>.
             </p>
           </div>
           <div className="w-full flex-1 basis-[460px]">
-            <BookCallForm defaultTrade={page.trade} submitLabel={SETUP_CTA} businessExample={page.businessExample} serviceType={page.serviceType} />
+            <BookCallForm defaultTrade={page.trade} submitLabel={ui.cta} businessExample={page.businessExample} serviceType={page.serviceType} lang={lang} />
           </div>
         </Container>
       </section>
@@ -203,13 +204,13 @@ export default function SetupLanding({ page }: { page: SetupPage }) {
       <section className="py-14 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
           <div className="flex flex-col gap-4">
-            <Eyebrow>Questions before you book</Eyebrow>
-            <H2>What people ask first.</H2>
-            <div><Button href={BOOK_ANCHOR} external size="md">{SETUP_CTA}</Button></div>
+            <Eyebrow>{ui.faqEyebrow}</Eyebrow>
+            <H2>{ui.faqTitle}</H2>
+            <div><Button href={BOOK_ANCHOR} external size="md">{ui.cta}</Button></div>
           </div>
           <Faq items={faq} />
         </Container>
       </section>
-    </>
+    </div>
   )
 }

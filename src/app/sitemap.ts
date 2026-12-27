@@ -30,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/book-a-call', 0.7),
     page('/setup', 0.8),
     ...SETUP_PAGES.map((p) => page(`/setup/${p.slug}`, 0.7)),
+    page('/setup/es', 0.6),
+    ...SETUP_PAGES.map((p) => page(`/setup/${p.slug}/es`, 0.6)),
     page('/support', 0.5),
     page('/privacy', 0.2, 'yearly'),
     page('/terms', 0.2, 'yearly'),
