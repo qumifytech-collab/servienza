@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { TRADES } from '@/content/trades'
 import { SUPPORT_EMAIL, SUPPORT_HOURS } from '@/lib/site'
 import { metaTrack } from '@/lib/metaPixel'
+import { gtmEvent } from '@/lib/googleTag'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 type FormLang = 'en' | 'es'
@@ -132,6 +133,8 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
       } catch {}
       // Counted for ads only here: the server has accepted the request. Not on a click or a failed send.
       metaTrack('Lead', enterprise ? { service_type: 'enterprise' } : serviceType ? { service_type: serviceType } : undefined)
+      // Same moment for Google: one event, name only, on every page that carries this form.
+      gtmEvent('servienza_setup_request_success')
       setStatus('done')
       form.reset()
     } catch (err) {

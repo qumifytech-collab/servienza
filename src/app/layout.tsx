@@ -5,6 +5,7 @@ import '@fontsource-variable/manrope'
 import './globals.css'
 import ChatLauncher from '@/components/ChatLauncher'
 import MetaPixel from '@/components/MetaPixel'
+import GoogleTagManager from '@/components/GoogleTagManager'
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
 import { jsonLdString, organizationJsonLd } from '@/lib/seo'
 
@@ -55,6 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         {/* Meta Pixel for ad measurement: runs on the live site only, never in dev or previews. Disclosed in /privacy section 7 and the footer notice. */}
         <MetaPixel />
+        {/* Google Tag Manager for Google Ads measurement: same rules as the pixel (live site only, opt-out honoured). */}
+        <GoogleTagManager />
       </body>
     </html>
   )

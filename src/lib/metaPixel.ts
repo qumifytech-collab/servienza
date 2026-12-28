@@ -41,6 +41,18 @@ export function setAdOptOut(optOut: boolean) {
   // If the pixel is already on this page, stop it sending anything more (or let it resume).
   const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq
   if (typeof fbq === 'function') fbq('consent', optOut ? 'revoke' : 'grant')
+  // Same for Google tags already on this page: Tag Manager reads this consent state. It is only
+  // sent if the container is loaded; a later page load skips the container entirely.
+  const w = window as unknown as { dataLayer?: unknown[] }
+  if (Array.isArray(w.dataLayer)) {
+    const state = optOut ? 'denied' : 'granted'
+    // Tag Manager only accepts consent commands pushed as an arguments object, as gtag() does.
+    const gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments)
+    } as (...args: unknown[]) => void
+    gtag('consent', 'update', { ad_storage: state, ad_user_data: state, ad_personalization: state, analytics_storage: state })
+  }
 }
 
 /** True only in the browser, on the live site, for a visitor who has not opted out. */
