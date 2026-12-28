@@ -12,6 +12,8 @@ export const LOGIN_URL = `${APP_URL}/login`
 
 /** Where "Talk to a human" / "Book a setup call" go — the in-house request form. */
 export const BOOK_CALL_URL = '/book-a-call'
+/** Enterprise "Talk to us": the same form, opened as an Enterprise enquiry (asks for technician count and what needs connecting). */
+export const ENTERPRISE_CALL_URL = `${BOOK_CALL_URL}?plan=enterprise`
 
 /** Cal.com event shown on /book-a-call (inline calendar with open times). Empty hides the calendar. */
 export const CAL_LINK = 'alex-servienza/30min'

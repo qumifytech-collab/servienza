@@ -16,15 +16,18 @@ const TABS: { id: View; label: string; hint: string }[] = [
  * /book-a-call: two buttons that switch between the call-back form and the Cal.com calendar.
  * Opens on the form; /book-a-call?view=demo or /book-a-call#book-a-demo opens on the calendar.
  * The form stays mounted while hidden so nothing typed is lost; the calendar loads the first
- * time it is chosen.
+ * time it is chosen. /book-a-call?plan=enterprise (the pricing page's "Talk to us") shows a short
+ * Enterprise note and turns the form into the Enterprise enquiry.
  */
 export default function BookCallChooser() {
   const [view, setView] = useState<View>('call')
   const [demoLoaded, setDemoLoaded] = useState(false)
+  const [enterprise, setEnterprise] = useState(false)
 
   useEffect(() => {
     const wantsDemo = window.location.hash === '#book-a-demo' || new URLSearchParams(window.location.search).get('view') === 'demo'
     if (wantsDemo) choose('demo')
+    if (new URLSearchParams(window.location.search).get('plan') === 'enterprise') setEnterprise(true)
   }, [])
 
   function choose(v: View) {
@@ -34,6 +37,12 @@ export default function BookCallChooser() {
 
   return (
     <div className="flex flex-col gap-4">
+      {enterprise && (
+        <div className="rounded-[18px] bg-ink p-5 text-white">
+          <p className="text-[17px] font-extrabold">Enterprise enquiry</p>
+          <p className="mt-1 text-[15px] leading-relaxed text-[#C3C8CF]">Tell us about your team and what you need connected or customized. We come back with a plan and a price built for your business.</p>
+        </div>
+      )}
       <div role="tablist" aria-label="How would you like to talk to us?" className="grid grid-cols-2 gap-2 rounded-[18px] border border-line bg-ground p-1.5">
         {TABS.map((t) => {
           const active = view === t.id
@@ -58,7 +67,7 @@ export default function BookCallChooser() {
       </div>
 
       <div role="tabpanel" id="panel-call" aria-labelledby="tab-call" className={view === 'call' ? '' : 'hidden'}>
-        <BookCallForm />
+        <BookCallForm enterprise={enterprise} />
       </div>
 
       <div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" className={view === 'demo' ? 'flex flex-col gap-3' : 'hidden'}>

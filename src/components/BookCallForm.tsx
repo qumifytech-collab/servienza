@@ -89,8 +89,11 @@ const T = {
  * `serviceType` labels the Meta "Lead" event sent once the request is accepted, so ads can
  * tell the setup pages apart (e.g. pool_service). It is a page label, never anything typed here.
  * `lang` shows the form in Spanish on the Spanish setup pages.
+ * `enterprise` turns it into the Enterprise enquiry (opened from the pricing page's "Talk to us"): it asks
+ * for the number of technicians and what needs connecting or customizing. Both answers travel inside the
+ * note, marked "[Enterprise enquiry]", so the Setup calls worklist shows them with no backend change.
  */
-export default function BookCallForm({ defaultTrade = '', submitLabel, businessExample = 'Blue Wave Pools', serviceType, lang = 'en' }: { defaultTrade?: string; submitLabel?: string; businessExample?: string; serviceType?: string; lang?: FormLang } = {}) {
+export default function BookCallForm({ defaultTrade = '', submitLabel, businessExample = 'Blue Wave Pools', serviceType, lang = 'en', enterprise = false }: { defaultTrade?: string; submitLabel?: string; businessExample?: string; serviceType?: string; lang?: FormLang; enterprise?: boolean } = {}) {
   const t = T[lang]
   const label = (v: string) => (lang === 'es' ? ES_LABELS[v] ?? v : v)
   const [status, setStatus] = useState<Status>('idle')
@@ -104,6 +107,13 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
     data.page = typeof window !== 'undefined' ? window.location.href : ''
     // Tells whoever makes the call that the request came from the Spanish page.
     if (lang === 'es') data.note = `[Spanish page] ${data.note ?? ''}`.trim()
+    if (enterprise) {
+      const techs = (data.techCount ?? '').trim()
+      const needs = (data.needs ?? '').trim()
+      data.note = ['[Enterprise enquiry]', techs && `Technicians: ${techs}.`, needs && `Needs connected or customized: ${needs}`, (data.note ?? '').trim()].filter(Boolean).join(' ')
+      delete data.techCount
+      delete data.needs
+    }
     setStatus('sending')
     setError('')
     try {
@@ -121,7 +131,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
         }
       } catch {}
       // Counted for ads only here: the server has accepted the request. Not on a click or a failed send.
-      metaTrack('Lead', serviceType ? { service_type: serviceType } : undefined)
+      metaTrack('Lead', enterprise ? { service_type: 'enterprise' } : serviceType ? { service_type: serviceType } : undefined)
       setStatus('done')
       form.reset()
     } catch (err) {
@@ -164,7 +174,11 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Select label={t.trade} name="trade" options={[...TRADES.map((tr) => tr.name), OTHER_TRADE]} optionLabel={label} choose={t.choose} defaultValue={defaultTrade} />
-        <Select label={t.teamSize} name="teamSize" options={SIZES} optionLabel={label} choose={t.choose} />
+        {enterprise ? (
+          <Field label="How many technicians do you have?" name="techCount" type="number" placeholder="25" />
+        ) : (
+          <Select label={t.teamSize} name="teamSize" options={SIZES} optionLabel={label} choose={t.choose} />
+        )}
       </div>
 
       <fieldset className="grid gap-2">
@@ -182,6 +196,14 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
 
       <Field label={t.tool} name="currentTool" placeholder={t.toolPh} hint={t.toolHint} />
 
+      {enterprise && (
+        <div className="grid gap-2">
+          <label htmlFor="needs" className="text-sm font-bold text-ink">What should Servienza connect to, and what needs customizing?</label>
+          <textarea id="needs" name="needs" rows={3} maxLength={800} className={inputCls} placeholder="e.g. our accounting system, a customer portal, a report we send every month." />
+          <span className="text-xs text-faint">Optional. A rough list is fine.</span>
+        </div>
+      )}
+
       <div className="grid gap-2">
         <label htmlFor="note" className="text-sm font-bold text-ink">{t.note}</label>
         <textarea id="note" name="note" rows={3} className={inputCls} placeholder={t.notePh} />
@@ -198,7 +220,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
         disabled={status === 'sending'}
         className="inline-flex items-center justify-center rounded-xl bg-brand-600 px-6 py-4 text-[17px] font-bold text-white hover:bg-brand-700 disabled:cursor-wait disabled:opacity-70"
       >
-        {status === 'sending' ? t.sending : submitLabel ?? t.submit}
+        {status === 'sending' ? t.sending : submitLabel ?? (enterprise ? 'Talk to us about Enterprise' : t.submit)}
       </button>
       <p className="text-center text-xs text-faint">{t.fine} <a href="/privacy" className="underline">{t.privacy}</a>.</p>
     </form>

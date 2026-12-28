@@ -3,7 +3,7 @@ import Link from 'next/link'
 import PricingPlans from '@/components/PricingPlans'
 import CtaBand from '@/components/CtaBand'
 import { Container, Faq, H2, Lead } from '@/components/ui'
-import { AI_FREE_MONTHLY_REQUESTS, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE, FREE_MONTHLY_PAYMENTS, FREE_PLAN_LIVE, PAID, TRIAL_DAYS, formatPrice } from '@/content/plans'
+import { AI_FREE_MONTHLY_REQUESTS, ENTERPRISE, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE, FREE_MONTHLY_PAYMENTS, FREE_PLAN_LIVE, PAID, TRIAL_DAYS, formatPrice } from '@/content/plans'
 import { COMPETITORS } from '@/content/competitors'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdString, pageMetadata, softwareAppJsonLd } from '@/lib/seo'
 
@@ -17,12 +17,13 @@ export const metadata: Metadata = pageMetadata({
 
 const PRICING_FAQ = [
   { q: 'What counts as a technician?', a: 'Anyone who logs in and works jobs — including you. Customers never need a login, so they don’t count.' },
+  { q: 'What is the Enterprise plan?', a: 'A custom package for larger businesses. It includes everything in Team, with the plan sized to your team and usage, higher text and voicemail allowances, dedicated onboarding and team training, a dedicated point of contact with priority support, and integrations or customizations built to your requirements. There is no list price: tell us about your team with the Talk to us button and we come back with a plan and a price.' },
   { q: 'What happens when the trial ends?', a: `After ${TRIAL_DAYS} days you add a card to stay on the Team plan. If you don’t, your account moves to the Free plan — nothing is deleted and you keep working; the texting, missed-call, routing and QuickBooks features switch off until you upgrade. If QuickBooks was connected, the connection and its settings are kept and syncing resumes when you upgrade.` },
   { q: 'I only want the Free plan. Do I still get the trial?', a: `Yes — every account starts with ${TRIAL_DAYS} days of Team so you can see the texting and missed-call features with your own customers. If they aren’t for you, do nothing: you move to Free automatically, with everything you entered intact.` },
   { q: 'What happens if I hit the text or voicemail limit?', a: 'You get a notice, and that’s all. Voicemails are still recorded and listed, just without the typed-out transcript. Pay links switch to email, and alerts to your team go by push and email. Login codes are never counted or blocked. Limits reset on the 1st.' },
   { q: `What happens after ${FREE_MONTHLY_PAYMENTS} online payments on the Free plan?`, a: 'Your invoices still go out, but customers can’t pay them online until the 1st of the next month; the invoice page asks them to contact you instead. We tell you before you get there. Only payments your customers complete through Stripe count, for invoices and estimate deposits; cash and checks don’t. The Team plan has no limit on payments.' },
   { q: 'Why limit texts and voicemail at all?', a: 'Texts and transcription cost us per message. The limits are set well above what a two-person business uses in a normal month; they exist so one unusual month doesn’t change the flat price for everyone.' },
-  { q: 'Is the AI assistant included, and what counts as a request?', a: `Yes, on both plans. Servienza AI is a chat inside the phone app and the web app: ask it who owes you money or what a technician has on today, or have it prepare a resend or a follow-up that only happens when you press Confirm. Each message you send it is one request; pressing Confirm does not count. The Free plan includes ${AI_FREE_MONTHLY_REQUESTS} requests a month, reset on the 1st. The same ${AI_FREE_MONTHLY_REQUESTS} applies during the free trial; once you are paying for the Team plan the allowance is higher. It is in early access and is switched on account by account — ask for it on your setup call.` },
+  { q: 'Is the AI assistant included, and what counts as a request?', a: `Yes, on every plan. Servienza AI is a chat inside the phone app and the web app: ask it who owes you money or what a technician has on today, or have it prepare a resend or a follow-up that only happens when you press Confirm. Each message you send it is one request; pressing Confirm does not count. The Free plan includes ${AI_FREE_MONTHLY_REQUESTS} requests a month, reset on the 1st. The same ${AI_FREE_MONTHLY_REQUESTS} applies during the free trial; once you are paying for the Team plan the allowance is higher. It is in early access and is switched on account by account — ask for it on your setup call.` },
   { q: 'Is there a contract?', a: 'No. Pay monthly and cancel any time from the app. Or pay for a year up front at 20% off ($950 instead of $1,188); an annual plan runs to the end of the year you paid for and does not renew if you cancel.' },
   { q: 'Can I switch between monthly and annual?', a: 'Yes, from the billing page in the app. Switching to annual charges the year right away; switching back takes effect when the annual term ends.' },
   { q: 'If I leave, can I take my data?', a: 'Yes — customers, jobs, invoices and payments export to spreadsheets with one click, before or after you cancel.' },
@@ -51,6 +52,7 @@ export default function PricingPage() {
             ) : (
               <> A free owner-only plan is coming.</>
             )}{' '}
+            Larger businesses get an <b>{ENTERPRISE.name} plan</b>, built and priced around their team.{' '}
             Every new account starts with a <b>{TRIAL_DAYS}-day free trial</b> of the full product — no credit card, no contract.
           </p>
         </Container>
@@ -66,38 +68,43 @@ export default function PricingPage() {
         <Container className="flex flex-col gap-7">
           <div className="flex max-w-[680px] flex-col gap-2.5">
             <H2 className="sm:text-[34px]">What&rsquo;s the difference?</H2>
-            <Lead>The {FREE.name} plan runs the business; the {PAID.name} plan adds the things that cost us per use — phone and text — plus routing, the live map and QuickBooks sync.</Lead>
+            <Lead>The {FREE.name} plan runs the business; the {PAID.name} plan adds the things that cost us per use — phone and text — plus routing, the live map and QuickBooks sync. {ENTERPRISE.name} is the same product for a larger business, with the allowances, onboarding, integrations and customizations set for you.</Lead>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-line">
-            <table className="w-full min-w-[640px] border-collapse text-[15px]">
+            <table className="w-full min-w-[880px] border-collapse text-[15px]">
               <thead>
                 <tr className="border-b border-line bg-ground">
                   <th scope="col" className="px-5 py-4 text-left text-[13px] font-extrabold uppercase tracking-[0.8px] text-faint">Included</th>
                   <th scope="col" className="px-5 py-4 text-left font-extrabold">{FREE.name}{FREE_PLAN_LIVE ? '' : ' (coming)'}</th>
                   <th scope="col" className="bg-brand-50 px-5 py-4 text-left font-extrabold text-brand-700">{PAID.name} · {PRICE}/mo</th>
+                  <th scope="col" className="px-5 py-4 text-left font-extrabold">{ENTERPRISE.name} · Custom</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ['Price', 'Free forever', `${PRICE}/mo, or ${formatPrice(PAID.annual ?? 0)}/yr (20% off)`],
-                  ['People who can log in', '1 (the owner)', `2 technicians · +$${EXTRA_SEAT_MONTHLY}/mo (or $${EXTRA_SEAT_ANNUAL}/yr) each after`],
-                  ['Customers, jobs, estimates, invoices', 'Unlimited', 'Unlimited'],
-                  ['Online booking on your website or by link', '✓ · confirmed by email', '✓ · confirmed by text or email'],
-                  ['Phone app + web app', '✓', '✓'],
-                  ['Pay links on invoices (Stripe)', `✓ · ${FREE_MONTHLY_PAYMENTS} online payments/mo`, '✓ · unlimited'],
-                  ['Agreements with e-sign, documents', '✓', '✓'],
-                  ['Servienza AI assistant (early access)', `✓ · ${AI_FREE_MONTHLY_REQUESTS} requests/mo`, `✓ · ${AI_FREE_MONTHLY_REQUESTS}/mo during the trial, more once you subscribe`],
-                  ['Missed calls: your own number, voicemail as text', '—', '✓ · 50 transcripts/mo'],
-                  ['Customer text messages', '—', '✓ · 300/mo'],
-                  ['Best-route planning and drive times', '—', '✓'],
-                  ['Live technician map', '—', '✓'],
-                  ['QuickBooks Online sync', '—', '✓'],
-                  ['Setup call and data import', '✓', '✓'],
-                ].map(([f, a, b]) => (
+                  ['Price', 'Free forever', `${PRICE}/mo, or ${formatPrice(PAID.annual ?? 0)}/yr (20% off)`, 'Custom, quoted for your team'],
+                  ['People who can log in', '1 (the owner)', `2 technicians · +$${EXTRA_SEAT_MONTHLY}/mo (or $${EXTRA_SEAT_ANNUAL}/yr) each after`, 'Sized to your team'],
+                  ['Customers, jobs, estimates, invoices', 'Unlimited', 'Unlimited', 'Unlimited'],
+                  ['Online booking on your website or by link', '✓ · confirmed by email', '✓ · confirmed by text or email', '✓ · confirmed by text or email'],
+                  ['Phone app + web app', '✓', '✓', '✓'],
+                  ['Pay links on invoices (Stripe)', `✓ · ${FREE_MONTHLY_PAYMENTS} online payments/mo`, '✓ · unlimited', '✓ · unlimited'],
+                  ['Agreements with e-sign, documents', '✓', '✓', '✓'],
+                  ['Servienza AI assistant (early access)', `✓ · ${AI_FREE_MONTHLY_REQUESTS} requests/mo`, `✓ · ${AI_FREE_MONTHLY_REQUESTS}/mo during the trial, more once you subscribe`, '✓'],
+                  ['Missed calls: your own number, voicemail as text', '—', '✓ · 50 transcripts/mo', '✓ · higher allowance, set for your usage'],
+                  ['Customer text messages', '—', '✓ · 300/mo', '✓ · higher allowance, set for your usage'],
+                  ['Best-route planning and drive times', '—', '✓', '✓'],
+                  ['Live technician map', '—', '✓', '✓'],
+                  ['QuickBooks Online sync', '—', '✓', '✓'],
+                  ['Integrations with your other systems', '—', '—', '✓ · built to your requirements'],
+                  ['Customizations for your business', '—', '—', '✓ · scoped with you'],
+                  ['Setup call and data import', '✓', '✓', '✓ · plus dedicated onboarding and team training'],
+                  ['Support', 'Chat', 'Priority chat', 'A dedicated point of contact, priority support'],
+                ].map(([f, a, b, c]) => (
                   <tr key={f} className="border-b border-line last:border-0">
                     <th scope="row" className="px-5 py-3.5 text-left font-semibold">{f}</th>
                     <td className="px-5 py-3.5 text-muted">{a}</td>
                     <td className="bg-[#F7FDF9] px-5 py-3.5">{b}</td>
+                    <td className="px-5 py-3.5">{c}</td>
                   </tr>
                 ))}
               </tbody>

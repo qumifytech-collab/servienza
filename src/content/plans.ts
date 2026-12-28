@@ -102,6 +102,31 @@ export const PLANS: Plan[] = [
   },
 ]
 
+/**
+ * Enterprise (added 27 Dec 2026): a custom package for larger businesses. No list price and no
+ * self-serve sign-up — the card's button opens the call-back form as an Enterprise enquiry. Kept out
+ * of PLANS on purpose, so nothing that expects a price (structured-data offers, the billing toggle)
+ * has to special-case it.
+ */
+export const ENTERPRISE = {
+  name: 'Enterprise',
+  tagline: 'For larger teams with more complex needs.',
+  priceLabel: 'Custom pricing',
+  seatsLabel: 'Priced for your team size and usage',
+  quoteNote: 'We quote after a short call',
+  cta: 'Talk to us',
+  includes: [
+    'A plan tailored to your team size and usage',
+    'Higher text and voicemail allowances',
+    'Dedicated onboarding and team training',
+    'A dedicated point of contact and priority support',
+    'Integrations with the other systems you use, built to your requirements',
+    'Customizations specific to how your business works',
+    'Options for additional support and requirements',
+  ],
+  footnote: 'Tell us how many technicians you have and what you need connected, and we put a plan and a price together for you.',
+}
+
 export const PAID = PLANS[1]
 export const FREE = PLANS[0]
 

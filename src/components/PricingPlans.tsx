@@ -1,13 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { ANNUAL_SAVING_PCT, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE_PLAN_LIVE, PLANS, TRIAL_DAYS, annualPerMonth, formatPrice } from '@/content/plans'
-import { BOOK_CALL_URL, SIGNUP_URL } from '@/lib/site'
+import { ANNUAL_SAVING_PCT, ENTERPRISE, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE_PLAN_LIVE, PAID, PLANS, TRIAL_DAYS, annualPerMonth, formatPrice } from '@/content/plans'
+import { BOOK_CALL_URL, ENTERPRISE_CALL_URL, SIGNUP_URL } from '@/lib/site'
 import { CheckList } from './ui'
 
 type Interval = 'month' | 'year'
 
-/** The two plan cards with a Monthly / Annual toggle. Used on the homepage and /pricing. The monthly price is what renders on the server, so crawlers see it. */
+/** The Free and Team cards with a Monthly / Annual toggle, plus the Enterprise card (custom pricing, no toggle). Used on the homepage and /pricing. The monthly price is what renders on the server, so crawlers see it. */
 export default function PricingPlans({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel
   const [interval, setInterval_] = useState<Interval>('month')
@@ -32,7 +32,7 @@ export default function PricingPlans({ headingLevel = 'h3' }: { headingLevel?: '
         </div>
         <span className="text-[15px] font-bold text-brand-700 underline decoration-brand-300 decoration-[3px] underline-offset-4">Save {ANNUAL_SAVING_PCT}% with annual billing</span>
       </div>
-      <div className="grid w-full max-w-[900px] gap-5 md:grid-cols-2">
+      <div className="grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
         {PLANS.map((p) => {
           const isFree = p.id === 'free'
           const comingSoon = isFree && !FREE_PLAN_LIVE
@@ -94,10 +94,30 @@ export default function PricingPlans({ headingLevel = 'h3' }: { headingLevel?: '
             </div>
           )
         })}
+        <div className="relative flex flex-col gap-5 rounded-[20px] bg-ink p-6 text-white sm:p-8 md:col-span-2 lg:col-span-1">
+          <span className="absolute -top-3.5 left-6 rounded-full border border-ink bg-white px-3 py-1 text-xs font-extrabold text-ink sm:left-8">New</span>
+          <div>
+            <H className="text-[22px] font-extrabold">{ENTERPRISE.name}</H>
+            <p className="mt-1 text-[15px] text-[#C3C8CF]">{ENTERPRISE.tagline}</p>
+          </div>
+          <div className="flex items-baseline">
+            <span className="text-[30px] font-extrabold leading-[66px] tracking-[-0.8px]">{ENTERPRISE.priceLabel}</span>
+          </div>
+          <p className="-mt-3 text-sm font-bold text-[#C3C8CF]">
+            {ENTERPRISE.seatsLabel}
+            <span className="block font-semibold text-[#A9AFB8]">{ENTERPRISE.quoteNote}</span>
+          </p>
+          <a href={ENTERPRISE_CALL_URL} className="block rounded-xl bg-white py-3.5 text-center text-base font-bold text-ink hover:bg-ground">
+            {ENTERPRISE.cta}
+          </a>
+          <p className="text-[15px] font-extrabold">Everything in {PAID.name}, plus:</p>
+          <CheckList items={ENTERPRISE.includes} light className="-mt-2 !text-white" />
+          <p className="mt-auto border-t border-white/15 pt-4 text-xs leading-relaxed text-[#A9AFB8]">{ENTERPRISE.footnote}</p>
+        </div>
       </div>
       <p className="max-w-[720px] text-center text-[15px] leading-relaxed text-muted">
         {EXTRA_SEAT_MONTHLY !== null ? (
-          <>Need more than two technicians? Add seats for {yearly ? `$${EXTRA_SEAT_ANNUAL} a year` : `$${EXTRA_SEAT_MONTHLY}/month`} each. </>
+          <>Need more than two technicians? Add seats for {yearly ? `$${EXTRA_SEAT_ANNUAL} a year` : `$${EXTRA_SEAT_MONTHLY}/month`} each on {PAID.name}, or <a href={ENTERPRISE_CALL_URL} className="font-bold text-brand-700 hover:text-brand-800">talk to us about {ENTERPRISE.name}</a> if you run a larger crew. </>
         ) : (
           <>More than two technicians? <a href={BOOK_CALL_URL} className="font-bold text-brand-700 hover:text-brand-800">Talk to us</a> — we&rsquo;ll price the extra seats for you. </>
         )}

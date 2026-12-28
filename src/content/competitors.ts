@@ -124,7 +124,7 @@ export const COMPETITORS: Competitor[] = [
     exportHint: 'Housecall Pro → Customers → Export',
     faq: [
       { q: 'Is Servienza cheaper than Housecall Pro?', a: 'For a one- or two-technician business, yes: $99 flat for two technicians with QuickBooks sync included, and the owner-only Free plan costs nothing. Numbers in the table are dated.' },
-      { q: 'Does Servienza have online booking?', a: 'Yes, on both plans, Free too. Add a Book now button to your website or share a link; customers pick a service and an open time, and you approve each request before it is booked.' },
+      { q: 'Does Servienza have online booking?', a: 'Yes, on every plan, Free too. Add a Book now button to your website or share a link; customers pick a service and an open time, and you approve each request before it is booked.' },
       { q: 'Can I try Servienza while still on Housecall Pro?', a: 'Yes — the 60-day trial needs no card.' },
     ],
   },

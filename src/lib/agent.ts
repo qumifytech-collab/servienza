@@ -7,8 +7,8 @@
  * Only two operations are described, and both already exist for people: reading the plans and
  * sending the /book-a-call form. Nothing here signs anyone up or takes a payment.
  */
-import { BOOK_CALL_URL, CAL_URL, SIGNUP_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, SUPPORT_EMAIL, SUPPORT_HOURS } from './site'
-import { ANNUAL_SAVING_PCT, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE_PLAN_LIVE, PLANS, TRIAL_DAYS } from '@/content/plans'
+import { BOOK_CALL_URL, CAL_URL, ENTERPRISE_CALL_URL, SIGNUP_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, SUPPORT_EMAIL, SUPPORT_HOURS } from './site'
+import { ANNUAL_SAVING_PCT, ENTERPRISE, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE_PLAN_LIVE, PLANS, TRIAL_DAYS } from '@/content/plans'
 import { TRADES } from '@/content/trades'
 
 /** Same choices the /book-a-call form offers. */
@@ -34,6 +34,13 @@ export function plansDocument() {
       ...(p.limits ? { fairUseLimits: p.limits } : {}),
       ...(p.footnote ? { note: p.footnote } : {}),
     })),
+    enterprise: {
+      name: ENTERPRISE.name,
+      pricing: 'Custom. Quoted for the business after a call; there is no list price and no self-serve sign-up.',
+      for: ENTERPRISE.tagline,
+      includes: ['Everything in Team', ...ENTERPRISE.includes],
+      talkToUs: `${SITE_URL}${ENTERPRISE_CALL_URL}`,
+    },
     trial: {
       days: TRIAL_DAYS,
       plan: 'team',
@@ -141,6 +148,10 @@ export function openApiDocument() {
                   fairUseLimits: { type: 'array', items: { type: 'string' } },
                 },
               },
+            },
+            enterprise: {
+              type: 'object',
+              properties: { name: { type: 'string' }, pricing: { type: 'string' }, for: { type: 'string' }, includes: { type: 'array', items: { type: 'string' } }, talkToUs: { type: 'string', format: 'uri' } },
             },
             trial: {
               type: 'object',

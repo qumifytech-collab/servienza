@@ -1,5 +1,5 @@
-import { SITE_NAME, SITE_TAGLINE, SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
-import { FREE_PLAN_LIVE, PLANS, TRIAL_DAYS, formatPrice } from '@/content/plans'
+import { ENTERPRISE_CALL_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
+import { ENTERPRISE, FREE_PLAN_LIVE, PLANS, TRIAL_DAYS, formatPrice } from '@/content/plans'
 import { TRADES } from '@/content/trades'
 import { FEATURES } from '@/content/features'
 import { LANDINGS } from '@/content/landings'
@@ -29,6 +29,7 @@ Servienza is field-service software for owner-operators and small crews: pool se
 
 ## Pricing
 ${plans}
+- ${ENTERPRISE.name}: custom pricing for larger businesses, quoted after a call (${SITE_URL}${ENTERPRISE_CALL_URL}). Everything in Team, plus: ${ENTERPRISE.includes.join('; ')}.
 Card payments go through Stripe pay links; Servienza adds no fee on top of Stripe's rate. No contract. Extra technician seats on the paid plan: $25/month each. When a trial ends without payment the account moves to the Free plan; nothing is deleted.
 
 ## What it does

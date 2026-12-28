@@ -75,7 +75,7 @@ export default function HomePage() {
               ]}
             />
             <p className="text-[14px] text-muted">
-              In early access, switched on account by account, on both plans. Ask for it on your setup call, or from the chat in the app.
+              In early access, switched on account by account, on every plan. Ask for it on your setup call, or from the chat in the app.
             </p>
             <div>
               <Button href={BOOK_CALL_URL} variant="secondary">Ask for early access</Button>
