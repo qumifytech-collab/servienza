@@ -19,10 +19,10 @@ const TABS: { id: View; label: string; hint: string }[] = [
  * time it is chosen. /book-a-call?plan=enterprise (the pricing page's "Talk to us") shows a short
  * Enterprise note and turns the form into the Enterprise enquiry.
  */
-export default function BookCallChooser() {
+export default function BookCallChooser({ enterprise: enterpriseFromPage = false }: { enterprise?: boolean } = {}) {
   const [view, setView] = useState<View>('call')
   const [demoLoaded, setDemoLoaded] = useState(false)
-  const [enterprise, setEnterprise] = useState(false)
+  const [enterprise, setEnterprise] = useState(enterpriseFromPage)
 
   useEffect(() => {
     const wantsDemo = window.location.hash === '#book-a-demo' || new URLSearchParams(window.location.search).get('view') === 'demo'

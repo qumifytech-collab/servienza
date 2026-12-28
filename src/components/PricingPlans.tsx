@@ -121,7 +121,7 @@ export default function PricingPlans({ headingLevel = 'h3' }: { headingLevel?: '
         ) : (
           <>More than two technicians? <a href={BOOK_CALL_URL} className="font-bold text-brand-700 hover:text-brand-800">Talk to us</a> — we&rsquo;ll price the extra seats for you. </>
         )}
-        {yearly ? 'Annual plans are paid up front and run for the year; cancel and you drop to Free when it ends.' : 'No contract. Cancel any time and take your data with you.'} Take your data with you whenever you leave.
+        {yearly ? 'Annual plans are paid up front and run for the year; cancel and you drop to Free when it ends.' : 'No contract. Cancel any time.'} Take your data with you whenever you leave.
       </p>
     </div>
   )
