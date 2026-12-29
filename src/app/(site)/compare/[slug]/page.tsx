@@ -16,8 +16,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const c = COMPETITOR_BY_SLUG[params.slug]
   if (!c) return {}
   return pageMetadata({
-    title: `Servienza vs ${c.name}: features and pricing compared`,
-    description: `Considering ${c.name}? Compare it with Servienza for the same team size and billing period: price, features held back to upper plans, setup help, payments and QuickBooks, with the date we checked. Plus how to switch.`,
+    title: c.metaTitle ?? `Servienza vs ${c.name}: features and pricing compared`,
+    description: c.metaDescription ?? `Considering ${c.name}? Compare it with Servienza for the same team size and billing period: price, features held back to upper plans, setup help, payments and QuickBooks, with the date we checked. Plus how to switch.`,
     path: `/compare/${c.slug}`,
   })
 }
@@ -42,8 +42,8 @@ function ourPrice(row: Competitor['priceRows'][number]): { monthly: PriceCell; y
 function PriceTd({ cell, ours = false }: { cell: PriceCell; ours?: boolean }) {
   return (
     <td className={`px-6 py-4 ${ours ? 'bg-[#F7FDF9]' : ''}`}>
-      <div className="text-xl font-extrabold">{cell.price}</div>
-      <div className="text-sm text-faint">{cell.plan}</div>
+      <div className={cell.muted ? 'pt-1 text-base font-bold text-faint' : 'text-xl font-extrabold'}>{cell.price}</div>
+      {cell.plan && <div className="text-sm text-faint">{cell.plan}</div>}
     </td>
   )
 }
@@ -52,6 +52,12 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
   const c = COMPETITOR_BY_SLUG[params.slug]
   if (!c) notFound()
   const checked = fmtDate(c.lastChecked)
+  const pw = c.priceWording ?? {
+    heading: 'What each costs for the same team',
+    intro: 'Same number of users, same billing period.',
+    rowHead: 'Your team',
+    closing: 'Which one costs less depends on the plan and the size of your team.',
+  }
   const priceHead = 'px-6 py-5 text-left text-[13px] font-extrabold uppercase tracking-[0.8px]'
   return (
     <>
@@ -120,9 +126,9 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
 
       <section id="pricing">
         <Container className="flex flex-col gap-4 pb-16 sm:pb-[72px]">
-          <H2 className="sm:text-[34px]">What each costs for the same team</H2>
+          <H2 className="sm:text-[34px]">{pw.heading}</H2>
           <p className="text-[13px] text-faint">
-            Same number of users, same billing period. Checked on <b>{checked}</b> against{' '}
+            {pw.intro} Checked on <b>{checked}</b> against{' '}
             <a href={c.sources[0].url} rel="nofollow noopener" target="_blank" className="underline hover:text-ink">{c.sources[0].label}</a> and{' '}
             <Link href="/pricing" className="underline hover:text-ink">{SITE_NAME} pricing</Link>.
           </p>
@@ -130,7 +136,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
             <table className="w-full min-w-[760px] border-collapse text-base">
               <thead>
                 <tr className="border-b border-line">
-                  <th scope="col" className={`w-[28%] text-faint ${priceHead}`}>Your team</th>
+                  <th scope="col" className={`w-[28%] text-faint ${priceHead}`}>{pw.rowHead}</th>
                   <th scope="col" className={`w-[18%] bg-brand-50 text-brand-700 ${priceHead}`}>{SITE_NAME}, monthly</th>
                   <th scope="col" className={`w-[18%] bg-brand-50 text-brand-700 ${priceHead}`}>{SITE_NAME}, yearly</th>
                   <th scope="col" className={`w-[18%] text-faint ${priceHead}`}>{c.name}, monthly</th>
@@ -155,7 +161,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
           </div>
           <p className="text-sm leading-relaxed text-faint">
             Prices are per month in US dollars; yearly columns show the monthly cost when billed once a year. {SITE_NAME}&rsquo;s {FREE.name} plan is for the owner only; {PAID.name} includes {PAID.seats} users
-            {EXTRA_SEAT_MONTHLY ? ` and each extra seat is ${formatPrice(EXTRA_SEAT_MONTHLY)} a month` : ''}. {c.priceNote} Which one costs less depends on the plan and the size of your team.
+            {EXTRA_SEAT_MONTHLY ? ` and each extra seat is ${formatPrice(EXTRA_SEAT_MONTHLY)} a month` : ''}. {c.priceNote} {pw.closing}
           </p>
         </Container>
       </section>
