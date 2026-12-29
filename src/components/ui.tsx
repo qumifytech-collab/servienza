@@ -93,12 +93,16 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
   )
 }
 
-/** Screenshot slot: shows the real image when `src` exists, else a labelled placeholder. */
+/**
+ * Screenshot slot: shows the real image when `src` exists, else a labelled placeholder.
+ * The phone frame is 264px wide (was 200px until 28 Dec 2026) so the app text is readable; the
+ * captures themselves are drawn with larger type too (scripts/phone-mocks/build.js, SCALE).
+ */
 export function Screenshot({ label, src, alt, kind = 'web', className = '', address = 'app.servienza.com' }: { label: string; src?: string; alt?: string; kind?: 'web' | 'phone'; className?: string; address?: string }) {
   if (kind === 'phone') {
     return (
-      <div className={`w-[200px] shrink-0 rounded-[32px] bg-ink p-2 shadow-float ${className}`}>
-        <div className="flex h-[400px] items-center justify-center overflow-hidden rounded-[24px] bg-ground text-center">
+      <div className={`w-[264px] max-w-full shrink-0 rounded-[36px] bg-ink p-2 shadow-float ${className}`}>
+        <div className="flex h-[536px] items-center justify-center overflow-hidden rounded-[28px] bg-ground text-center">
           {src ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={src} alt={alt ?? label} className="h-full w-full object-cover object-top" loading="lazy" />

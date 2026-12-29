@@ -9,7 +9,10 @@ const { chromium } = require('playwright');
   for (const el of await p.$$('.screen')) {
     const id = await el.getAttribute('id');
     if (only.length && !only.includes(id)) continue;
-    await el.screenshot({ path: `${out}/${id}.png` });
+    // Clip to exactly 390x844: with a type scale in build.js the zoomed box can round a pixel tall.
+    await el.scrollIntoViewIfNeeded();
+    const box = await el.boundingBox();
+    await p.screenshot({ path: `${out}/${id}.png`, clip: { x: box.x, y: box.y, width: 390, height: 844 } });
     console.log(id);
   }
   await b.close();

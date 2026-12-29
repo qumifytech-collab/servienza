@@ -199,6 +199,12 @@ ${fuCard('Lakeside HOA', 'Clubhouse', 'Priya S.', 'Dec 1', 'Heater showed error 
 ${fuCard('Nguyen Residence', 'Dunedin', 'Marco D.', 'Dec 4', 'Re-check refrigerant pressure after the top-up.', 'Due tomorrow', 'rgba(217,119,6,.15)', '#B45309')}
 ${tabBar('More')}</div></div>`;
 
+/**
+ * Type scale for every screen (28 Dec 2026). The captures are shown small on the site, so each
+ * screen is laid out at 390/SCALE points wide and zoomed back up to 390x844: all text and controls
+ * come out SCALE times larger and a little less of the screen fits. 1 = the app's real proportions.
+ */
+const SCALE = 1.2;
 const css = `
 @font-face{font-family:Manrope;src:url(file://${MAN}) format('woff2');font-weight:200 800}
 @font-face{font-family:JB;src:url(file://${MONO}) format('woff2');font-weight:100 800}
@@ -289,6 +295,13 @@ body{background:#ddd;font-family:Manrope,sans-serif;color:#16160F;-webkit-font-s
 .cb{width:16px;height:16px;border-radius:4px;background:#111827;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
 .wbtn{height:40px;border-radius:6px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
 .wbtn.out{background:#fff;color:#111827;border:1px solid #D1D5DB;margin-top:8px}
+
+.screen{zoom:${SCALE};width:${(390 / SCALE).toFixed(3)}px;height:${(844 / SCALE).toFixed(3)}px}
+.home:after{left:calc(50% - 70px)}
+#mobile-invoice-sent .pad{flex:none}
+#mobile-dispatch .row:has(>.spill){flex-wrap:wrap}
+#mobile-dispatch .spill{flex:1 1 calc(50% - 3px)}
+#customer-approve-estimate .row>div[style*="text-align:right"]{white-space:nowrap;flex:none}
 `;
 fs.writeFileSync('mocks.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${myDay}${checklist}${invoiceSent}${money}${serviceDetail}${dispatch}${approve}${texts}${trackPage}${followUpFlag}${followUps}</body></html>`);
 console.log('written');

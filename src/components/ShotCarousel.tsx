@@ -15,7 +15,7 @@ export default function ShotCarousel({ shots }: { shots: Shot[] }) {
   const go = (d: number) => setI((i + d + n) % n)
   return (
     <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex min-h-[420px] w-full items-center justify-center">
+      <div className="flex min-h-[556px] w-full items-center justify-center">
         {s.kind === 'web' ? (
           <Screenshot key={s.label} label={s.label} src={s.src} alt={s.alt} address={s.address} className="w-full" />
         ) : (
