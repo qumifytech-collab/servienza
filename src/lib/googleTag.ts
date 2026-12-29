@@ -49,8 +49,12 @@ export function loadGoogleTagManager() {
 /**
  * Events the ad team's container listens for. Name only, no parameters.
  *  - servienza_setup_request_success: the setup-call form was accepted by our server.
+ *  - servienza_start_free_click: a link to the sign-up page was clicked, on any page (see
+ *    StartFreeClickTracker). It measures intent only: the sign-up itself happens on
+ *    app.servienza.com, which carries no tags (decided 28 Dec 2026). The container's built-in
+ *    Page Path variable says which page the click came from.
  */
-export function gtmEvent(event: 'servienza_setup_request_success') {
+export function gtmEvent(event: 'servienza_setup_request_success' | 'servienza_start_free_click') {
   if (!googleTagEnabled()) return
   const w = window as DataLayerWindow
   w.dataLayer = w.dataLayer || []
