@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TRADES.map((t) => page(`/industries/${t.slug}`, 0.8)),
     ...Object.values(CAMPAIGNS).map((c) => page(`/${c.slug}`, 0.85)),
     ...Object.values(CAMPAIGNS).flatMap((c) => CAMPAIGN_LANGS.map((l) => page(`/${c.slug}/${l}`, 0.6))),
+    page('/compare', 0.7),
     ...COMPETITORS.map((c) => page(`/compare/${c.slug}`, 0.6)),
     page('/blog', 0.7, 'weekly'),
     ...allPosts().map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date((p.updated ?? p.date) + 'T12:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.6 })),

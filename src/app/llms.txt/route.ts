@@ -19,7 +19,7 @@ export function GET() {
   const trades = TRADES.map((t) => `- [${t.name}](${SITE_URL}/industries/${t.slug}): ${t.hook}`).join('\n')
   const features = FEATURES.map((f) => `- **${f.eyebrow}** — ${f.answer}`).join('\n')
   const posts = allPosts().map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`).join('\n')
-  const compares = COMPETITORS.map((c) => `- [Servienza vs ${c.name}](${SITE_URL}/compare/${c.slug})`).join('\n')
+  const compares = [`- [Servienza compared with other field-service software](${SITE_URL}/compare): Jobber, Housecall Pro, Skimmer, ServiceM8, Workiz, FieldPulse, Service Fusion, pool, lawn, pest and cleaning specialists, and invoice apps`].concat(COMPETITORS.map((c) => `- [Servienza vs ${c.name}](${SITE_URL}/compare/${c.slug})`)).join('\n')
 
   const body = `# ${SITE_NAME}
 

@@ -14,7 +14,6 @@ const nextConfig = {
       { source: '/compare/servienza-vs-jobber', destination: '/compare/jobber', permanent: true },
       { source: '/compare/servienza-vs-housecall-pro', destination: '/compare/housecall-pro', permanent: true },
       { source: '/compare/servienza-vs-servicetitan', destination: '/pricing', permanent: true },
-      { source: '/compare', destination: '/pricing', permanent: true },
       // The old site once rendered trade links as "/industries/<slug><Name>"; Google still has them.
       { source: '/industries/cleaning:rest([A-Z].*)', destination: '/industries/cleaning', permanent: true },
       { source: '/industries/electrical:rest([A-Z].*)', destination: '/industries/electrical', permanent: true },

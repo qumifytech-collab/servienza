@@ -62,11 +62,11 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(c.faq)) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Compare', path: '/pricing' }, { name: c.name, path: `/compare/${c.slug}` }])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Compare', path: '/compare' }, { name: c.name, path: `/compare/${c.slug}` }])) }} />
 
       <section>
         <Container className="flex flex-col gap-5 pb-12 pt-10 sm:pt-16">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Pricing', href: '/pricing' }, { name: `Compare with ${c.name}` }]} />
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Compare', href: '/compare' }, { name: c.name }]} />
           <h1 className="max-w-[860px] text-[36px] font-extrabold leading-[1.06] tracking-[-1.2px] sm:text-[50px] sm:tracking-[-1.5px]">
             Considering {c.name}? Compare it with {SITE_NAME}
           </h1>

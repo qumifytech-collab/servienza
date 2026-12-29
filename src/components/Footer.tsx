@@ -43,7 +43,7 @@ export default function Footer() {
               { href: '/blog', label: 'Blog' },
             ]} />
             <FooterCol title={t('Your trade')} links={TRADES.map((trade) => ({ href: `/industries/${trade.slug}`, label: t(trade.short) }))} />
-            <FooterCol title={t('Compare')} links={COMPETITORS.map((c) => ({ href: `/compare/${c.slug}`, label: `vs ${c.name}` }))} />
+            <FooterCol title={t('Compare')} links={[...COMPETITORS.map((c) => ({ href: `/compare/${c.slug}`, label: `vs ${c.name}` })), { href: '/compare', label: t('All comparisons') }]} />
             <FooterCol title={t('Company')} links={[
               { href: '/support', label: t('Contact') },
               { href: '/support', label: t('Help center') },
