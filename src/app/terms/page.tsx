@@ -392,7 +392,7 @@ export default function TermsPage() {
             <a className="text-brand-700 underline" href="https://stripe.com/legal/connect-account" rel="noreferrer" target="_blank">
               Stripe’s Connected Account Agreement
             </a>
-            . Stripe charges you its card-processing fees; {BUSINESS_NAME} adds no fee of its own. We never
+            . Stripe charges you its card-processing fees. On the Free plan, {BUSINESS_NAME} also takes a fee of 1% of each online payment, deducted before the money reaches you; on the Team plan and during the trial, {BUSINESS_NAME} adds no fee. If you refund a customer, the 1% is not returned to you. We never
             see or store full card numbers. We are not a bank, a money transmitter or a party to the
             payment: money moves between your customer and your Stripe account, and refunds, chargebacks
             and disputes with your customers are between you, your customer and Stripe. We can help you

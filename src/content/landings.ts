@@ -55,7 +55,7 @@ export const LANDINGS: Landing[] = [
       'When the job is done, the invoice is ready on your phone. One tap emails it with a secure pay link, powered by Stripe. Your customer pays by card on their own phone and the money goes to your bank. You can see when they opened it, and reminders go out on their own if the due date passes.',
     benefits: [
       { title: 'Invoice from the job site', body: 'The invoice is built from the job you just finished: your prices, your line items. Check it, tap send, and it is with the customer before you have packed up.' },
-      { title: 'Paid by link, not by check', body: 'Every invoice carries a pay link. The customer taps it and pays by card. Servienza adds no fee on top of Stripe’s card rate, and you can still record cash and checks.' },
+      { title: 'Paid by link, not by check', body: 'Every invoice carries a pay link. The customer taps it and pays by card. On the Team plan Servienza adds no fee on top of Stripe’s card rate (Free: 1%), and you can still record cash and checks.' },
       { title: 'Know who’s late without a spreadsheet', body: 'Each invoice shows whether it was emailed, opened and paid. Overdue ones are flagged in red, and reminders send themselves before and after the due date.' },
     ],
     stepsTitle: 'From finished job to money in the bank.',
@@ -71,7 +71,7 @@ export const LANDINGS: Landing[] = [
     ],
     featureId: 'invoices',
     faq: [
-      { q: 'Does Servienza take a cut of my payments?', a: 'No. Card payments go through your own Stripe account and you pay Stripe’s card rate. Servienza adds nothing on top.' },
+      { q: 'Does Servienza take a cut of my payments?', a: 'On the Team plan, no: card payments go through your own Stripe account at Stripe\'s standard rate and Servienza adds nothing. On the Free plan Servienza takes 1% of each online payment, deducted from what you receive; your customer pays the same either way.' },
       { q: 'Can I invoice on the free plan?', a: 'Yes. The owner-only plan is free forever and includes estimates and invoices with pay links, for up to 30 online payments a month. On the free plan invoices go by email; sending them by text as well, and syncing them to QuickBooks, are part of the Team plan.' },
       { q: 'Does it store my customers’ cards?', a: 'No. Customers pay each invoice from its link. Servienza never sees or stores card numbers.' },
       { q: 'What about customers I visit every week?', a: 'Recurring work can go on one invoice a month instead of one per visit, priced per visit or as a flat monthly amount.' },

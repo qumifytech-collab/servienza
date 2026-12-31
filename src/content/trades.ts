@@ -161,7 +161,7 @@ export const TRADES: Trade[] = [
       { q: 'Can I quote by the hour and by the item?', a: 'Yes. Your price list can hold hourly rates, flat-price items and materials, and you can edit any line on the estimate.' },
       { q: 'Can the customer approve part of an estimate?', a: 'Send options as separate line items; they approve the estimate, and you can adjust before it becomes the job.' },
       { q: 'Do I need the web app?', a: 'No. Everything a solo handyman needs is in the phone app. The web app is there if someone helps you in the office.' },
-      { q: 'What does it cost to take card payments?', a: 'Only Stripe\'s standard card rate. Servienza adds no fee on top.' },
+      { q: 'What does it cost to take card payments?', a: 'Stripe\'s standard card rate on every plan. On Team, Servienza adds nothing on top; on the Free plan it takes 1% of each online payment.' },
     ],
     leadFeatures: ['estimates', 'invoices', 'calls', 'schedule'],
     switchingFrom: 'texts and a notebook, or Jobber',

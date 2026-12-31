@@ -30,7 +30,7 @@ Servienza is field-service software for owner-operators and small crews: pool se
 ## Pricing
 ${plans}
 - ${ENTERPRISE.name}: custom pricing for larger businesses, quoted after a call (${SITE_URL}${ENTERPRISE_CALL_URL}). Everything in Team, plus: ${ENTERPRISE.includes.join('; ')}.
-Card payments go through Stripe pay links; Servienza adds no fee on top of Stripe's rate. No contract. Extra technician seats on the paid plan: $25/month each. When a trial ends without payment the account moves to the Free plan; nothing is deleted.
+Card payments go through Stripe pay links; on Team Servienza adds no fee on top of Stripe's rate (the Free plan carries a 1% Servienza fee and 30 online payments a month). No contract. Extra technician seats on the paid plan: $25/month each. When a trial ends without payment the account moves to the Free plan; nothing is deleted.
 
 ## What it does
 ${features}

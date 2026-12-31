@@ -28,7 +28,7 @@ import { AI_FREE_MONTHLY_REQUESTS, FREE_MONTHLY_PAYMENTS } from './plans'
 
 const OUR_AI = `Servienza AI (early access), on both plans: ask about your own data in a chat on the phone and the web, and have it prepare a resend or a follow-up that happens only when you press Confirm. Free and trial accounts get ${AI_FREE_MONTHLY_REQUESTS} requests a month`
 const OUR_HELD_BACK = 'Two plans only: Free runs the business; the Team plan adds texting, missed-call capture, routing, the live map and QuickBooks sync'
-const OUR_PAYMENTS = `Pay link sent automatically with every invoice (Stripe). No Servienza fee on top of Stripe's rate. Free covers ${FREE_MONTHLY_PAYMENTS} online payments a month; Team has no limit`
+const OUR_PAYMENTS = `Pay link sent automatically with every invoice (Stripe). Team: no Servienza fee on top of Stripe's rate, unlimited payments. Free: ${FREE_MONTHLY_PAYMENTS} online payments a month with a 1% Servienza fee`
 /** The wider setup claim (28 Dec 2026). /setup lists what is covered; keep the two in step. Import is still customers and addresses only. */
 const OUR_SETUP = 'We set everything up for you, free: your customers, routes, schedule, prices, checklists, invoices, online payments and booking. You just log in and work'
 const OUR_BOOKING = 'On every plan, Free too. You approve each request before it is booked'

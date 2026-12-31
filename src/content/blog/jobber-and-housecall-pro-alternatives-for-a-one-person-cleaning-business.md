@@ -24,7 +24,7 @@ Competitor figures are from their own pricing pages as we checked them on Novemb
 - **Recurring cleans.** Weekly, bi-weekly or monthly, set once. Pause a client for a vacation and resume later.
 - **Checklists.** A room-by-room list per job type, with photos when done.
 - **Estimates** for deep cleans and move-outs that the client approves from a link.
-- **Invoices with a pay link.** One invoice a month for a recurring client, flat price or hourly, paid by card through Stripe. Servienza adds no fee on top of Stripe's rate.
+- **Invoices with a pay link.** One invoice a month for a recurring client, flat price or hourly, paid by card through Stripe. On Team Servienza adds no fee on top of Stripe's rate (the Free plan carries a 1% Servienza fee).
 - **Client records.** Alarm codes, key notes, every visit and invoice, kept for good.
 - **Unlimited clients.** No cap on jobs or invoices.
 

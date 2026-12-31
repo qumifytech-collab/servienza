@@ -140,7 +140,7 @@ export const FEATURES: Feature[] = [
       'Automatic reminders before and after the due date',
       'One monthly invoice for recurring work — per visit or a flat monthly price',
       'Deposits from estimates are credited automatically',
-      'No Servienza fee on top of Stripe\'s card rate',
+      'No Servienza fee on top of Stripe\'s card rate on Team (1% on Free)',
       'Record cash and check payments too',
     ],
     shots: [{ label: 'Web — invoices list', kind: 'web', src: '/screens/web-invoices.jpg', alt: 'Servienza invoices list with customer, due date and status: draft, emailed, overdue' }],

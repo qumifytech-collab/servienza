@@ -32,6 +32,13 @@ export const AI_FREE_MONTHLY_REQUESTS = 20
  */
 export const FREE_MONTHLY_PAYMENTS = 30
 
+/**
+ * Servienza's fee on each online payment on the Free plan, in percent — taken by Stripe out of what
+ * the company receives; the customer pays the same. Team pays none. Keep in step with the backend
+ * (StripeService.FREE_PLAN_FEE_PERCENT).
+ */
+export const FREE_PLAN_PAYMENT_FEE_PCT = 1
+
 export type PlanId = 'free' | 'paid'
 
 export type Plan = {
@@ -69,7 +76,7 @@ export const PLANS: Plan[] = [
       'Online booking: customers pick a time on your website or from a link, and you approve it',
       'Estimates customers approve and sign online',
       'Custom checklists per job type — readings with ideal ranges, photos, sign-off',
-      `Invoices with pay links (Stripe): ${FREE_MONTHLY_PAYMENTS} online payments a month`,
+      `Invoices with pay links (Stripe): ${FREE_MONTHLY_PAYMENTS} online payments a month, ${FREE_PLAN_PAYMENT_FEE_PCT}% Servienza fee on each (plus Stripe's rate)`,
       'Customer records, agreements and documents — kept forever',
       'Phone app + web app',
       `Servienza AI assistant (early access): ${AI_FREE_MONTHLY_REQUESTS} requests a month`,
@@ -97,7 +104,7 @@ export const PLANS: Plan[] = [
       'Servienza AI assistant (early access), with a higher monthly allowance than Free once you subscribe',
       'Priority chat support',
     ],
-    limits: ['50 voicemail transcripts a month — voicemails are still recorded and listed after that, just without the transcript', '300 text messages a month — after that pay links go by email and staff alerts by push and email; login codes are never counted'],
+    limits: ['50 voicemail transcripts a month — voicemails are still recorded and listed after that, just without the transcript'],
     footnote: `Limits reset on the 1st. Hitting one only tells you; nothing is cut off and nothing is upsold.`,
   },
 ]

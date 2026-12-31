@@ -62,6 +62,6 @@ For repairs and installs, a deposit on the approved estimate — 30–50% is typ
 
 A pool company with sixty customers, billing monthly, that moves from emailed PDF invoices to texted pay links with automatic reminders typically sees most invoices paid within a few days of sending rather than most of the way through the following month. That's a month of cash flow — the difference between paying the chemical supplier from last month's work or from this month's.
 
-None of these steps needs software, but all of them are tedious to do by hand every day, which is why they don't get done. Servienza [builds the invoice when the job is marked done, sends it by text and email with a Stripe pay link, and runs the reminders](/features#invoices) — with no fee on top of Stripe's rate. If you're doing it manually, start with steps 1, 2 and 4; they're where almost all the delay is.
+None of these steps needs software, but all of them are tedious to do by hand every day, which is why they don't get done. Servienza [builds the invoice when the job is marked done, sends it by text and email with a Stripe pay link, and runs the reminders](/features#invoices) — with no fee on top of Stripe's rate on the Team plan (1% on Free). If you're doing it manually, start with steps 1, 2 and 4; they're where almost all the delay is.
 
 *Related: [How to set up recurring pool service routes](/blog/recurring-pool-service-routes) · [What a missed call costs a one-truck business](/blog/what-a-missed-call-costs)*

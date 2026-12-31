@@ -3,7 +3,7 @@ import Link from 'next/link'
 import PricingPlans from '@/components/PricingPlans'
 import CtaBand from '@/components/CtaBand'
 import { Container, Faq, H2, Lead } from '@/components/ui'
-import { AI_FREE_MONTHLY_REQUESTS, ENTERPRISE, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE, FREE_MONTHLY_PAYMENTS, FREE_PLAN_LIVE, PAID, TRIAL_DAYS, formatPrice } from '@/content/plans'
+import { AI_FREE_MONTHLY_REQUESTS, ENTERPRISE, EXTRA_SEAT_ANNUAL, EXTRA_SEAT_MONTHLY, FREE, FREE_MONTHLY_PAYMENTS, FREE_PLAN_PAYMENT_FEE_PCT, FREE_PLAN_LIVE, PAID, TRIAL_DAYS, formatPrice } from '@/content/plans'
 import { COMPETITORS } from '@/content/competitors'
 import { breadcrumbJsonLd, faqJsonLd, jsonLdString, pageMetadata, softwareAppJsonLd } from '@/lib/seo'
 
@@ -20,9 +20,9 @@ const PRICING_FAQ = [
   { q: 'What is the Enterprise plan?', a: 'A custom package for larger businesses. It includes everything in Team, with the plan sized to your team and usage, higher text and voicemail allowances, dedicated onboarding and team training, a dedicated point of contact with priority support, and integrations or customizations built to your requirements. There is no list price: tell us about your team with the Talk to us button and we come back with a plan and a price.' },
   { q: 'What happens when the trial ends?', a: `After ${TRIAL_DAYS} days you add a card to stay on the Team plan. If you don’t, your account moves to the Free plan — nothing is deleted and you keep working; the texting, missed-call, routing and QuickBooks features switch off until you upgrade. If QuickBooks was connected, the connection and its settings are kept and syncing resumes when you upgrade.` },
   { q: 'I only want the Free plan. Do I still get the trial?', a: `Yes — every account starts with ${TRIAL_DAYS} days of Team so you can see the texting and missed-call features with your own customers. If they aren’t for you, do nothing: you move to Free automatically, with everything you entered intact.` },
-  { q: 'What happens if I hit the text or voicemail limit?', a: 'You get a notice, and that’s all. Voicemails are still recorded and listed, just without the typed-out transcript. Pay links switch to email, and alerts to your team go by push and email. Login codes are never counted or blocked. Limits reset on the 1st.' },
+  { q: 'What happens if I hit the voicemail transcript limit?', a: 'You get a notice, and that’s all. Voicemails are still recorded and listed, just without the typed-out transcript. The limit resets on the 1st.' },
   { q: `What happens after ${FREE_MONTHLY_PAYMENTS} online payments on the Free plan?`, a: 'Your invoices still go out, but customers can’t pay them online until the 1st of the next month; the invoice page asks them to contact you instead. We tell you before you get there. Only payments your customers complete through Stripe count, for invoices and estimate deposits; cash and checks don’t. The Team plan has no limit on payments.' },
-  { q: 'Why limit texts and voicemail at all?', a: 'Texts and transcription cost us per message. The limits are set well above what a two-person business uses in a normal month; they exist so one unusual month doesn’t change the flat price for everyone.' },
+  { q: 'Why limit voicemail transcripts at all?', a: 'Transcription costs us per voicemail. The limit is set well above what a two-person business gets in a normal month; it exists so one unusual month doesn’t change the flat price for everyone.' },
   { q: 'Is the AI assistant included, and what counts as a request?', a: `Yes, on every plan. Servienza AI is a chat inside the phone app and the web app: ask it who owes you money or what a technician has on today, or have it prepare a resend or a follow-up that only happens when you press Confirm. Each message you send it is one request; pressing Confirm does not count. The Free plan includes ${AI_FREE_MONTHLY_REQUESTS} requests a month, reset on the 1st. The same ${AI_FREE_MONTHLY_REQUESTS} applies during the free trial; once you are paying for the Team plan the allowance is higher. It is in early access and is switched on account by account — ask for it on your setup call.` },
   { q: 'Is there a contract?', a: 'No. Pay monthly and cancel any time from the app. Or pay for a year up front at 20% off ($950 instead of $1,188); an annual plan runs to the end of the year you paid for and does not renew if you cancel.' },
   { q: 'Can I switch between monthly and annual?', a: 'Yes, from the billing page in the app. Switching to annual charges the year right away; switching back takes effect when the annual term ends.' },
@@ -30,7 +30,7 @@ const PRICING_FAQ = [
 ]
 
 const MONEY_QUESTIONS = [
-  { q: 'What does it cost to take card payments?', a: 'Only Stripe’s standard card rate, charged by Stripe. Servienza adds no fee of its own on payments. Cash and check payments are free to record.' },
+  { q: 'What does it cost to take card payments?', a: `Stripe’s standard card rate, charged by Stripe, on every plan. On the Free plan Servienza also takes ${FREE_PLAN_PAYMENT_FEE_PCT}% of each online payment — deducted from what you receive, never added to your customer’s bill. On Team there is no Servienza fee at all. Cash and check payments are free to record on both.` },
   { q: 'Is there a setup or onboarding fee?', a: 'No. The setup call and moving your customer list in are free.' },
   { q: 'Can I add a third technician?', a: `Yes. Extra technician seats are $${EXTRA_SEAT_MONTHLY}/month each on the Team plan ($${EXTRA_SEAT_ANNUAL}/year on annual billing), added from the billing page whenever you hire.` },
 ]
@@ -87,11 +87,11 @@ export default function PricingPage() {
                   ['Customers, jobs, estimates, invoices', 'Unlimited', 'Unlimited', 'Unlimited'],
                   ['Online booking on your website or by link', '✓ · confirmed by email', '✓ · confirmed by text or email', '✓ · confirmed by text or email'],
                   ['Phone app + web app', '✓', '✓', '✓'],
-                  ['Pay links on invoices (Stripe)', `✓ · ${FREE_MONTHLY_PAYMENTS} online payments/mo`, '✓ · unlimited', '✓ · unlimited'],
+                  ['Pay links on invoices (Stripe)', `✓ · ${FREE_MONTHLY_PAYMENTS} online payments/mo · ${FREE_PLAN_PAYMENT_FEE_PCT}% Servienza fee`, '✓ · unlimited · no Servienza fee', '✓ · unlimited · no Servienza fee'],
                   ['Agreements with e-sign, documents', '✓', '✓', '✓'],
                   ['Servienza AI assistant (early access)', `✓ · ${AI_FREE_MONTHLY_REQUESTS} requests/mo`, `✓ · ${AI_FREE_MONTHLY_REQUESTS}/mo during the trial, more once you subscribe`, '✓'],
                   ['Missed calls: your own number, voicemail as text', '—', '✓ · 50 transcripts/mo', '✓ · higher allowance, set for your usage'],
-                  ['Customer text messages', '—', '✓ · 300/mo', '✓ · higher allowance, set for your usage'],
+                  ['Customer text messages', '—', '✓', '✓'],
                   ['Best-route planning and drive times', '—', '✓', '✓'],
                   ['Live technician map', '—', '✓', '✓'],
                   ['QuickBooks Online sync', '—', '✓', '✓'],

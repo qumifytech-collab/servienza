@@ -1,6 +1,6 @@
 ---
-title: A handyman invoicing and scheduling app that takes card payments through Stripe with no extra platform fee
-description: Servienza sends a Stripe pay link with every invoice and adds no fee of its own on top of Stripe's card rate. It is free for a one-person handyman business. How the payment side works, and what it does not do.
+title: A handyman invoicing and scheduling app that takes card payments through Stripe — with no platform fee on the Team plan
+description: Servienza sends a Stripe pay link with every invoice. On the Team plan it adds no fee of its own on top of Stripe's card rate; the Free plan carries a 1% fee on online payments and is otherwise free for a one-person handyman business. How the payment side works, and what it does not do.
 date: 2026-12-15
 updated: 2026-12-25
 trade: handyman
@@ -19,9 +19,9 @@ tags: [handyman, payments, Stripe]
 
 Cash and checks can be recorded too, at no cost.
 
-## What "no extra platform fee" means here
+## What "no platform fee" means here
 
-Many apps run payments through their own branded processor and set the rate. Servienza does not process payments itself. You connect a Stripe account in your own name, Stripe charges its standard rate, and Stripe pays you directly. Servienza adds 0% on top, on both the Free and the Team plan.
+Many apps run payments through their own branded processor and set the rate. Servienza does not process payments itself. You connect a Stripe account in your own name, Stripe charges its standard rate, and Stripe pays you directly. On the Team plan Servienza adds 0% on top. On the Free plan Servienza takes 1% of each online payment — deducted from what you receive, never added to your customer's bill — which on a $250 job is $2.50, and still less than the markup most branded processors build into their rate.
 
 Two things to know:
 
