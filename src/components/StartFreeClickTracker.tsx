@@ -2,10 +2,11 @@
 
 import { useEffect } from 'react'
 import { gtmEvent } from '@/lib/googleTag'
+import { posthogEvent } from '@/lib/posthog'
 import { SIGNUP_URL } from '@/lib/site'
 
 /**
- * Pushes `servienza_start_free_click` to Google Tag Manager when any link to the sign-up page is
+ * Pushes `servienza_start_free_click` to Google Tag Manager and PostHog when any link to the sign-up page is
  * clicked: every "Start free" button, the nav button, plan cards and in-text links, on every page.
  * One listener on the document, so new buttons are covered without touching them. Renders nothing.
  *
@@ -17,7 +18,10 @@ export default function StartFreeClickTracker() {
     function onClick(e: MouseEvent) {
       const target = e.target as Element | null
       const link = target?.closest?.('a[href]') as HTMLAnchorElement | null
-      if (link && link.href.startsWith(SIGNUP_URL)) gtmEvent('servienza_start_free_click')
+      if (link && link.href.startsWith(SIGNUP_URL)) {
+        gtmEvent('servienza_start_free_click')
+        posthogEvent('servienza_start_free_click')
+      }
     }
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)

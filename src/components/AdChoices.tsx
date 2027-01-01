@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { adOptOutReason, setAdOptOut } from '@/lib/metaPixel'
+import { posthogApplyOptOut } from '@/lib/posthog'
 
 /**
  * "Your privacy choices" on /privacy: switches advertising tools off (or back on) for this
@@ -38,6 +39,8 @@ export default function AdChoices() {
         type="button"
         onClick={() => {
           setAdOptOut(!off)
+          // The same switch covers PostHog website analytics.
+          posthogApplyOptOut(!off)
           setReason(adOptOutReason())
         }}
         className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"

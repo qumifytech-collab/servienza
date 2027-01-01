@@ -7,6 +7,7 @@ import ChatLauncher from '@/components/ChatLauncher'
 import MetaPixel from '@/components/MetaPixel'
 import GoogleTagManager from '@/components/GoogleTagManager'
 import StartFreeClickTracker from '@/components/StartFreeClickTracker'
+import PostHog from '@/components/PostHog'
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
 import { jsonLdString, organizationJsonLd } from '@/lib/seo'
 
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleTagManager />
         {/* Tells the container when a link to the sign-up page is clicked, on any page. Name-only event; same opt-out rules. */}
         <StartFreeClickTracker />
+        {/* PostHog website analytics (page views and clicks): same rules again. Live site only, opt-out honoured, no session recording. */}
+        <PostHog />
       </body>
     </html>
   )

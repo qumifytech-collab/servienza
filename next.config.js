@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // PostHog's project key is public by design, but it must reach the browser. Accept it under either name.
+  env: {
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY || process.env.NEXT_POSTHOG_KEY || '',
+  },
   async redirects() {
     return [
       // Short addresses for the feature landing pages (used in ads); the query string carries over.

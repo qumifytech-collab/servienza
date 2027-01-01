@@ -5,6 +5,7 @@ import { TRADES } from '@/content/trades'
 import { SUPPORT_EMAIL, SUPPORT_HOURS } from '@/lib/site'
 import { metaTrack } from '@/lib/metaPixel'
 import { gtmEvent } from '@/lib/googleTag'
+import { posthogEvent } from '@/lib/posthog'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 type FormLang = 'en' | 'es'
@@ -135,6 +136,8 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
       metaTrack('Lead', enterprise ? { service_type: 'enterprise' } : serviceType ? { service_type: serviceType } : undefined)
       // Same moment for Google: one event, name only, on every page that carries this form.
       gtmEvent('servienza_setup_request_success')
+      // And for our own analytics, with the same non-personal label Meta gets.
+      posthogEvent('servienza_setup_request_success', enterprise ? { service_type: 'enterprise' } : serviceType ? { service_type: serviceType } : undefined)
       setStatus('done')
       form.reset()
     } catch (err) {
@@ -161,7 +164,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
   }
 
   return (
-    <form onSubmit={onSubmit} method="post" className="flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6 sm:p-8" noValidate>
+    <form onSubmit={onSubmit} method="post" className="ph-no-capture flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6 sm:p-8" noValidate>
       {/* Honeypot — hidden from people, filled by bots. */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>

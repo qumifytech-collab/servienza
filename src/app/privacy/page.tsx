@@ -26,7 +26,7 @@ export const metadata: Metadata = {
  *    form, texting consent, location, anything stored in an account, any customer or job data.
  *    Turning on a platform's email matching needs this page changed first.
  */
-const LAST_UPDATED = 'December 25, 2026'
+const LAST_UPDATED = 'January 1, 2027'
 const SUPPORT_EMAIL = 'at@servienza.com'
 const PRIVACY_EMAIL = 'at@servienza.com'
 const BUSINESS_NAME = 'Servienza'
@@ -122,9 +122,9 @@ export default function PrivacyPage() {
               ['Login and security data', 'Automatically', 'Login codes sent by text or email, session tokens, device type, IP address, time of login; to keep accounts secure'],
               ['Billing details', 'You, via Stripe', 'Plan, billing period, Stripe customer ID, last four digits and card brand, invoices and receipts. Full card numbers go to Stripe and never reach us'],
               ['Technician location', 'The mobile app, Team plan only', 'GPS position during the working hours the company sets, while the technician is signed in and tracking is on; to show the live map, drive times and the customer tracking link'],
-              ['Usage and diagnostics', 'Automatically', 'Which screens and features are used, crash and error reports, app version; to fix problems and improve the product'],
+              ['Usage and diagnostics', 'Automatically', 'Which screens and features are used, crash and error reports, app version; to fix problems and improve the product. We record usage of the web app and the mobile apps with PostHog: the screens you open and the buttons you press, linked to your user ID, company ID and role. It does not receive the words shown on your screen, anything you type, your name, email address or phone number, or any customer or job records, and it does not record your screen'],
               ['Support conversations', 'You', 'Chat, email and setup-call requests, including anything you send us; to help you'],
-              ['Website visits', 'servienza.com', 'Page views counted by Vercel Web Analytics, without cookies or identifiers; the trade and plan you clicked before signing up, so we know which pages are useful'],
+              ['Website visits', 'servienza.com', 'Page views counted by Vercel Web Analytics, without cookies or identifiers; the pages you open and what you click on them, recorded with PostHog using a cookie, and the trade and plan you clicked before signing up, so we know which pages are useful. Never anything you type into our forms'],
               ['Advertising data', 'servienza.com and the sign-up page, through cookies and pixels from advertising platforms', 'Website activity (the pages you visit, the actions you take there, the ad that brought you) and online identifiers (cookie and device identifiers, IP address, browser and device details); to measure our ads and show relevant ones. Never your name, email address, phone number or anything stored in your account'],
             ]}
           />
@@ -192,7 +192,7 @@ export default function PrivacyPage() {
               payments); Twilio (business phone numbers, voicemail recording and transcription);
               Pingram (text and email delivery); Auth0 (sign-in); OneSignal, Apple and Google (push
               notifications and app distribution); Google (Maps, routing and address lookup); Crisp
-              (support chat); Vercel (website hosting and analytics); Sentry (error reporting);
+              (support chat); Vercel (website hosting and analytics); PostHog (website and product analytics); Sentry (error reporting);
               Anthropic (the Servienza AI assistant — when you ask it a question, the question and the
               records needed to answer it are sent to Anthropic&rsquo;s API under its commercial terms,
               which prohibit using that data to train models; the assistant only reads your data and
@@ -254,6 +254,17 @@ export default function PrivacyPage() {
             chat widget, Crisp sets a cookie so your conversation survives a page reload.
           </p>
           <p>
+            <strong>Website and product analytics.</strong> We use PostHog to see which pages of
+            servienza.com and which screens of the web app are opened and what is clicked on them,
+            so we can improve them. PostHog sets a cookie to tell one visit from another and
+            receives your IP address and browser and device details. It does not receive your
+            name, email address, phone number or anything else you type, it does not record your
+            screen, and we do not use it for advertising. It does not run on the pages your
+            customers open, such as pay links, estimates, bookings, tracking links and service
+            reports. The button under &ldquo;Your privacy choices&rdquo; below switches it off
+            too.
+          </p>
+          <p>
             <strong>Advertising.</strong> We advertise {BUSINESS_NAME} on other websites and apps, and
             we use cookies, pixels and similar tools from advertising platforms, such as Meta
             (Facebook and Instagram) and Google, on servienza.com and on our sign-up page and its
@@ -276,11 +287,12 @@ export default function PrivacyPage() {
             advertising cookies or pixels: nothing runs once you are signed in. Neither do the
             mobile apps or the pages your customers open, such as pay links, estimates, bookings,
             tracking links and service reports. The web app uses cookies and local storage only to
-            keep you signed in, remember your preferences and keep the app secure.
+            keep you signed in, remember your preferences, keep the app secure and measure how the
+            app is used (PostHog, described above).
           </p>
           <p id="choices" className="scroll-mt-6">
-            <strong>Your privacy choices.</strong> You can switch our advertising tools off for
-            your browser with the button below. We also treat a Global Privacy Control signal from
+            <strong>Your privacy choices.</strong> You can switch our advertising tools and
+            PostHog website analytics off for your browser with the button below. We also treat a Global Privacy Control signal from
             your browser as an opt-out. The choice is kept in a cookie, so make it again if you
             clear your cookies or use another browser or device.
           </p>
