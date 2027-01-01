@@ -15,7 +15,9 @@ import { adOptOutReason, scrubFormFieldsFromUrl } from '@/lib/metaPixel'
  *  - never for a visitor who has opted out ("Your privacy choices" or Global Privacy Control)
  *  - nothing a visitor typed is sent: the setup-call form carries the ph-no-capture class, form
  *    fields are removed from the page address first, and events carry non-personal labels only
- *  - session recording is off. Turning it on needs the privacy policy changed first.
+ *  - session replay is on (privacy policy, "Website and product analytics"), with all text and
+ *    every input masked. The setup-call form is not in a replay at all: ph-no-capture shows it as
+ *    an empty block. Do not loosen the masks without changing the privacy policy first.
  */
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
 const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
@@ -40,19 +42,24 @@ export function startPostHog() {
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
     defaults: '2025-05-24',
-    disable_session_recording: true,
+    // Session replay. Whether it runs at all is the switch in PostHog's project settings; these
+    // masks hold whatever that page says: every input and every piece of text is replaced before
+    // it leaves the browser, so a replay shows layout, scrolling and clicks but no words.
+    session_recording: { maskAllInputs: true, maskTextSelector: '*' },
   })
 }
 
 /**
  * Our own named events, alongside the clicks and page views PostHog records by itself.
  *  - servienza_start_free_click: a link to the sign-up page was clicked (intent, not a sign-up)
+ *  - servienza_setup_form_started: the visitor first clicked or typed in the setup-call form.
+ *    With the page view and the success event it splits "never began" from "began, did not send"
  *  - servienza_setup_request_success: the setup-call form was accepted by our server
  *  - servienza_demo_booked: a time was booked on the calendar
- * Properties must be non-personal labels, e.g. { service_type: 'pool_service' }.
+ * Properties must be non-personal labels, e.g. { service_type: 'pool_service' } or { form: 'setup_call' }.
  */
 export function posthogEvent(
-  event: 'servienza_start_free_click' | 'servienza_setup_request_success' | 'servienza_demo_booked',
+  event: 'servienza_start_free_click' | 'servienza_setup_form_started' | 'servienza_setup_request_success' | 'servienza_demo_booked',
   props?: Record<string, string>,
 ) {
   if (!started || !posthogEnabled()) return

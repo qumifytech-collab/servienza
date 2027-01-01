@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { TRADES } from '@/content/trades'
 import { SUPPORT_EMAIL, SUPPORT_HOURS } from '@/lib/site'
 import { metaTrack } from '@/lib/metaPixel'
@@ -101,6 +101,14 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string>('')
   const [firstName, setFirstName] = useState('')
+  // Set once the visitor has touched the form, so the start is reported once per page view.
+  const startedRef = useRef(false)
+  function onFormStart() {
+    if (startedRef.current) return
+    startedRef.current = true
+    // Which form, never what was typed in it.
+    posthogEvent('servienza_setup_form_started', { form: enterprise ? 'enterprise_enquiry' : 'setup_call' })
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -164,7 +172,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
   }
 
   return (
-    <form onSubmit={onSubmit} method="post" className="ph-no-capture flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6 sm:p-8" noValidate>
+    <form onSubmit={onSubmit} onFocusCapture={onFormStart} method="post" className="ph-no-capture flex flex-col gap-5 rounded-[20px] border border-line bg-white p-6 sm:p-8" noValidate>
       {/* Honeypot — hidden from people, filled by bots. */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>

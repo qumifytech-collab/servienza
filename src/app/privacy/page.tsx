@@ -122,7 +122,7 @@ export default function PrivacyPage() {
               ['Login and security data', 'Automatically', 'Login codes sent by text or email, session tokens, device type, IP address, time of login; to keep accounts secure'],
               ['Billing details', 'You, via Stripe', 'Plan, billing period, Stripe customer ID, last four digits and card brand, invoices and receipts. Full card numbers go to Stripe and never reach us'],
               ['Technician location', 'The mobile app, Team plan only', 'GPS position during the working hours the company sets, while the technician is signed in and tracking is on; to show the live map, drive times and the customer tracking link'],
-              ['Usage and diagnostics', 'Automatically', 'Which screens and features are used, crash and error reports, app version; to fix problems and improve the product. We record usage of the web app and the mobile apps with PostHog: the screens you open and the buttons you press, linked to your user ID, company ID and role. It does not receive the words shown on your screen, anything you type, your name, email address or phone number, or any customer or job records, and it does not record your screen'],
+              ['Usage and diagnostics', 'Automatically', 'Which screens and features are used, crash and error reports, app version; to fix problems and improve the product. We record usage of the web app and the mobile apps with PostHog: the screens you open and the buttons you press, linked to your user ID, company ID and role. It does not receive the words shown on your screen, anything you type, your name, email address or phone number, or any customer or job records, and it does not record your screen once you are signed in or in the mobile apps'],
               ['Support conversations', 'You', 'Chat, email and setup-call requests, including anything you send us; to help you'],
               ['Website visits', 'servienza.com', 'Page views counted by Vercel Web Analytics, without cookies or identifiers; the pages you open and what you click on them, recorded with PostHog using a cookie, and the trade and plan you clicked before signing up, so we know which pages are useful. Never anything you type into our forms'],
               ['Advertising data', 'servienza.com and the sign-up page, through cookies and pixels from advertising platforms', 'Website activity (the pages you visit, the actions you take there, the ad that brought you) and online identifiers (cookie and device identifiers, IP address, browser and device details); to measure our ads and show relevant ones. Never your name, email address, phone number or anything stored in your account'],
@@ -258,8 +258,12 @@ export default function PrivacyPage() {
             servienza.com and which screens of the web app are opened and what is clicked on them,
             so we can improve them. PostHog sets a cookie to tell one visit from another and
             receives your IP address and browser and device details. It does not receive your
-            name, email address, phone number or anything else you type, it does not record your
-            screen, and we do not use it for advertising. It does not run on the pages your
+            name, email address, phone number or anything else you type, and we do not use it for
+            advertising. On servienza.com and on our sign-up page, PostHog also records how a
+            visit went (scrolling, clicks and the layout of the page) so we can replay it and
+            find problems. All text and everything you type is masked in your browser before
+            anything is sent, so a recording holds no words. Recording stops when you leave the
+            sign-up page: nothing is recorded once you are signed in. It does not run on the pages your
             customers open, such as pay links, estimates, bookings, tracking links and service
             reports. The button under &ldquo;Your privacy choices&rdquo; below switches it off
             too.
