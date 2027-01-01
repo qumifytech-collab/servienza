@@ -261,8 +261,8 @@ export default function PrivacyPage() {
             name, email address, phone number or anything else you type, and we do not use it for
             advertising. On servienza.com and on our sign-up page, PostHog also records how a
             visit went (scrolling, clicks and the layout of the page) so we can replay it and
-            find problems. All text and everything you type is masked in your browser before
-            anything is sent, so a recording holds no words. Recording stops when you leave the
+            find problems. Everything you type is masked in your browser before anything is
+            sent, so a recording shows the page but not what you entered. Recording stops when you leave the
             sign-up page: nothing is recorded once you are signed in. It does not run on the pages your
             customers open, such as pay links, estimates, bookings, tracking links and service
             reports. The button under &ldquo;Your privacy choices&rdquo; below switches it off

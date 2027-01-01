@@ -161,7 +161,7 @@ export default function BookCallForm({ defaultTrade = '', submitLabel, businessE
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-white">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
         </span>
-        <h2 className="text-2xl font-extrabold text-brand-800">{t.doneTitle(firstName)}</h2>
+        <h2 className="ph-mask text-2xl font-extrabold text-brand-800">{t.doneTitle(firstName)}</h2>
         <p className="text-base leading-relaxed text-ink/80">
           {t.doneBody(t.hours)}{' '}
           <a href={`mailto:${SUPPORT_EMAIL}`} className="font-bold text-brand-700">{SUPPORT_EMAIL}</a>.
